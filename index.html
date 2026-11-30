@@ -19,7 +19,7 @@
   --green:#3E8E5E;
   --bg:#EFEEEB; --card:#FAFAF8; --white:#FFFFFF; --ink:#141414; --mut:#8C8A86; --faint:#C2BFB9;
   --line:#E4E2DE; --band:#F3F2EF; --coral:#E8664F;
-  --tcols: 58px minmax(0,1fr) 102px 102px 112px minmax(0,1fr) 212px 16px; --tgap:8px;
+  --tcols: minmax(0,1.35fr) 112px 112px 124px minmax(0,1fr) 108px 18px; --tgap:10px;
   --rowfs:14px;
 }
 *{box-sizing:border-box}
@@ -54,7 +54,58 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 
 /* ---------- TRANSAKSI ---------- */
 #page-transaksi{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
+/* strip kalender mingguan */
+.wkstrip{flex:none;display:flex;align-items:center;gap:14px;padding:8px 10px 8px 20px;border-radius:999px}
+.wkstrip > .label{white-space:nowrap;min-width:128px}
+.wkstrip .days{flex:1;display:flex;justify-content:space-between;gap:2px;min-width:0}
+.wkstrip .day{flex-direction:row;gap:7px;padding:3px 10px 3px 4px;border-radius:999px}
+.wkstrip .day span{width:30px;height:30px;font-size:13px;order:-1}
+.wkstrip .day small{font-size:11.5px}
+.wkstrip .day.sel{background:var(--band)}
+.wkstrip .day.sel small{color:var(--ink)}
+.wkstrip .nav{display:flex;gap:4px;flex:none}
+/* tabel */
+.list{background:var(--white)}
+.dsep{display:flex;align-items:center;gap:8px;padding:6px 16px;background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.dsep:first-child{border-top:none}
+.dsep .td{color:var(--coral);font-weight:600}
+.dsep.new{color:var(--mut);font-weight:600;border-top:2px solid var(--ink)}
+.dsep.new .dpick{display:inline-flex;gap:4px;align-items:center;color:var(--ink);font-weight:700}
+.dsep.new .dpick b{font-size:12.5px}
+.tfoot{flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px 12px 14px;border-top:1px solid var(--line);background:var(--card)}
+.tfoot .tot{margin-left:auto;display:flex;align-items:baseline;gap:12px}
+.tfoot .tot b{font-size:30px;font-weight:700;letter-spacing:-.045em;white-space:nowrap;line-height:1}
+/* label status */
+.c-st{position:relative;display:flex;justify-content:flex-end}
+.stl{border:none;border-radius:999px;font-size:12px;font-weight:700;padding:0 11px 0 9px;min-height:28px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--faint);box-shadow:inset 0 0 0 1px #DAD7D1}
+.stl i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.stl.none i{display:none}.stl.none{padding:0 11px}
+.stl.p{background:#FBE3DD;color:#C2402B;box-shadow:none}
+.stl.d{background:#E1F0E6;color:#2F7A4E;box-shadow:none}
+.stl.l{background:#FBEFC8;color:#8A6400;box-shadow:none}
+.stl.lk{background:var(--band);color:var(--mut);box-shadow:none;cursor:default}
+.menu .mi .dot{width:9px;height:9px;border-radius:50%;margin-right:10px;flex:none}
+.menu .mi .ck{margin-left:auto;padding-left:14px;font-weight:700}
+.menu .mh{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:6px 12px 4px}
 .toprow{display:flex;gap:12px;flex:none}
+.rutinbar{flex:none;display:flex;align-items:center;gap:8px}
+.calbtn{flex:none;background:var(--card)}
+.rutin{flex:1;min-width:0;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 2px}
+.rutin::-webkit-scrollbar{display:none}
+.rutin .rh{font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;margin-right:4px}
+.rutin .rh b{color:var(--coral)}.rutin .rh b.ok{color:#2F7A4E}
+.rc{flex:none;border:1px dashed #CFCBC4;background:var(--card);color:var(--mut);border-radius:999px;font-size:12.5px;font-weight:600;min-height:32px;padding:0 13px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.rc .pl{font-weight:700;color:var(--coral)}
+.rc.ok{border:1px solid transparent;background:#E1F0E6;color:#2F7A4E}
+.rc .go{font-size:10px;opacity:.7}
+.rutin .edit{flex:none;margin-left:auto;font-size:12px;font-weight:600;color:var(--mut);background:none;border:none;text-decoration:underline;white-space:nowrap}
+body.dark .rc{border-color:#45433F}
+body.dark .rc.ok{background:#1F3326;color:#6CC08F}
+.trow.cont .nm{color:transparent}
+.trow.cont .nm:focus{color:var(--ink)}
+.rtx{width:100%;min-height:190px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;background:var(--white);color:var(--ink);resize:vertical}
+.rnote{font-size:12.5px;color:var(--mut);margin:0 0 8px}
+.trow.cont .nm::placeholder{color:transparent}
 .hero{flex:1;min-width:0;padding:16px 20px;display:flex;flex-direction:column;justify-content:center}
 .hero .big{font-size:36px;font-weight:700;letter-spacing:-.045em;line-height:1;margin-top:8px;white-space:nowrap}
 .week{flex:1.25;min-width:0;padding:12px 16px}
@@ -71,7 +122,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .day.today span{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--faint)}
 
 .list{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.tgrid{display:grid;grid-template-columns:var(--tcols);grid-template-areas:"d n de kr sa k st mo";column-gap:var(--tgap);align-items:center}
+.tgrid{display:grid;grid-template-columns:var(--tcols);grid-template-areas:"n de kr sa k st mo";column-gap:var(--tgap);align-items:center}
 .c-d{grid-area:d}.c-n{grid-area:n}.c-de{grid-area:de}.c-kr{grid-area:kr}.c-sa{grid-area:sa}.c-k{grid-area:k;padding-left:6px}.c-st{grid-area:st}.c-mo{grid-area:mo}
 .thead{padding:12px 14px 9px;border-bottom:1px solid var(--line);flex:none}
 .thead > div,.thd > div,.nab-head > div{font-size:10px;font-weight:700;color:var(--ink)}
@@ -81,7 +132,8 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 #trx-scroll{flex:1 1 auto;min-height:0}
 .trow{padding:5px 14px;font-size:var(--rowfs)}
 .trow .in{font-size:var(--rowfs)}
-.trow + .trow{border-top:1px dashed rgba(20,20,20,.08)}
+.trow + .trow{border-top:1px solid rgba(20,20,20,.06)}
+.trow{padding:4px 16px}
 .trow.first{border-top:2px solid var(--white)!important}
 .trow.first:first-child{border-top:none!important}
 .dcell{line-height:1.15;padding-left:2px}
@@ -103,7 +155,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .st{white-space:nowrap}
 .status.locked .st{opacity:.35;cursor:default}
 .pltag{display:inline-block;font-size:10px;font-weight:700;border-radius:999px;padding:1px 8px;margin:0 0 3px 6px;white-space:nowrap;line-height:1.5}
-.pltag.u{color:#6B5CA5;background:#ECE8F6}.pltag.r{color:#C2402B;background:#FBE6DF}.pltag.g{color:var(--green);background:#E3F0E7}
+.pltag.u{color:#8A6400;background:#FBEFC8}.pltag.r{color:#C2402B;background:#FBE6DF}.pltag.g{color:var(--green);background:#E3F0E7}
 .trow.pl .c-de .in,.trow.pl .c-kr .in{color:var(--faint)!important;text-decoration:line-through}
 .trow.pl .c-sa .in,.trow.lunas .in{color:var(--faint)!important}
 .trow.lunas .c-de .in,.trow.lunas .c-kr .in{text-decoration:line-through}
@@ -115,7 +167,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .menu .mi{position:relative;display:flex;align-items:center;min-height:42px;padding:0 12px;border:none;background:transparent;border-radius:10px;font-size:14px;font-weight:500;color:var(--ink);text-align:left;white-space:nowrap}
 .menu .mi:hover{background:var(--band)}
 .menu .mi.del{color:var(--coral)}
-.trow.draft{background:var(--white);border-top:2px solid var(--ink)!important;border-bottom:1px solid var(--line)}
+.trow.draft{background:var(--white);border-bottom:1px solid var(--line)}
 .draft .dcell .in{font-weight:700;font-size:14px;padding:2px 2px;width:56px}
 .spacer{pointer-events:none}
 
@@ -348,12 +400,16 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 
 /* ---------- iPad berdiri & layar menengah ---------- */
 @media (max-width:1000px){
-  :root{ --tcols: 50px minmax(0,1.3fr) 94px 90px 112px minmax(0,1fr) 62px 14px; --tgap:5px; }
+  :root{ --tcols: minmax(0,1.9fr) 92px 88px 108px minmax(0,1fr) 88px 14px; --tgap:6px; }
+  .wkstrip > .label{display:none}
+  .wkstrip{padding-left:10px}
+  .wkstrip .day{padding:3px 6px 3px 3px;gap:4px}
+  .wkstrip .day small{font-size:10px}
+  .stl{font-size:11px;padding:0 9px 0 7px;min-height:26px}
   .trow .in.num{font-size:13.5px;padding-left:2px;padding-right:2px}
   .app{max-width:760px}
   .app.fin-mode{max-width:680px}
-  .status{flex-direction:column;gap:2px;align-items:stretch}
-  .st{min-height:19px;padding:0 4px;font-size:9.5px;font-weight:700;line-height:19px}
+
   #page-finance{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:18px}
   #page-finance > *{flex:none}
   .fsub{flex:none;flex-direction:column;align-items:stretch}
@@ -376,10 +432,24 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 }
 /* ---------- HP ---------- */
 @media (max-width:700px){
-  :root{ --tcols: 38px minmax(0,1fr) 64px 58px 74px 46px 10px; --tgap:2px; --rowfs:10.5px; }
+  :root{ --tcols: minmax(0,1fr) 66px 62px 76px 58px 10px; --tgap:3px; --rowfs:11px; }
   .trow .in.num{font-size:10.5px;padding-left:1px;padding-right:1px}
   .hint{font-size:10.5px;padding:3px 0}
-  .tgrid{grid-template-areas:"d n de kr sa st mo" "d k de kr sa st mo"}
+  .tgrid{grid-template-areas:"n de kr sa st mo" "k de kr sa st mo"}
+  .wkstrip{flex-wrap:wrap;border-radius:18px;padding:6px 6px;gap:4px}
+  .wkstrip .days{order:2;flex:1 0 100%}
+  .wkstrip > .label{display:block;min-width:0;flex:1;padding-left:6px}
+  .wkstrip .day{flex-direction:column;padding:2px;gap:2px;background:none!important}
+  .wkstrip .day span{order:0;width:30px;height:30px;font-size:12px}
+  .wkstrip .day small{font-size:8.5px}
+  .dsep{padding:5px 8px;font-size:11px}
+  .tfoot{padding:8px 8px 10px}
+  .tfoot .tot{flex-direction:column;align-items:flex-end;gap:2px}
+  .tfoot .tot b{font-size:22px}
+  .tfoot .tot .label{font-size:8.5px}
+  .stl{font-size:9px;padding:0 5px;min-height:22px;gap:3px}.stl i{width:5px;height:5px}
+  .rutin{gap:5px}.rutin .rh{font-size:11px}.rc{font-size:11px;min-height:28px;padding:0 9px;gap:4px}.rc .go{display:none}
+  .trow.cont .c-n{min-height:0}
   .app{padding-left:10px;padding-right:10px;gap:8px;padding-top:calc(12px + env(safe-area-inset-top))}
   .title{font-size:20px}
   .tabs a{font-size:12px;padding:6px 12px;min-height:34px}
@@ -404,7 +474,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
   .in.num{letter-spacing:-.03em}
   .dcell small{font-size:9px}.dcell b{font-size:11px}
   .draft .dcell .in{font-size:11px;width:36px}
-  .st{min-height:17px;line-height:17px;font-size:8px;padding:0 2px}
+
   .thead > div{letter-spacing:.02em;font-size:7.5px}
   .more{width:12px;font-size:13px}
   .pen{display:none}
@@ -488,6 +558,13 @@ body.dark .trow + .trow,body.dark .krow + .krow,body.dark .srow + .srow{border-t
 body.dark .overlay{background:rgba(0,0,0,.55)}
 body.dark .plc,body.dark .srow .in.plv{color:#A99AE0}
 body.dark .st.l.on{background:#7F6FC4}
+body.dark .stl{box-shadow:inset 0 0 0 1px #3A3936}
+body.dark .stl.p{background:#3A2420;color:#F08A76}
+body.dark .stl.d{background:#1F3326;color:#6CC08F}
+body.dark .stl.l{background:#3A3216;color:#E9C45A}
+body.dark .stl.lk{background:#2A2927;color:#8E8B85}
+body.dark .pltag.u{background:#3A3216;color:#E9C45A}
+body.dark .trow + .trow{border-top-color:rgba(255,255,255,.06)}
 </style>
 </head>
 <body>
@@ -508,34 +585,31 @@ body.dark .st.l.on{background:#7F6FC4}
   </header>
 
   <main id="page-transaksi">
-    <div class="toprow">
-      <section class="card hero" aria-label="Total saldo kas">
-        <div class="label">Total saldo kas</div>
-        <div class="big" id="total-saldo">Rp0</div>
-      </section>
-      <section class="card week" aria-label="Pilih tanggal">
-        <div class="week-h">
-          <span class="label" id="month-label"></span>
-          <div class="nav">
-            <button type="button" class="icon-btn" id="wk-prev" aria-label="Minggu sebelumnya">‹</button>
-            <button type="button" class="icon-btn" id="wk-next" aria-label="Minggu berikutnya">›</button>
-            <label class="icon-btn" aria-label="Pilih tanggal dari kalender">
-              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-              <input type="date" id="cal-input" aria-label="Pilih tanggal">
-            </label>
-          </div>
-        </div>
-        <div class="days" id="days"></div>
-      </section>
+    <section class="card wkstrip hidden" aria-label="Pilih tanggal">
+      <span class="label" id="month-label"></span>
+      <div class="days" id="days"></div>
+      <div class="nav">
+        <button type="button" class="icon-btn" id="wk-prev" aria-label="Minggu sebelumnya">‹</button>
+        <button type="button" class="icon-btn" id="wk-next" aria-label="Minggu berikutnya">›</button>
+      </div>
+    </section>
+    <div class="rutinbar"><section class="rutin" id="rutin" aria-label="Catatan rutin hari ini"></section>
+        <label class="icon-btn calbtn" aria-label="Pilih tanggal dari kalender">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <input type="date" id="cal-input" aria-label="Pilih tanggal">
+        </label>
     </div>
     <section class="card list" aria-label="Daftar transaksi">
       <div class="tgrid thead">
-        <div class="label c-d">Tanggal</div><div class="label c-n">Nama Transaksi</div><div class="label r c-de">Debit</div><div class="label r c-kr">Kredit</div><div class="label r c-sa">Saldo</div><div class="label c-k">Keterangan</div><div class="label c-st">Status</div><div class="c-mo"></div>
+        <div class="label c-n">Nama Transaksi</div><div class="label r c-de">Debit</div><div class="label r c-kr">Kredit</div><div class="label r c-sa">Saldo</div><div class="label c-k">Keterangan</div><div class="label r c-st">Status</div><div class="c-mo"></div>
       </div>
       <div class="hint hidden" id="trx-hint">↓ tarik ke bawah untuk melihat tanggal sebelumnya</div>
       <div class="scroll" id="trx-scroll"></div>
+      <div class="tfoot">
+        <button type="button" class="pend-btn hidden" id="btn-pending">Pending <span class="n" id="pend-n">0</span></button>
+        <div class="tot"><span class="label">Total saldo kas</span><b id="total-saldo">Rp0</b></div>
+      </div>
     </section>
-    <button type="button" class="pend-btn hidden" id="btn-pending">Pending <span class="n" id="pend-n">0</span></button>
   </main>
 
   <main id="page-finance" class="hidden">
@@ -831,7 +905,16 @@ function sortedMod(){ return S.modal.slice().sort((a,b)=> a.tanggal.localeCompar
 function computeMod(){ let prev = 0; return sortedMod().map(r=>{ const saldo = r.saldoManual!=null ? r.saldoManual : prev + (r.debit||0) - (r.kredit||0); prev = saldo; return Object.assign({}, r, { saldo }); }); }
 function modOut(r){ return { id:r.id, tanggal:r.tanggal, debit:r.debit, kredit:r.kredit, saldoManual:r.saldoManual, keterangan:r.keterangan||'', urut:r.urut }; }
 function blankNab(){ return { id:'new', tanggal: todayISO(), debit:null, kredit:null, saldoManual:null, keterangan:'' }; }
-function sortedTrx(){ return S.transaksi.slice().sort((a,b)=> a.tanggal.localeCompare(b.tanggal) || a.urut-b.urut); }
+function sortedTrx(){
+  const base = S.transaksi.slice().sort((a,b)=> a.tanggal.localeCompare(b.tanggal) || a.urut-b.urut);
+  // Dalam satu hari, transaksi dengan nama sama ditampilkan berurutan.
+  // Baris tanpa nama ikut nama baris sebelumnya (sesuai aturan nama kosong).
+  const key = new Map(), first = {}; let eff = '', day = null;
+  base.forEach((r,i)=>{ if (r.tanggal!==day){ day = r.tanggal; eff = ''; }
+    if ((r.nama||'').trim()) eff = r.nama.trim().toLowerCase();
+    const k = r.tanggal + '|' + eff; key.set(r, k); if (!(k in first)) first[k] = i; });
+  return base.map((r,i)=>[r,i]).sort((x,y)=> x[0].tanggal.localeCompare(y[0].tanggal) || first[key.get(x[0])]-first[key.get(y[0])] || x[1]-y[1]).map(x=>x[0]);
+}
 function sortedNab(){ return S.nabung.slice().sort((a,b)=> a.tanggal.localeCompare(b.tanggal) || a.urut-b.urut); }
 /* Status Pay Later: hanya catatan, tidak menambah/mengurangi saldo */
 const noCount = s => s==='Pay Later' || s==='Batal' || String(s||'').startsWith('Dicatat:');
@@ -965,9 +1048,12 @@ function dataDates(){ return [...new Set(S.transaksi.map(r=>r.tanggal))].sort();
 function defaultAnchor(){ const d = dataDates(); return d.length ? d[Math.max(0, d.length - SHOW_DAYS_TRX)] : null; }
 
 function statusHTML(s){
-  const lk = isLocked(s) ? 'disabled' : '';
-  return `<div class="status c-st ${lk?'locked':''}"><button type="button" class="st p ${s==='Pending'?'on':''}" data-s="Pending" aria-pressed="${s==='Pending'}" ${lk}>Pending</button><button type="button" class="st d ${s==='Done'?'on':''}" data-s="Done" aria-pressed="${s==='Done'}" ${lk}>Done</button><button type="button" class="st l ${s==='Pay Later'?'on':''}" data-s="Pay Later" aria-pressed="${s==='Pay Later'}" ${lk}>Pay Later</button></div>`;
+  if (s==='Batal') return '<div class="c-st"><span class="stl lk">Tidak jadi</span></div>';
+  if (String(s||'').startsWith('Dicatat:')) return '<div class="c-st"><span class="stl lk">Dicatat</span></div>';
+  const c = s==='Pending' ? 'p' : s==='Done' ? 'd' : s==='Pay Later' ? 'l' : 'none';
+  return `<div class="c-st"><button type="button" class="stl ${c}" aria-haspopup="menu" aria-label="Status: ${s||'belum ada'}. Ketuk untuk ubah"><i></i>${s||'Status'}</button></div>`;
 }
+function dayTitle(iso){ const t = toDate(iso); return HARI[t.getDay()] + ', ' + t.getDate() + ' ' + BULAN[t.getMonth()]; }
 function plTag(s){
   if (s==='Pay Later') return '<div class="pltag u">Pay Later · tidak dihitung</div>';
   if (s==='Batal') return '<div class="pltag r">Tidak jadi · tidak dihitung</div>';
@@ -977,8 +1063,7 @@ function plTag(s){
 function trxRowHTML(r, first, color){
   const manual = r.saldoManual!=null;
   const rc = r.status==='Pay Later' ? 'pl' : r.status==='Batal' ? 'batal' : String(r.status||'').startsWith('Dicatat:') ? 'lunas' : '';
-  return `<div class="trow tgrid ${first?'first':''} ${rc}" data-id="${r.id}" ${first?`data-g="${r.tanggal}"`:''} style="background:${color}">
-<div class="c-d dcell">${first?`<small>${day3(r.tanggal)}</small><b>${fmtShort(r.tanggal)}</b>`:''}</div>
+  return `${first?`<div class="dsep" data-g="${r.tanggal}">${dayTitle(r.tanggal)}${r.tanggal===todayISO()?' <span class="td">· hari ini</span>':''}</div>`:''}<div class="trow tgrid ${rc}" data-id="${r.id}">
 <div class="c-n"><input class="in nm" data-f="nama" value="${esc(r.nama)}" placeholder="—" aria-label="Nama" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="next">${plTag(r.status)}</div>
 <div class="c-de">${numIn('debit', r.debit, '', 'aria-label="Debit" enterkeyhint="next"')}</div>
 <div class="c-kr">${numIn('kredit', r.kredit, 'kre', 'aria-label="Kredit" enterkeyhint="next"')}</div>
@@ -991,8 +1076,7 @@ ${statusHTML(r.status)}
 function draftHTML(last){
   const d = trxDraft; const manual = d.saldoManual!=null;
   const sal = manual ? d.saldoManual : last + (d.debit||0) - (d.kredit||0);
-  return `<div class="trow tgrid draft" data-id="new">
-<div class="c-d dcell"><label class="dpick"><small>${day3(selDate)}</small><b>${fmtShort(selDate)}</b><input type="date" data-pick="1" value="${selDate}" aria-label="Pilih tanggal transaksi"></label></div>
+  return `<div class="dsep new">Transaksi baru ·<label class="dpick"><b>${dayTitle(selDate)}</b> ▾<input type="date" data-pick="1" value="${selDate}" aria-label="Pilih tanggal transaksi"></label></div><div class="trow tgrid draft" data-id="new">
 <div class="c-n"><input class="in nm" data-f="nama" value="${esc(d.nama)}" placeholder="Nama" aria-label="Nama" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="next"></div>
 <div class="c-de">${numIn('debit', d.debit, '', 'placeholder="Debit" aria-label="Debit" enterkeyhint="next"')}</div>
 <div class="c-kr">${numIn('kredit', d.kredit, 'kre', 'placeholder="Kredit" aria-label="Kredit" enterkeyhint="next"')}</div>
@@ -1016,9 +1100,12 @@ function renderTrx(){
   // tabel
   const st = trxScroll.scrollTop;
   const ae = document.activeElement; const keep = ae && trxScroll.contains(ae) && ae.dataset.f ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f } : null;
-  const dates = [...has].sort(); const colorOf = {}; dates.forEach((d,i)=>colorOf[d] = dayColor(i));
   let html = '', prev = null;
-  rows.forEach(r=>{ const first = r.tanggal!==prev; prev = r.tanggal; html += trxRowHTML(r, first, colorOf[r.tanggal]); });
+  let eff = '';
+  const from = addDays(selDate, -1);
+  rows.filter(r=> r.tanggal===selDate || r.tanggal===from).forEach(r=>{ const first = r.tanggal!==prev; prev = r.tanggal; if (first) eff = '';
+    const n = (r.nama||'').trim().toLowerCase(); const cont = !first && (!n || n===eff); if (n) eff = n;
+    html += trxRowHTML(r, first).replace('class="trow tgrid ', cont ? 'class="trow tgrid cont ' : 'class="trow tgrid '); });
   html += draftHTML(last) + '<div class="spacer" id="trx-spacer"></div>';
   trxScroll.innerHTML = html;
   fitSpacer();
@@ -1031,26 +1118,51 @@ function renderTrx(){
   pb.classList.toggle('hidden', !np);
   if (wasHidden !== !np) fitSpacer();
   if (modalKind==='pending') renderPendingSheet();
+  renderRutin();
+}
+let RUTIN = (()=>{ try { return JSON.parse(localStorage.getItem('kasPribadi.rutin')) } catch(e){ return null } })() ||
+  ['Omset','Pengeluaran Toko','Pengeluaran Pribadi','Smartfren','Modal','Nabung'];
+function rutinDone(nm){
+  const k = nm.toLowerCase();
+  if (k==='nabung') return S.nabung.some(r=>r.tanggal===selDate);
+  if (k==='modal') return (S.modal||[]).some(r=>r.tanggal===selDate);
+  return S.transaksi.some(r=>r.tanggal===selDate && (r.nama||'').trim().toLowerCase()===k);
+}
+function renderRutin(){
+  const el = document.getElementById('rutin'); if (!el) return;
+  const st = RUTIN.map(n=>[n, rutinDone(n)]); const ok = st.filter(x=>x[1]).length;
+  el.innerHTML = `<span class="rh">Rutin ${selDate===todayISO()?'hari ini':dayTitle(selDate)} <b class="${ok===st.length?'ok':''}">${ok}/${st.length}</b></span>` +
+    st.map(([n,d])=>`<button type="button" class="rc ${d?'ok':''}" data-rutin="${esc(n)}">${d?'✓':'<span class="pl">+</span>'} ${esc(n)}${!d && /^(modal|nabung)$/i.test(n)?' <span class="go">→ Finance</span>':''}</button>`).join('') +
+    '<button type="button" class="edit">Ubah</button>';
+}
+document.getElementById('rutin').addEventListener('click', e=>{
+  if (e.target.closest('.edit')){ openRutinEdit(); return; }
+  const b = e.target.closest('[data-rutin]'); if (!b) return;
+  const n = b.dataset.rutin, k = n.toLowerCase(); haptic(); blurActive();
+  if (k==='nabung' || k==='modal'){
+    finSub = 'simpanan'; localStorage.setItem('kasPribadi.fsub', finSub); location.hash = '#finance';
+    setTimeout(()=>{ showFinSub(); renderCurrent(); k==='nabung' ? focusNab('new','debit') : focusMod('new','debit'); }, 120);
+    return;
+  }
+  trxDraft.nama = n; trxDraft.tanggal = selDate; renderTrx(); scrollToSel();
+  setTimeout(()=>focusTrx('new', /^(omset|piutang)/i.test(n) ? 'debit' : 'kredit'), 60);
+});
+function openRutinEdit(){
+  openModal('rutin', 'Daftar catatan rutin', `<p class="rnote">Satu nama per baris, urut sesuai tampilan. Nama "Modal" dan "Nabung" dicek dari halaman Finance.</p><textarea class="rtx" id="rutin-tx" aria-label="Daftar catatan rutin">${esc(RUTIN.join('\n'))}</textarea><button type="button" class="btn" id="rutin-save" style="width:100%;margin-top:10px">Simpan</button>`);
+  document.getElementById('rutin-save').addEventListener('click', ()=>{
+    const list = [...new Set(document.getElementById('rutin-tx').value.split('\n').map(x=>capFirst(x.trim())).filter(Boolean))];
+    RUTIN = list; localStorage.setItem('kasPribadi.rutin', JSON.stringify(list)); closeModal(); renderRutin();
+  });
 }
 function anchorEl(){
   if (anchorDate){ const g = trxScroll.querySelector(`[data-g="${anchorDate}"]`); if (g) return g; }
   return trxScroll.querySelector('.draft');
 }
 /* ruang kosong di bawah supaya tanggal anchor bisa berada di paling atas */
-function fitSpacer(){
-  const sp = document.getElementById('trx-spacer'); if (!sp) return;
-  sp.style.height = '0px';
-  const a = anchorEl(); if (!a) return;
-  const rest = trxScroll.scrollHeight - a.offsetTop;
-  sp.style.height = Math.max(0, trxScroll.clientHeight - rest) + 'px';
-}
-function scrollToSel(){
-  const def = defaultAnchor();
-  const hasSel = S.transaksi.some(r=>r.tanggal===selDate);
-  anchorDate = hasSel && (!def || selDate < def) ? selDate : def;
-  requestAnimationFrame(()=>{ fitSpacer(); const a = anchorEl(); trxScroll.scrollTop = a ? a.offsetTop : 0; updateHint(); });
-}
-function updateHint(){ trxHint.classList.toggle('hidden', trxScroll.scrollTop < 8); }
+/* Tabel hanya menampilkan tanggal terpilih + sehari sebelumnya, jadi tidak perlu ruang kosong. */
+function fitSpacer(){ const sp = document.getElementById('trx-spacer'); if (sp) sp.style.height = '0px'; }
+function scrollToSel(){ requestAnimationFrame(()=>{ trxScroll.scrollTop = trxScroll.scrollHeight; }); }
+function updateHint(){ trxHint.classList.add('hidden'); }
 trxScroll.addEventListener('scroll', updateHint, { passive:true });
 window.addEventListener('resize', ()=>{ if (currentPage()==='transaksi'){ fitSpacer(); } });
 
@@ -1096,6 +1208,7 @@ function commitDraft(){
   if (!d.nama && d.debit==null && d.kredit==null && d.saldoManual==null && !d.keterangan) return false;
   draftBusy = true;
   const rec = Object.assign({}, d, { id: uid(), urut: nextUrut(), tanggal: selDate });
+  if (!rec.nama){ const above = sortedTrx().filter(r=>r.tanggal===selDate); for (let i=above.length-1;i>=0;i--){ if ((above[i].nama||'').trim()){ rec.nama = above[i].nama; break; } } }
   S.transaksi.push(rec); saveTrxRow(rec);
   trxDraft = blankTrx();
   draftBusy = false; return true;
@@ -1181,24 +1294,37 @@ function haptic(){ try{ if (navigator.vibrate && navigator.vibrate(12)) return; 
 
 /* status: hanya berubah kalau benar-benar diketuk (jari diangkat di tombol yang sama, tidak sedang scroll) */
 let stTap = null;
-trxScroll.addEventListener('pointerdown', e=>{ const b = e.target.closest('.st'); stTap = b ? { b, x:e.clientX, y:e.clientY, t:Date.now() } : null; });
+trxScroll.addEventListener('pointerdown', e=>{ if (e.target.closest('.menu')) return; const b = e.target.closest('button.stl'); stTap = b ? { b, x:e.clientX, y:e.clientY, t:Date.now() } : null; });
 trxScroll.addEventListener('pointermove', e=>{ if (stTap && Math.hypot(e.clientX-stTap.x, e.clientY-stTap.y) > 8) stTap = null; }, { passive:true });
 trxScroll.addEventListener('pointercancel', ()=>{ stTap = null; });
 trxScroll.addEventListener('scroll', ()=>{ stTap = null; }, { passive:true });
 trxScroll.addEventListener('pointerup', e=>{
   const tap = stTap; stTap = null; if (!tap) return;
-  const b = e.target.closest('.st');
+  const b = e.target.closest('button.stl');
   if (b!==tap.b || Date.now()-tap.t > 700 || Math.hypot(e.clientX-tap.x, e.clientY-tap.y) > 8) return;
   e.preventDefault();
-  const id = b.closest('[data-id]').dataset.id, st = b.dataset.s;
+  const id = b.closest('[data-id]').dataset.id;
   haptic(); blurActive();
-  setTimeout(()=>{
-    const r = getTrx(id); if (!r || isLocked(r.status)) return;
-    if (id!=='new' && r.status==='Pay Later'){ openPayLater(id, st); return; }
-    r.status = (r.status===st) ? '' : st; if (id!=='new') saveTrxRow(r); renderTrx();
-  }, 0);
+  setTimeout(()=>{ const was = openMenu && openMenu.dataset.st===id; closeMenu(); if (!was) openStatusMenu(id); }, 0);
 });
-trxScroll.addEventListener('click', e=>{ if (e.target.closest('.st')) e.preventDefault(); });
+trxScroll.addEventListener('click', e=>{ if (e.target.closest('button.stl')) e.preventDefault(); });
+const ST_OPTS = [['Pending','#E8664F'],['Done','#3E8E5E'],['Pay Later','#E0A526'],['','#C2BFB9']];
+function openStatusMenu(id){
+  const r = getTrx(id); if (!r || isLocked(r.status)) return;
+  const host = trxScroll.querySelector(`[data-id="${CSS.escape(id)}"] .c-st`); if (!host) return;
+  const m = document.createElement('div'); m.className = 'menu'; m.setAttribute('role','menu'); m.dataset.st = id;
+  if (trxScroll.getBoundingClientRect().bottom - host.getBoundingClientRect().bottom < 230) m.classList.add('up');
+  m.innerHTML = '<div class="mh">Ubah status</div>' + ST_OPTS.map(([v,c])=>`<button type="button" class="mi" role="menuitemradio" aria-checked="${(r.status||'')===v}" data-v="${v}"><span class="dot" style="background:${c}"></span>${v||'Tanpa status'}${(r.status||'')===v?'<span class="ck">✓</span>':''}</button>`).join('');
+  host.appendChild(m); openMenu = m;
+  ['pointerdown','click'].forEach(t=>m.addEventListener(t, ev=>ev.stopPropagation()));
+  m.addEventListener('click', ev=>{
+    const it = ev.target.closest('[data-v]'); if (!it) return;
+    const v = it.dataset.v; closeMenu(); haptic();
+    if (v===(r.status||'')) return;
+    if (id!=='new' && r.status==='Pay Later'){ openPayLater(id, v); return; }
+    r.status = v; if (id!=='new') saveTrxRow(r); renderTrx();
+  });
+}
 /* menu ⋯ */
 let openMenu = null;
 function closeMenu(){ if (openMenu){ openMenu.remove(); openMenu=null; } }
@@ -1216,7 +1342,7 @@ function openMore(id){
 }
 on(trxScroll, act(e=>{ const b=e.target.closest('.more'); if (!b || e.target.closest('.menu')) return undefined; return b.closest('[data-id]').dataset.id; },
   id=>{ const was = openMenu && openMenu.dataset.for===id; closeMenu(); if (!was) openMore(id); }));
-document.addEventListener('click', e=>{ if (openMenu && !openMenu.contains(e.target) && !e.target.closest('.more')) closeMenu(); });
+document.addEventListener('click', e=>{ if (openMenu && !openMenu.contains(e.target) && !e.target.closest('.more') && !e.target.closest('button.stl')) closeMenu(); });
 /* kalender */
 on(document.getElementById('days'), act(e=>{ const b=e.target.closest('.day'); return b ? b.dataset.d : undefined; }, d=>{ setSel(d); renderTrx(); scrollToSel(); }));
 on(document.getElementById('wk-prev'), act(()=>-7, n=>{ setSel(addDays(selDate,n)); renderTrx(); scrollToSel(); }));
