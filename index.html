@@ -328,6 +328,7 @@ body.dark .rc.ok{background:#1F3326;color:#6CC08F}
 .lrow .nmw .nm{overflow:hidden;text-overflow:ellipsis}
 #fsub-rekap .lrow .in.num{width:140px;flex:none}
 .lrow .in.num.auto{font-style:italic}
+.lrow .in.num.auto{cursor:default;pointer-events:none}
 .ib{flex:none;width:26px;height:26px;border:none;background:none;border-radius:8px;color:var(--faint);display:inline-flex;align-items:center;justify-content:center;padding:0}
 .ib svg{width:13px;height:13px}
 .ib.x{color:#D9A79C}.ib.sp{visibility:hidden}
@@ -942,19 +943,41 @@ function nextUrut(){ return Date.now()*1000 + (urutSeq++ % 1000); }
 
 /* Ekspresi angka: + - * / ( ). Titik = pemisah ribuan. Tanpa eval. */
 function evalExpr(raw){
-  let s = String(raw==null?'':raw).trim();
+  let s = String(raw==null?'':raw).trim().toLowerCase();
   if (s === '') return null;
-  s = s.replace(/\s+/g,'').replace(/rp/gi,'').replace(/\./g,'').replace(/,/g,'.').replace(/[x×]/gi,'*').replace(/[÷:]/g,'/');
-  if (!/^[0-9+\-*/().]+$/.test(s)) return NaN;
+  // 1.500 = seribu lima ratus, 1,5 = satu koma lima; rb/ribu/k = ribu; jt/juta = juta; % = persen
+  s = s.replace(/\s+/g,'').replace(/rp/g,'').replace(/\./g,'').replace(/,/g,'.')
+       .replace(/[x×]/g,'*').replace(/[÷:]/g,'/')
+       .replace(/juta|jt/g,'J').replace(/ribu|rb|k/g,'K');
+  if (!/^[0-9+\-*/().JK%]+$/.test(s)) return NaN;
   let i = 0;
+  // num() mengembalikan [nilai, apakahPersen]
   function num(){
-    if (s[i]==='('){ i++; const v=expr(); if(s[i]!==')') throw 0; i++; return v; }
-    if (s[i]==='-'){ i++; return -num(); }
-    if (s[i]==='+'){ i++; return num(); }
-    const m = /^\d+(\.\d+)?/.exec(s.slice(i)); if(!m) throw 0; i += m[0].length; return parseFloat(m[0]);
+    let v, pct = false;
+    if (s[i]==='('){ i++; v = expr(); if (s[i]!==')') throw 0; i++; }
+    else if (s[i]==='-'){ i++; const r = num(); return [-r[0], r[1]]; }
+    else if (s[i]==='+'){ i++; return num(); }
+    else { const m = /^\d+(\.\d+)?/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; v = parseFloat(m[0]); }
+    while (s[i]==='K' || s[i]==='J' || s[i]==='%'){
+      if (s[i]==='K') v *= 1000; else if (s[i]==='J') v *= 1000000; else { v /= 100; pct = true; }
+      i++;
+    }
+    return [v, pct];
   }
-  function term(){ let v=num(); while(s[i]==='*'||s[i]==='/'){ const o=s[i++]; const r=num(); if(o==='*') v*=r; else { if(r===0) throw 0; v/=r; } } return v; }
-  function expr(){ let v=term(); while(s[i]==='+'||s[i]==='-'){ const o=s[i++]; const r=term(); v = o==='+' ? v+r : v-r; } return v; }
+  function term(){
+    let [v, pct] = num();
+    while (s[i]==='*' || s[i]==='/'){ const o = s[i++]; const [r] = num(); pct = false; if (o==='*') v *= r; else { if (r===0) throw 0; v /= r; } }
+    return [v, pct];
+  }
+  function expr(){
+    let [v] = term();
+    while (s[i]==='+' || s[i]==='-'){
+      const o = s[i++]; const [r, pct] = term();
+      const add = pct ? v * r : r;          // 850.000+10% = 935.000
+      v = o==='+' ? v + add : v - add;
+    }
+    return v;
+  }
   try { const v = expr(); if (i !== s.length || !isFinite(v)) return NaN; return Math.round(v); }
   catch(e){ return NaN; }
 }
@@ -991,10 +1014,13 @@ function sortedTrx(){
   const base = S.transaksi.slice().sort((a,b)=> a.tanggal.localeCompare(b.tanggal) || a.urut-b.urut);
   // Dalam satu hari, transaksi dengan nama sama ditampilkan berurutan.
   // Baris tanpa nama ikut nama baris sebelumnya (sesuai aturan nama kosong).
-  const key = new Map(), first = {}; let eff = '', day = null;
-  base.forEach((r,i)=>{ if (r.tanggal!==day){ day = r.tanggal; eff = ''; }
-    if ((r.nama||'').trim()) eff = r.nama.trim().toLowerCase();
-    const k = r.tanggal + '|' + eff; key.set(r, k); if (!(k in first)) first[k] = i; });
+  // Baris "Penyesuaian" jadi pembatas: baris setelahnya membentuk kelompok baru walau namanya sama.
+  const key = new Map(), first = {}; let eff = '', day = null, seg = 0;
+  base.forEach((r,i)=>{ if (r.tanggal!==day){ day = r.tanggal; eff = ''; seg = 0; }
+    const nm = (r.nama||'').trim().toLowerCase();
+    if (nm.startsWith('penyesuaian')) seg++;
+    if (nm) eff = nm;
+    const k = r.tanggal + '|' + seg + '|' + eff; key.set(r, k); if (!(k in first)) first[k] = i; });
   return base.map((r,i)=>[r,i]).sort((x,y)=> x[0].tanggal.localeCompare(y[0].tanggal) || first[key.get(x[0])]-first[key.get(y[0])] || x[1]-y[1]).map(x=>x[0]);
 }
 function sortedNab(){ return S.nabung.slice().sort((a,b)=> a.tanggal.localeCompare(b.tanggal) || a.urut-b.urut); }
@@ -1100,7 +1126,7 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 });
 
 /* ---------- Routing ---------- */
-const APP_VERSION = '11';
+const APP_VERSION = '12';
 document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
 const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee'];
 function hashKey(){ return location.hash.replace('#',''); }
@@ -1935,15 +1961,15 @@ function saveFinItems(it){ S.finItems = { plus: it.plus, minus: it.minus.filter(
 function getFin(date){ const it = finItems(); return S.finance[date] || { plus: it.plus.map(n=>({nama:n, nominal:null})), minus: it.minus.map(n=>({nama:n, nominal:null, auto: isFix(n)})) }; }
 function saldoAt(rows, date){ let v = 0; for (const r of rows){ if (r.tanggal > date) break; v = r.saldo; } return v; }
 function autoVal(nama, date){ const k = nama.toLowerCase(); return k==='uang tabungan' ? saldoAt(computeNab(), date) : k==='modal' ? saldoAt(computeMod(), date) : null; }
-function minusVal(x, date){ return x.auto && isFix(x.nama) ? autoVal(x.nama, date) : x.nominal; }
+function minusVal(x, date){ return isFix(x.nama) ? autoVal(x.nama, date) : x.nominal; }
 function finCalc(f, date){
   const total = f.plus.reduce((a,x)=>a+(x.nominal||0),0);
   const saldo = total - f.minus.reduce((a,x)=>a+(minusVal(x,date)||0),0);
   return { total, saldo };
 }
-function finIsEmpty(f){ return f.plus.every(x=>x.nominal==null) && f.minus.every(x=>x.auto || x.nominal==null); }
+function finIsEmpty(f){ return f.plus.every(x=>x.nominal==null) && f.minus.every(x=>isFix(x.nama) || x.nominal==null); }
 function finFmt(k,v){ const t=fmtRp(v); return (k.startsWith('m:') && v>0) ? '− '+t : t; }
-function finOut(f, date){ return { plus: f.plus.map(x=>({nama:x.nama, nominal:x.nominal})), minus: f.minus.map(x=>({nama:x.nama, nominal: minusVal(x,date), auto: !!(x.auto && isFix(x.nama))})) }; }
+function finOut(f, date){ return { plus: f.plus.map(x=>({nama:x.nama, nominal:x.nominal})), minus: f.minus.map(x=>({nama:x.nama, nominal: minusVal(x,date), auto: isFix(x.nama)})) }; }
 function pushFin(date){
   const f = S.finance[date];
   if (!f || finIsEmpty(f)){ delete S.finance[date]; Sync.push('saveFinanceDay', { tanggal: date, data: null }, 'fin:'+date); }
@@ -1985,7 +2011,7 @@ function renderPanel(side){
     const name = ed(l,i)
       ? `<input class="in xn" data-ren="${k}" data-sug="finx" value="${esc(x.nama)}" aria-label="Nama item" autocomplete="off" autocapitalize="words" enterkeyhint="done">`
       : `<span class="nm">${esc(x.nama)}</span>${fix ? '' : `<button type="button" class="ib" data-act="ren" data-l="${l}" data-i="${i}" aria-label="Ganti nama ${esc(x.nama)}">${PENF}</button>`}`;
-    return `<div class="lrow ${l==='m'?'tab':''} ${ed(l,i)?'ed':''}"><div class="nmw">${name}</div><input class="in num ${fix && x.auto ? 'auto':''}" data-k="${k}" inputmode="decimal" autocomplete="off" value="${finFmt(k,val)}" aria-label="Nominal ${esc(x.nama)}" enterkeyhint="next">${fix ? '<span class="ib sp"></span>' : `<button type="button" class="ib x" data-act="del" data-l="${l}" data-i="${i}" aria-label="Hapus ${esc(x.nama)}">${XIC}</button>`}</div>`;
+    return `<div class="lrow ${l==='m'?'tab':''} ${ed(l,i)?'ed':''}"><div class="nmw">${name}</div>${fix ? `<input class="in num auto" readonly tabindex="-1" value="${finFmt(k,val)}" aria-label="${esc(x.nama)}, otomatis dari halaman Simpanan">` : `<input class="in num" data-k="${k}" inputmode="decimal" autocomplete="off" value="${finFmt(k,val)}" aria-label="Nominal ${esc(x.nama)}" enterkeyhint="next">`}${fix ? '<span class="ib sp"></span>' : `<button type="button" class="ib x" data-act="del" data-l="${l}" data-i="${i}" aria-label="Hapus ${esc(x.nama)}">${XIC}</button>`}</div>`;
   };
   const add = (l, label)=> ed(l,-1)
     ? `<div class="lrow ${l==='m'?'tab':''} ed"><div class="nmw"><input class="in xn" data-ren="${l}:-1" data-sug="finx" value="" placeholder="${label}" aria-label="${label}" autocomplete="off" autocapitalize="words" enterkeyhint="done"></div></div>`
@@ -2001,7 +2027,7 @@ function commitFin(side, el){
   const date = viewDate(side); const [l, i] = el.dataset.k.split(':');
   const n = evalExpr(el.value); if (Number.isNaN(n)){ flagErr(el); return false; }
   const f = ensureFin(date); const x = (l==='p' ? f.plus : f.minus)[+i];
-  if (l==='m' && isFix(x.nama)){ x.auto = n==null; x.nominal = n; } else x.nominal = n;
+  if (l==='m' && isFix(x.nama)) return true; x.nominal = n;
   pushFin(date); persist(); return true;
 }
 /* Ganti nama / tambah / hapus item: berlaku untuk tanggal kolom itu dan seterusnya. Tanggal sebelumnya tidak berubah. */
