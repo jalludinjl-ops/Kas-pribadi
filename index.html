@@ -39,6 +39,18 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .tabs{display:flex;gap:2px;background:var(--card);border-radius:999px;padding:4px}
 .tabs a{text-decoration:none;color:var(--mut);font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px;min-height:38px;display:flex;align-items:center}
 .tabs a[aria-current="page"]{background:var(--inkbg);color:var(--onink)}
+/* Header: judul di tengah, versi di bawahnya, menu di baris bawah */
+header.top{flex-wrap:wrap;justify-content:center;position:relative;row-gap:12px;min-height:48px}
+header.top .title{flex:1 0 100%;flex-direction:column;align-items:center;gap:0;line-height:1.05;min-height:48px;justify-content:center;text-align:center}
+header.top .title .ver{font-size:10.5px;font-style:italic;font-weight:500;letter-spacing:0;color:var(--mut);opacity:.6;margin-top:3px}
+header.top .title .sync{font-size:11px;margin-top:2px}
+header.top .top-right{display:contents}
+header.top #btn-theme{position:absolute;left:0;top:2px}
+header.top #btn-riwayat{position:absolute;right:0;top:2px;padding:0;width:44px;justify-content:center}
+header.top #btn-riwayat .rw-t{display:none}
+header.top nav.tabs{order:3;max-width:100%;overflow-x:auto;scrollbar-width:none}
+header.top nav.tabs::-webkit-scrollbar{display:none}
+header.top nav.tabs a{white-space:nowrap;flex:none;padding:8px 15px}
 .pill-btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:none;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;min-height:44px}
 
 .in{display:block;width:100%;text-overflow:ellipsis;border:none;background:transparent;outline:none;border-radius:9px;padding:6px 6px;font-size:16px;min-width:0}
@@ -287,6 +299,19 @@ body.dark .rc.ok{background:#1F3326;color:#6CC08F}
 .lrow .in.xn::placeholder{font-size:12px}
 .lrow.total{background:var(--band);font-weight:700;font-size:13.5px;min-height:35px;padding-right:12px}
 .lrow.tab .nm,.lrow.tab .in{color:var(--coral)}
+.lrow .nmw{display:flex;align-items:center;gap:2px;min-width:0;flex:1}
+.lrow .nmw .nm{overflow:hidden;text-overflow:ellipsis}
+#fsub-rekap .lrow .in.num{width:140px;flex:none}
+.lrow .in.num.auto{font-style:italic}
+.ib{flex:none;width:26px;height:26px;border:none;background:none;border-radius:8px;color:var(--faint);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.ib svg{width:13px;height:13px}
+.ib.x{color:#D9A79C}.ib.sp{visibility:hidden}
+.lrow.tab .ib{color:#E9A99B}
+button.lrow.add{width:100%;border:none;border-top:1px solid var(--line);background:none;color:var(--faint);font-size:12.5px;justify-content:flex-start;gap:8px;font-family:inherit}
+button.lrow.add b{color:var(--coral);font-weight:700}
+.lrow.ed{background:#FFF7E8}
+body.dark .lrow.ed{background:#2E2A1E}
+.lrow.ed .in.xn{width:auto;flex:1;color:var(--ink);border-bottom:1.5px solid var(--coral);border-radius:0;padding:4px 0}
 .lrow.tab .in.xn::placeholder{color:#F1B3A6}
 .bal{background:var(--white);border-radius:18px;padding:7px 14px;box-shadow:inset 0 0 0 1.5px var(--line)}
 .bal .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -499,6 +524,10 @@ body.dark .rc.ok{background:#1F3326;color:#6CC08F}
   .lrow .in.num{font-size:11px;width:66%}
   .lrow .in.xn{font-size:11px;width:52%}
   .lrow .in.xn::placeholder{font-size:10.5px}
+  #fsub-rekap .lrow .in.num{width:84px;font-size:11px}
+  .ib{width:18px;height:22px}.ib svg{width:11px;height:11px}
+  .lrow{gap:3px}
+  .lrow.ed .in.xn{width:auto}
   .lrow.total{font-size:11.5px;padding-right:8px}
   .datepill{font-size:11px;padding:6px 10px;min-height:32px}
   .bal{padding:8px 10px;border-radius:14px}.bal .v{font-size:14px}.bal .label{font-size:9px}.bal .dif{font-size:11.5px;margin-top:4px;padding-top:4px}
@@ -514,8 +543,12 @@ body.dark .rc.ok{background:#1F3326;color:#6CC08F}
   .chips .stat{padding:5px 9px}.chips .stat .v{font-size:12.5px}
   .shp-foot{padding:8px 12px;gap:12px}
   .thm{width:34px;height:34px}
-  .top-right{gap:4px}.pill-btn .rw-t{display:none}.pill-btn{padding:7px 9px}
-  .tabs a{padding:6px 9px}
+  .top-right{gap:4px}.pill-btn .rw-t{display:none}
+  header.top{row-gap:8px;min-height:40px}
+  header.top .title{min-height:40px}
+  header.top #btn-riwayat{width:36px;min-height:36px}
+  header.top nav.tabs{align-self:stretch;width:100%}
+  header.top nav.tabs a{padding:6px 11px}
   #page-catatan{gap:8px;border-radius:18px}
   #tab-scroll{max-height:220px}
   .stats{display:none}
@@ -570,7 +603,7 @@ body.dark .trow + .trow{border-top-color:rgba(255,255,255,.06)}
 <body>
 <div class="app">
   <header class="top">
-    <div class="title"><span id="page-title">Kas Pribadi</span><span id="sync-badge" class="sync hidden">• menyimpan…</span></div>
+    <div class="title"><span id="page-title">KAS PRIBADI</span><span class="ver" id="app-ver"></span><span id="sync-badge" class="sync hidden">• menyimpan…</span></div>
     <div class="top-right">
       <button type="button" class="thm" id="btn-theme" aria-label="Ganti mode terang/gelap"></button>
       <button type="button" class="pill-btn hidden" id="btn-riwayat">
@@ -578,7 +611,10 @@ body.dark .trow + .trow{border-top-color:rgba(255,255,255,.06)}
       </button>
       <nav class="tabs" aria-label="Halaman">
         <a href="#transaksi" id="tab-transaksi">Transaksi</a>
-        <a href="#finance" id="tab-finance">Finance</a>
+        <a href="#simpanan" id="tab-simpanan">Simpanan</a>
+        <a href="#rekap" id="tab-rekap">Rekap Saldo</a>
+        <a href="#keluarga" id="tab-keluarga">Belanja Keluarga</a>
+        <a href="#shopee" id="tab-shopee">Shopee</a>
         <a href="#catatan" id="tab-catatan">Catatan</a>
       </nav>
     </div>
@@ -613,7 +649,7 @@ body.dark .trow + .trow{border-top-color:rgba(255,255,255,.06)}
   </main>
 
   <main id="page-finance" class="hidden">
-    <nav class="subtabs" id="fin-subtabs" aria-label="Halaman Finance">
+    <nav class="subtabs hidden" id="fin-subtabs" aria-hidden="true">
       <button type="button" data-sub="simpanan">Simpanan</button><button type="button" data-sub="rekap">Rekap Saldo</button><button type="button" data-sub="keluarga">Belanja Keluarga</button><button type="button" data-sub="shopee">Shopee</button>
     </nav>
     <div class="fsub" id="fsub-simpanan">
@@ -701,7 +737,7 @@ body.dark .trow + .trow{border-top-color:rgba(255,255,255,.06)}
 <div class="overlay hidden" id="riwayat" role="dialog" aria-modal="true" aria-labelledby="riwayat-title">
   <div class="sheet">
     <div class="sheet-h">
-      <h2 id="riwayat-title">Riwayat Finance</h2>
+      <h2 id="riwayat-title">Riwayat Rekap Saldo</h2>
       <button type="button" class="icon-btn" id="riwayat-close" aria-label="Tutup">✕</button>
     </div>
     <ul class="hist" id="riwayat-list"></ul>
@@ -805,6 +841,7 @@ const Sync = {
     if (Array.isArray(d.keluarga)) S.keluarga = d.keluarga;
     if (Array.isArray(d.modal)) S.modal = d.modal;
     if (Array.isArray(d.shopee)) S.shopee = d.shopee;
+    if (d.finItems && Array.isArray(d.finItems.plus)) S.finItems = d.finItems;
     if (d.namaList && d.namaList.length) S.namaList = d.namaList;
     persist(); refreshView();
     if (!this.pulledOnce){ this.pulledOnce = true; scrollToSel(); scrollEnd('nab-scroll'); scrollEnd('tab-scroll'); scrollEnd('kel-scroll'); scrollEnd('mod-scroll'); scrollEnd('shp-scroll'); }
@@ -981,7 +1018,7 @@ function capAll(){
   (S.bayar||[]).forEach(b=>{ b.keterangan = capFirst(b.keterangan); });
   (S.shopee||[]).forEach(r=>{ r.nama = capFirst(r.nama); });
   [...(S.nabung||[]), ...(S.modal||[])].forEach(r=>{ r.keterangan = capFirst(r.keterangan); });
-  Object.values(S.finance||{}).forEach(f=>[...(f.extraBefore||[]), ...(f.extraAfter||[])].forEach(x=>{ if (x) x.nama = capFirst(x.nama); }));
+  normAllFin(); Object.values(S.finance||{}).forEach(f=>[...f.plus, ...f.minus].forEach(x=>{ x.nama = capFirst(x.nama); }));
 }
 
 /* ---------- Mode terang / gelap ---------- */
@@ -1017,17 +1054,25 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 });
 
 /* ---------- Routing ---------- */
-function currentPage(){ return location.hash === '#finance' ? 'finance' : location.hash === '#catatan' ? 'catatan' : 'transaksi'; }
+const APP_VERSION = '10';
+document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
+const FIN_SUBS = ['simpanan','rekap','keluarga','shopee'];
+function hashKey(){ return location.hash.replace('#',''); }
+function currentPage(){ const h = hashKey(); return (h==='finance' || FIN_SUBS.includes(h)) ? 'finance' : h==='catatan' ? 'catatan' : 'transaksi'; }
 function showPage(){
+  const h = hashKey();
+  if (h==='finance'){ history.replaceState(null, '', '#'+finSub); }
+  else if (FIN_SUBS.includes(h) && finSub!==h){ finSub = h; localStorage.setItem('kasPribadi.fsub', finSub); }
   const p = currentPage();
+  try { localStorage.setItem('kasPribadi.page', location.hash || '#transaksi'); } catch(e){}
   document.querySelector('.app').classList.toggle('fin-mode', p==='finance');
   document.getElementById('page-transaksi').classList.toggle('hidden', p!=='transaksi');
   document.getElementById('page-finance').classList.toggle('hidden', p!=='finance');
   document.getElementById('page-catatan').classList.toggle('hidden', p!=='catatan');
   showFinSub();
-  document.getElementById('page-title').textContent = p==='finance' ? 'Finance' : p==='catatan' ? 'Catatan' : 'Kas Pribadi';
-  ['transaksi','finance','catatan'].forEach(x=>document.getElementById('tab-'+x).removeAttribute('aria-current'));
-  document.getElementById('tab-'+p).setAttribute('aria-current','page');
+  const act = p==='finance' ? finSub : p;
+  ['transaksi',...FIN_SUBS,'catatan'].forEach(x=>document.getElementById('tab-'+x).removeAttribute('aria-current'));
+  document.getElementById('tab-'+act).setAttribute('aria-current','page');
   renderCurrent();
   if (p==='transaksi') scrollToSel(); else if (p==='finance'){ scrollEnd('nab-scroll'); scrollEnd('mod-scroll'); scrollEnd('kel-scroll'); scrollEnd('shp-scroll'); } else scrollEnd('tab-scroll');
 }
@@ -1132,7 +1177,7 @@ function renderRutin(){
   const el = document.getElementById('rutin'); if (!el) return;
   const st = RUTIN.map(n=>[n, rutinDone(n)]); const ok = st.filter(x=>x[1]).length;
   el.innerHTML = `<span class="rh">Rutin ${selDate===todayISO()?'hari ini':dayTitle(selDate)} <b class="${ok===st.length?'ok':''}">${ok}/${st.length}</b></span>` +
-    st.map(([n,d])=>`<button type="button" class="rc ${d?'ok':''}" data-rutin="${esc(n)}">${d?'✓':'<span class="pl">+</span>'} ${esc(n)}${!d && /^(modal|nabung)$/i.test(n)?' <span class="go">→ Finance</span>':''}</button>`).join('') +
+    st.map(([n,d])=>`<button type="button" class="rc ${d?'ok':''}" data-rutin="${esc(n)}">${d?'✓':'<span class="pl">+</span>'} ${esc(n)}${!d && /^(modal|nabung)$/i.test(n)?' <span class="go">→ Simpanan</span>':''}</button>`).join('') +
     '<button type="button" class="edit">Ubah</button>';
 }
 document.getElementById('rutin').addEventListener('click', e=>{
@@ -1140,7 +1185,7 @@ document.getElementById('rutin').addEventListener('click', e=>{
   const b = e.target.closest('[data-rutin]'); if (!b) return;
   const n = b.dataset.rutin, k = n.toLowerCase(); haptic(); blurActive();
   if (k==='nabung' || k==='modal'){
-    finSub = 'simpanan'; localStorage.setItem('kasPribadi.fsub', finSub); location.hash = '#finance';
+    finSub = 'simpanan'; localStorage.setItem('kasPribadi.fsub', finSub); location.hash = '#simpanan';
     setTimeout(()=>{ showFinSub(); renderCurrent(); k==='nabung' ? focusNab('new','debit') : focusMod('new','debit'); }, 120);
     return;
   }
@@ -1148,7 +1193,7 @@ document.getElementById('rutin').addEventListener('click', e=>{
   setTimeout(()=>focusTrx('new', /^(omset|piutang)/i.test(n) ? 'debit' : 'kredit'), 60);
 });
 function openRutinEdit(){
-  openModal('rutin', 'Daftar catatan rutin', `<p class="rnote">Satu nama per baris, urut sesuai tampilan. Nama "Modal" dan "Nabung" dicek dari halaman Finance.</p><textarea class="rtx" id="rutin-tx" aria-label="Daftar catatan rutin">${esc(RUTIN.join('\n'))}</textarea><button type="button" class="btn" id="rutin-save" style="width:100%;margin-top:10px">Simpan</button>`);
+  openModal('rutin', 'Daftar catatan rutin', `<p class="rnote">Satu nama per baris, urut sesuai tampilan. Nama "Modal" dan "Nabung" dicek dari halaman Simpanan.</p><textarea class="rtx" id="rutin-tx" aria-label="Daftar catatan rutin">${esc(RUTIN.join('\n'))}</textarea><button type="button" class="btn" id="rutin-save" style="width:100%;margin-top:10px">Simpan</button>`);
   document.getElementById('rutin-save').addEventListener('click', ()=>{
     const list = [...new Set(document.getElementById('rutin-tx').value.split('\n').map(x=>capFirst(x.trim())).filter(Boolean))];
     RUTIN = list; localStorage.setItem('kasPribadi.rutin', JSON.stringify(list)); closeModal(); renderRutin();
@@ -1813,19 +1858,53 @@ kelCard.addEventListener('input', e=>{
 /* =========================================================
    FINANCE — DUA TANGGAL (kolom)
    ========================================================= */
-function blankFin(){ return { sumber:{}, extraBefore:[{nama:'',nominal:null},{nama:'',nominal:null}], tabungan:null, extraAfter:[{nama:'',nominal:null},{nama:'',nominal:null}] }; }
-function getFin(date){ return S.finance[date] || blankFin(); }
-function finCalc(f){
-  const total = SUMBER.reduce((a,k)=>a+(f.sumber[k]||0),0) + f.extraBefore.reduce((a,x)=>a+(x.nominal||0),0);
-  const saldo = total - (f.tabungan||0) - f.extraAfter.reduce((a,x)=>a+(x.nominal||0),0);
+/* Rekap Saldo per tanggal: { plus:[{nama,nominal}], minus:[{nama,nominal,auto}] }.
+   Daftar item pokok (S.finItems) muncul otomatis di setiap tanggal yang belum diisi.
+   Tanggal yang sudah diisi menyimpan daftar itemnya sendiri, jadi riwayat tidak berubah. */
+const FIX_MINUS = ['Uang Tabungan','Modal'];
+const isFix = n => FIX_MINUS.some(x=>x.toLowerCase()===String(n||'').trim().toLowerCase());
+function normFin(f){
+  if (!f || typeof f!=='object') return null;
+  if (Array.isArray(f.plus)) return { plus: f.plus.map(x=>({nama:String(x.nama||''), nominal: x.nominal==null?null:+x.nominal})), minus: fixMinus((f.minus||[]).map(x=>({nama:String(x.nama||''), nominal: x.nominal==null?null:+x.nominal, auto: !!x.auto}))) };
+  // bentuk lama (sebelum Versi 10)
+  const plus = SUMBER.map(k=>({ nama:k, nominal: f.sumber && f.sumber[k]!=null ? f.sumber[k] : null }));
+  (f.extraBefore||[]).forEach(x=>{ if (x && (x.nama || x.nominal!=null)) plus.push({ nama: x.nama || 'Lainnya', nominal: x.nominal }); });
+  const minus = [{ nama:'Uang Tabungan', nominal: f.tabungan!=null ? f.tabungan : null, auto: f.tabungan==null }];
+  (f.extraAfter||[]).forEach(x=>{ if (x && (x.nama || x.nominal!=null)) minus.push({ nama: x.nama || 'Potongan', nominal: x.nominal, auto: false }); });
+  return { plus, minus: fixMinus(minus) };
+}
+function fixMinus(list){
+  const out = FIX_MINUS.map(n=>{ const x = list.find(y=>y.nama.trim().toLowerCase()===n.toLowerCase()); return x ? Object.assign(x, { nama:n }) : { nama:n, nominal:null, auto:true }; });
+  return out.concat(list.filter(y=>!isFix(y.nama)));
+}
+function normAllFin(){ Object.keys(S.finance||{}).forEach(d=>{ const f = normFin(S.finance[d]); if (f) S.finance[d] = f; else delete S.finance[d]; }); }
+function finItems(){
+  const it = S.finItems;
+  if (it && Array.isArray(it.plus) && Array.isArray(it.minus)) return { plus: it.plus.slice(), minus: FIX_MINUS.concat(it.minus.filter(n=>!isFix(n))) };
+  // belum ada daftar: ambil dari catatan terakhir
+  const ds = Object.keys(S.finance||{}).sort(); const last = ds.length ? S.finance[ds[ds.length-1]] : null;
+  return last ? { plus: last.plus.map(x=>x.nama), minus: last.minus.map(x=>x.nama) } : { plus: SUMBER.slice(), minus: FIX_MINUS.slice() };
+}
+function saveFinItems(it){ S.finItems = { plus: it.plus, minus: it.minus.filter(n=>!isFix(n)) }; Sync.push('saveFinItems', { items: S.finItems }, 'finitems'); }
+function getFin(date){ const it = finItems(); return S.finance[date] || { plus: it.plus.map(n=>({nama:n, nominal:null})), minus: it.minus.map(n=>({nama:n, nominal:null, auto: isFix(n)})) }; }
+function saldoAt(rows, date){ let v = 0; for (const r of rows){ if (r.tanggal > date) break; v = r.saldo; } return v; }
+function autoVal(nama, date){ const k = nama.toLowerCase(); return k==='uang tabungan' ? saldoAt(computeNab(), date) : k==='modal' ? saldoAt(computeMod(), date) : null; }
+function minusVal(x, date){ return x.auto && isFix(x.nama) ? autoVal(x.nama, date) : x.nominal; }
+function finCalc(f, date){
+  const total = f.plus.reduce((a,x)=>a+(x.nominal||0),0);
+  const saldo = total - f.minus.reduce((a,x)=>a+(minusVal(x,date)||0),0);
   return { total, saldo };
 }
-function finIsEmpty(f){ return SUMBER.every(k=>f.sumber[k]==null) && f.tabungan==null && f.extraBefore.every(x=>!x.nama&&x.nominal==null) && f.extraAfter.every(x=>!x.nama&&x.nominal==null); }
-function finFmt(k,v){ const t=fmtRp(v); return ((k==='tab' || k.startsWith('xav')) && v>0) ? '− '+t : t; }
+function finIsEmpty(f){ return f.plus.every(x=>x.nominal==null) && f.minus.every(x=>x.auto || x.nominal==null); }
+function finFmt(k,v){ const t=fmtRp(v); return (k.startsWith('m:') && v>0) ? '− '+t : t; }
+function finOut(f, date){ return { plus: f.plus.map(x=>({nama:x.nama, nominal:x.nominal})), minus: f.minus.map(x=>({nama:x.nama, nominal: minusVal(x,date), auto: !!(x.auto && isFix(x.nama))})) }; }
+function pushFin(date){
+  const f = S.finance[date];
+  if (!f || finIsEmpty(f)){ delete S.finance[date]; Sync.push('saveFinanceDay', { tanggal: date, data: null }, 'fin:'+date); }
+  else Sync.push('saveFinanceDay', { tanggal: date, data: finOut(f, date) }, 'fin:'+date);
+}
 /* saldo catatan (halaman Transaksi) sampai akhir tanggal tsb */
 function saldoCatatan(date){ let v = 0; for (const r of computeTrx()){ if (r.tanggal > date) break; v = r.saldo; } return v; }
-/* Kolom Finance: otomatis tiap hari (kanan = hari ini, kiri = tanggal terakhir yang sudah diisi).
-   Pilihan manual hanya berlaku sampai hari itu. */
 /* Dua kolom selalu berurutan: kolom yang dipilih = tanggal itu, kolom sebelahnya = hari sebelumnya.
    Setiap hari baru, kolom yang terakhir dipilih kembali ke hari ini. */
 function viewDate(side){
@@ -1834,6 +1913,7 @@ function viewDate(side){
   return side===main ? d : addDays(d, -1);
 }
 function setView(side, date){ S.view.main = side; S.view.mainDate = date; S.view.manualDay = todayISO(); persist(); }
+let finEdit = null;   // { side, list:'p'|'m', i } baris yang sedang diganti nama; i = -1 untuk item baru
 function renderPanels(){ renderPanel('left'); renderPanel('right'); requestAnimationFrame(fitPanels); }
 /* Dua kolom tanggal selalu muat satu layar di iPad landscape: baris dirapatkan otomatis kalau tinggi layar kurang */
 function fitPanels(){
@@ -1847,41 +1927,97 @@ function fitPanels(){
   for (let h = 29; h >= 18 && over(); h--) cols.forEach(c=>c.style.setProperty('--frh', h+'px'));
 }
 window.addEventListener('resize', ()=>{ if (currentPage()==='finance') fitPanels(); });
+const PENF = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+const XIC = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function renderPanel(side){
-  const date = viewDate(side); const f = getFin(date); const c = finCalc(f);
+  const date = viewDate(side); const f = getFin(date); const c = finCalc(f, date);
   const cat = saldoCatatan(date), dif = c.saldo - cat;
-  const vin = (k,v,cls,extra)=>`<input class="in num ${cls||''}" data-k="${k}" inputmode="decimal" autocomplete="off" value="${finFmt(k,v)}" aria-label="Nominal" enterkeyhint="next" ${extra||''}>`;
-  const xrow = (pre,i,x,ph)=>`<div class="lrow ${pre==='xa'?'tab':''}"><input class="in xn" data-sug="finx" data-k="${pre}n:${i}" value="${esc(x.nama)}" placeholder="${ph}" aria-label="Nama" autocomplete="off" autocapitalize="words" enterkeyhint="next">${vin(pre+'v:'+i, x.nominal)}</div>`;
+  const ed = (l,i)=> finEdit && finEdit.side===side && finEdit.list===l && finEdit.i===i;
+  const row = (l, x, i)=>{
+    const fix = l==='m' && isFix(x.nama); const k = l+':'+i;
+    const val = l==='m' ? minusVal(x, date) : x.nominal;
+    const name = ed(l,i)
+      ? `<input class="in xn" data-ren="${k}" data-sug="finx" value="${esc(x.nama)}" aria-label="Nama item" autocomplete="off" autocapitalize="words" enterkeyhint="done">`
+      : `<span class="nm">${esc(x.nama)}</span>${fix ? '' : `<button type="button" class="ib" data-act="ren" data-l="${l}" data-i="${i}" aria-label="Ganti nama ${esc(x.nama)}">${PENF}</button>`}`;
+    return `<div class="lrow ${l==='m'?'tab':''} ${ed(l,i)?'ed':''}"><div class="nmw">${name}</div><input class="in num ${fix && x.auto ? 'auto':''}" data-k="${k}" inputmode="decimal" autocomplete="off" value="${finFmt(k,val)}" aria-label="Nominal ${esc(x.nama)}" enterkeyhint="next">${fix ? '<span class="ib sp"></span>' : `<button type="button" class="ib x" data-act="del" data-l="${l}" data-i="${i}" aria-label="Hapus ${esc(x.nama)}">${XIC}</button>`}</div>`;
+  };
+  const add = (l, label)=> ed(l,-1)
+    ? `<div class="lrow ${l==='m'?'tab':''} ed"><div class="nmw"><input class="in xn" data-ren="${l}:-1" data-sug="finx" value="" placeholder="${label}" aria-label="${label}" autocomplete="off" autocapitalize="words" enterkeyhint="done"></div></div>`
+    : `<button type="button" class="lrow add ${l==='m'?'tab':''}" data-act="add" data-l="${l}"><b>+</b>${label}</button>`;
   document.getElementById('panel-'+side).innerHTML = `<label class="datepill ${side==='left'?'coral':''}">${CAL}<small>${day3(date)}</small>${fmtDate(date)}<input type="date" data-side="${side}" value="${date}" aria-label="Pilih tanggal"></label>
 <div class="bal"><div class="top"><span class="label">Saldo</span><span class="v">${fmtRp(cat)}</span></div>${S.finance[date] ? `<div class="dif ${dif<0?'neg':dif>0?'pos':''}">${dif>0?'+':dif<0?'−':''}${fmtRp(Math.abs(dif))}</div>` : '<div class="dif none">—</div>'}</div>
-<div class="lcard">${SUMBER.map(k=>`<div class="lrow"><span class="nm">${k}</span>${vin('src:'+k, f.sumber[k])}</div>`).join('')}${f.extraBefore.map((x,i)=>xrow('xb',i,x,'+ Lainnya')).join('')}</div>
-<div class="lcard"><div class="lrow total"><span>Total</span><span>${fmtRp(c.total)}</span></div><div class="lrow tab"><span class="nm">Uang Tabungan</span>${vin('tab', f.tabungan, '', 'data-minus="1"')}</div>${f.extraAfter.map((x,i)=>xrow('xa',i,x,'+ Potongan')).join('')}</div>
+<div class="lcard">${f.plus.map((x,i)=>row('p',x,i)).join('')}${add('p','Tambah item')}</div>
+<div class="lcard"><div class="lrow total"><span>Total</span><span>${fmtRp(c.total)}</span></div>${f.minus.map((x,i)=>row('m',x,i)).join('')}${add('m','Tambah potongan')}</div>
 <div class="saldo-pill"><span class="label">Saldo</span><span class="v">${fmtRp(c.saldo)}</span></div>`;
 }
+function ensureFin(date){ if (!S.finance[date]) S.finance[date] = getFin(date); return S.finance[date]; }
 function commitFin(side, el){
-  const date = viewDate(side); const k = el.dataset.k; const v = el.value;
-  const f = S.finance[date] ? S.finance[date] : blankFin();
-  const [kind,key] = k.split(':');
-  if (kind==='xbn' || kind==='xan') (kind==='xbn'?f.extraBefore:f.extraAfter)[+key].nama = v.trim();
-  else {
-    const n = evalExpr(v); if (Number.isNaN(n)){ flagErr(el); return false; }
-    if (kind==='src') f.sumber[key]=n; else if (kind==='tab') f.tabungan=n; else if (kind==='xbv') f.extraBefore[+key].nominal=n; else if (kind==='xav') f.extraAfter[+key].nominal=n;
-  }
-  if (finIsEmpty(f)) delete S.finance[date]; else S.finance[date] = f;
-  // kirim hanya kotak yang berubah, supaya isian dari perangkat lain di tanggal yang sama tidak tertimpa
-  const val = (kind==='xbn' || kind==='xan') ? (kind==='xbn'?f.extraBefore:f.extraAfter)[+key].nama
-            : kind==='src' ? f.sumber[key] : kind==='tab' ? f.tabungan
-            : (kind==='xbv'?f.extraBefore:f.extraAfter)[+key].nominal;
-  Sync.push('saveFinanceCells', { tanggal: date, cells: { [k]: val==null ? null : val } }, 'fin:'+date+':'+k);
-  persist(); return true;
+  const date = viewDate(side); const [l, i] = el.dataset.k.split(':');
+  const n = evalExpr(el.value); if (Number.isNaN(n)){ flagErr(el); return false; }
+  const f = ensureFin(date); const x = (l==='p' ? f.plus : f.minus)[+i];
+  if (l==='m' && isFix(x.nama)){ x.auto = n==null; x.nominal = n; } else x.nominal = n;
+  pushFin(date); persist(); return true;
 }
+/* Ganti nama / tambah / hapus item: berlaku untuk tanggal kolom itu dan seterusnya. Tanggal sebelumnya tidak berubah. */
+function applyItems(fromDate, fn){
+  const it = finItems(); fn(it, null); saveFinItems(it);
+  Object.keys(S.finance).filter(d=>d>=fromDate).forEach(d=>{ fn(null, S.finance[d]); pushFin(d); });
+  persist();
+}
+function renameItem(side, l, i, nama){
+  const date = viewDate(side); const f = getFin(date); const old = (l==='p'?f.plus:f.minus)[i].nama;
+  nama = capFirst(nama.trim()); if (!nama || nama===old) return;
+  if (isFix(nama)){ alertMsg(`Nama "${nama}" sudah dipakai baris tetap.`); return; }
+  applyItems(date, (it, rec)=>{
+    if (it){ const a = l==='p'?it.plus:it.minus; const k = a.indexOf(old); if (k>=0) a[k] = nama; else a.push(nama); }
+    else { const a = l==='p'?rec.plus:rec.minus; const x = a.find(y=>y.nama===old); if (x) x.nama = nama; }
+  });
+  if (!S.finance[date]){ ensureFin(date); }
+}
+function addItem(side, l, nama){
+  const date = viewDate(side); nama = capFirst(nama.trim()); if (!nama) return;
+  const f = getFin(date); if ((l==='p'?f.plus:f.minus).some(x=>x.nama.toLowerCase()===nama.toLowerCase()) || isFix(nama)) return;
+  applyItems(date, (it, rec)=>{
+    if (it){ const a = l==='p'?it.plus:it.minus; if (!a.includes(nama)) a.push(nama); }
+    else { const a = l==='p'?rec.plus:rec.minus; if (!a.some(y=>y.nama===nama)) a.push(l==='p' ? {nama, nominal:null} : {nama, nominal:null, auto:false}); }
+  });
+}
+function deleteItem(side, l, i){
+  const date = viewDate(side); const f = getFin(date); const x = (l==='p'?f.plus:f.minus)[i]; if (!x || (l==='m' && isFix(x.nama))) return;
+  applyItems(date, (it, rec)=>{
+    if (it){ const a = l==='p'?it.plus:it.minus; const k = a.indexOf(x.nama); if (k>=0) a.splice(k,1); }
+    else { const a = l==='p'?rec.plus:rec.minus; const k = a.findIndex(y=>y.nama===x.nama); if (k>=0) a.splice(k,1); }
+  });
+}
+function alertMsg(t){ openModal('info', 'Perhatian', `<p class="rnote">${esc(t)}</p><button type="button" class="btn" style="width:100%;margin-top:6px" onclick="closeModal()">Oke</button>`); }
 const finPage = document.getElementById('page-finance');
 let finSkip = null;
 function sideOf(el){ const p = el.closest('.fcol'); return p ? p.id.replace('panel-','') : null; }
 finPage.addEventListener('change', e=>{ const el=e.target; if (el.type!=='date' || !el.dataset.side || !el.value) return; setView(el.dataset.side, el.value); renderPanels(); });
+finPage.addEventListener('click', e=>{
+  const b = e.target.closest('[data-act]'); if (!b || !b.closest('.fcol')) return;
+  const side = sideOf(b), l = b.dataset.l, i = b.dataset.i==null ? -1 : +b.dataset.i;
+  if (b.dataset.act==='ren' || b.dataset.act==='add'){
+    finEdit = { side, list:l, i }; renderPanels();
+    const inp = document.querySelector(`#panel-${side} input[data-ren="${l}:${i}"]`); if (inp){ inp.focus(); try{ inp.select(); }catch(_){} }
+  } else if (b.dataset.act==='del'){
+    const date = viewDate(side); const x = (l==='p'?getFin(date).plus:getFin(date).minus)[i];
+    openModal('fin-del', 'Hapus item', `<p class="rnote">Hapus <b>${esc(x.nama)}</b> mulai ${dayName(date)}, ${fmtDate(date)}? Catatan tanggal sebelumnya tetap tersimpan.</p><button type="button" class="btn" id="fdel-ok" style="width:100%;margin-top:6px">Hapus</button><button type="button" class="btn" style="width:100%;margin-top:8px;background:transparent;color:var(--mut)" onclick="closeModal()">Batal</button>`);
+    document.getElementById('fdel-ok').addEventListener('click', ()=>{ closeModal(); haptic(); deleteItem(side, l, i); renderPanels(); });
+  }
+});
+function finishRen(el, save){
+  if (!finEdit) return;
+  const side = sideOf(el); const [l, i] = el.dataset.ren.split(':'); const v = el.value;
+  finEdit = null;
+  if (save){ if (+i < 0) addItem(side, l, v); else renameItem(side, l, +i, v); }
+  renderPanels();
+}
 finPage.addEventListener('focusin', e=>{ const el=e.target; if(!el.dataset || !el.dataset.k) return; if (el.classList.contains('num')) el.value = el.value.replace(/rp|−\s?/gi,''); el.dataset.orig=el.value; try{ el.select(); }catch(_){} });
 finPage.addEventListener('focusout', e=>{
-  const el=e.target; if(!el.dataset || !el.dataset.k) return;
+  const el=e.target;
+  if (el.dataset && el.dataset.ren){ if (finSkip===el){ finSkip=null; return; } setTimeout(()=>{ if (document.body.contains(el)) finishRen(el, true); }, 120); return; }
+  if(!el.dataset || !el.dataset.k) return;
   if (finSkip===el){ finSkip=null; return; }
   const side = sideOf(el);
   if (el.value===el.dataset.orig){ if (el.classList.contains('num') && el.value) el.value = finFmt(el.dataset.k, evalExpr(el.value)); return; }
@@ -1889,7 +2025,13 @@ finPage.addEventListener('focusout', e=>{
   setTimeout(()=>{ const a=document.activeElement; const keep = a && a.dataset && a.dataset.k ? { side: sideOf(a), k: a.dataset.k } : null; renderPanels(); if (keep) focusFin(keep.side, keep.k); },0);
 });
 finPage.addEventListener('keydown', e=>{
-  const el=e.target; if(!el.dataset || !el.dataset.k || e.key!=='Enter') return;
+  const el=e.target;
+  if (el.dataset && el.dataset.ren){
+    if (e.key==='Enter'){ e.preventDefault(); finSkip = el; finishRen(el, true); }
+    else if (e.key==='Escape'){ e.preventDefault(); finSkip = el; finishRen(el, false); }
+    return;
+  }
+  if(!el.dataset || !el.dataset.k || e.key!=='Enter') return;
   e.preventDefault();
   const side = sideOf(el); const list=[...document.querySelectorAll(`#panel-${side} input[data-k]`)]; const i=list.indexOf(el);
   const next = list[i+1] ? list[i+1].dataset.k : null;
@@ -1903,7 +2045,7 @@ function focusFin(side,k){ const el=document.querySelector(`#panel-${side} input
 const riw = document.getElementById('riwayat');
 document.getElementById('btn-riwayat').addEventListener('click', ()=>{
   const dates = Object.keys(S.finance).sort().reverse();
-  document.getElementById('riwayat-list').innerHTML = dates.length ? dates.map(d=>{ const c=finCalc(S.finance[d]); return `<li><div><small>${dayName(d)}</small><b>${fmtDate(d)}</b><small>Saldo ${fmtRp(c.saldo)}</small></div><div class="acts"><button type="button" data-d="${d}" data-s="left" aria-label="Buka ${fmtDate(d)} di kolom kiri">Kiri</button><button type="button" data-d="${d}" data-s="right" aria-label="Buka ${fmtDate(d)} di kolom kanan">Kanan</button></div></li>`; }).join('') : '<li class="empty">Belum ada catatan.</li>';
+  document.getElementById('riwayat-list').innerHTML = dates.length ? dates.map(d=>{ const c=finCalc(S.finance[d], d); return `<li><div><small>${dayName(d)}</small><b>${fmtDate(d)}</b><small>Saldo ${fmtRp(c.saldo)}</small></div><div class="acts"><button type="button" data-d="${d}" data-s="left" aria-label="Buka ${fmtDate(d)} di kolom kiri">Kiri</button><button type="button" data-d="${d}" data-s="right" aria-label="Buka ${fmtDate(d)} di kolom kanan">Kanan</button></div></li>`; }).join('') : '<li class="empty">Belum ada catatan.</li>';
   riw.classList.remove('hidden'); document.getElementById('riwayat-close').focus();
 });
 riw.addEventListener('click', e=>{
@@ -2399,7 +2541,7 @@ const SUG_SRC = {
   hutnama: ()=>(S.hutang||[]).map(h=>h.nama),
   pemberi: ()=>(S.hutang||[]).map(h=>h.pemberi),
   bayket:  ()=>(S.bayar||[]).map(b=>b.keterangan),
-  finx:    ()=>Object.values(S.finance||{}).flatMap(f=>[...(f.extraBefore||[]), ...(f.extraAfter||[])].map(x=>x && x.nama))
+  finx:    ()=>[...Object.values(S.finance||{}).flatMap(f=>[...(f.plus||[]), ...(f.minus||[])].map(x=>x && x.nama)), ...finItems().plus, ...finItems().minus]
 };
 const SUG_PICK = {
   shpnama: (el, v)=>{
@@ -2465,6 +2607,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')){
 }
 
 /* ---------- Mulai ---------- */
+if (!location.hash){ const lp = localStorage.getItem('kasPribadi.page'); if (lp && lp!=='#transaksi') history.replaceState(null, '', lp); }
 showPage();
 updateSyncBadge();
 Sync.pull();
