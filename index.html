@@ -231,6 +231,31 @@ body.dark .rc.ok{background:#1F3326;color:#6CC08F}
 .shp-foot{display:flex;gap:18px;flex-wrap:wrap;padding:10px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
 .shp-foot b{color:var(--ink)}
 .shp .empty{padding:18px;font-size:13px}
+/* Piutang */
+.piu{flex:0 1 860px;display:flex;flex-direction:column;overflow:hidden;min-height:0;background:var(--white)}
+.piu > *{flex:none}
+.piu-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:16px 20px 14px;background:var(--card)}
+.piu-top .big{font-size:30px;font-weight:700;letter-spacing:-.04em;color:var(--coral);margin-top:4px;line-height:1}
+.piu-top .stat{background:var(--white);border-radius:12px;padding:6px 12px;box-shadow:inset 0 0 0 1px var(--line);text-align:right}
+.piu-top .stat .v{font-weight:700;font-size:14px;margin-top:2px}.piu-top .stat .v.ok{color:#2F7A4E}
+.pgr{display:grid;grid-template-columns:150px minmax(0,1fr) 150px 112px 18px;column-gap:12px;align-items:center}
+.piu-head{padding:10px 20px;background:var(--card);border-bottom:2px solid var(--ink)}
+.piu-head > div{font-size:10px;font-weight:700;color:var(--ink)}
+.piu-head .r{text-align:right}
+#piu-scroll{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.piurow{padding:5px 20px;min-height:48px;border-bottom:1px solid var(--line);font-size:14px}
+.piurow .pd small{display:block;font-size:10px;color:var(--mut);font-weight:500}
+.piurow .pd b{font-weight:500;font-size:14px}
+.piurow .in{font-size:14px}.piurow .nm{font-weight:600}
+.piurow .in.num{font-weight:700;text-align:right}
+.piurow.done .in,.piurow.done .pd b{color:var(--faint);font-weight:500}
+.piurow.draft{margin-top:auto;border-top:2px solid var(--ink);border-bottom:none}
+.piurow.draft .pd b{font-weight:700}
+.piurow .dpick{position:relative;display:block;cursor:pointer}
+.piurow .dpick input{position:absolute;inset:0;opacity:0}
+.piu .empty{padding:18px 20px;font-size:13px;color:var(--mut)}
+.pgr .c-st{grid-area:auto}
+.piurow .pd b{white-space:nowrap}
 /* tombol tema */
 .thm{width:40px;height:40px;border-radius:50%;border:none;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--ink);padding:0;flex:none}
 .leftcol{flex:1.6;min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:22px}
@@ -542,6 +567,13 @@ body.dark .lrow.ed{background:#2E2A1E}
   .shp-top{padding:12px 12px 10px}.shp-top .big{font-size:22px}.per span{font-size:15px}
   .chips .stat{padding:5px 9px}.chips .stat .v{font-size:12.5px}
   .shp-foot{padding:8px 12px;gap:12px}
+  .piu{flex:1 1 auto}
+  .pgr{grid-template-columns:72px minmax(0,1fr) 86px 64px 12px;column-gap:6px}
+  .piu-head,.piurow{padding-left:10px;padding-right:8px}
+  .piurow,.piurow .in,.piurow .pd b{font-size:12px}
+  .piu-top{padding:12px}.piu-top .big{font-size:22px}
+  .piu-top .label{font-size:8.5px}.piu-top .stat .v{font-size:12px}
+  .piurow .pd b{font-size:11px}
   .thm{width:34px;height:34px}
   .top-right{gap:4px}.pill-btn .rw-t{display:none}
   header.top{row-gap:8px;min-height:40px}
@@ -612,6 +644,7 @@ body.dark .trow + .trow{border-top-color:rgba(255,255,255,.06)}
       <nav class="tabs" aria-label="Halaman">
         <a href="#transaksi" id="tab-transaksi">Transaksi</a>
         <a href="#simpanan" id="tab-simpanan">Simpanan</a>
+        <a href="#piutang" id="tab-piutang">Piutang</a>
         <a href="#rekap" id="tab-rekap">Rekap Saldo</a>
         <a href="#keluarga" id="tab-keluarga">Belanja Keluarga</a>
         <a href="#shopee" id="tab-shopee">Shopee</a>
@@ -650,7 +683,7 @@ body.dark .trow + .trow{border-top-color:rgba(255,255,255,.06)}
 
   <main id="page-finance" class="hidden">
     <nav class="subtabs hidden" id="fin-subtabs" aria-hidden="true">
-      <button type="button" data-sub="simpanan">Simpanan</button><button type="button" data-sub="rekap">Rekap Saldo</button><button type="button" data-sub="keluarga">Belanja Keluarga</button><button type="button" data-sub="shopee">Shopee</button>
+      <button type="button" data-sub="simpanan">Simpanan</button><button type="button" data-sub="piutang">Piutang</button><button type="button" data-sub="rekap">Rekap Saldo</button><button type="button" data-sub="keluarga">Belanja Keluarga</button><button type="button" data-sub="shopee">Shopee</button>
     </nav>
     <div class="fsub" id="fsub-simpanan">
     <section class="card nab" id="nab-card" aria-label="Nabung">
@@ -687,6 +720,16 @@ body.dark .trow + .trow{border-top-color:rgba(255,255,255,.06)}
       <div class="kg kel-head"><div class="label">Tanggal</div><div class="label">Jenis pengeluaran</div><div class="label r">Nominal</div></div>
       <div class="scroll" id="kel-scroll"></div>
     </section>
+    </div>
+    <div class="fsub" id="fsub-piutang">
+      <section class="card piu" id="piu-card" aria-label="Piutang">
+        <div class="piu-top">
+          <div><div class="label">Piutang belum kembali (Pending)</div><div class="big" id="piu-total">Rp0</div></div>
+          <div class="stat"><div class="label">Sudah kembali bulan ini</div><div class="v ok" id="piu-done">Rp0</div></div>
+        </div>
+        <div class="pgr piu-head"><div class="label">Tanggal</div><div class="label">Nama</div><div class="label r">Nominal</div><div class="label r">Status</div><div></div></div>
+        <div class="scroll" id="piu-scroll"></div>
+      </section>
     </div>
     <div class="fsub" id="fsub-shopee">
       <section class="card shp" id="shp-card" aria-label="Belanja Shopee">
@@ -780,6 +823,7 @@ const Store = {
     d.keluarga = Array.isArray(d.keluarga) ? d.keluarga : [];
     d.modal = Array.isArray(d.modal) ? d.modal : [];
     d.shopee = Array.isArray(d.shopee) ? d.shopee : [];
+    d.piutang = Array.isArray(d.piutang) ? d.piutang : [];
     d.namaList = Array.isArray(d.namaList) && d.namaList.length ? d.namaList : NAMA_AWAL.slice();
     d.view = d.view || {};
     if (!d.view.left)  d.view.left  = addDays(todayISO(), -1);
@@ -841,10 +885,11 @@ const Sync = {
     if (Array.isArray(d.keluarga)) S.keluarga = d.keluarga;
     if (Array.isArray(d.modal)) S.modal = d.modal;
     if (Array.isArray(d.shopee)) S.shopee = d.shopee;
+    if (Array.isArray(d.piutang)) S.piutang = d.piutang;
     if (d.finItems && Array.isArray(d.finItems.plus)) S.finItems = d.finItems;
     if (d.namaList && d.namaList.length) S.namaList = d.namaList;
     persist(); refreshView();
-    if (!this.pulledOnce){ this.pulledOnce = true; scrollToSel(); scrollEnd('nab-scroll'); scrollEnd('tab-scroll'); scrollEnd('kel-scroll'); scrollEnd('mod-scroll'); scrollEnd('shp-scroll'); }
+    if (!this.pulledOnce){ this.pulledOnce = true; scrollToSel(); scrollEnd('nab-scroll'); scrollEnd('tab-scroll'); scrollEnd('kel-scroll'); scrollEnd('mod-scroll'); scrollEnd('shp-scroll'); scrollEnd('piu-scroll'); }
   }
 };
 function updateSyncBadge(){
@@ -1017,6 +1062,7 @@ function capAll(){
   (S.hutang||[]).forEach(h=>{ h.nama = capFirst(h.nama); h.pemberi = capFirst(h.pemberi); });
   (S.bayar||[]).forEach(b=>{ b.keterangan = capFirst(b.keterangan); });
   (S.shopee||[]).forEach(r=>{ r.nama = capFirst(r.nama); });
+  (S.piutang||[]).forEach(r=>{ r.nama = capFirst(r.nama); });
   [...(S.nabung||[]), ...(S.modal||[])].forEach(r=>{ r.keterangan = capFirst(r.keterangan); });
   normAllFin(); Object.values(S.finance||{}).forEach(f=>[...f.plus, ...f.minus].forEach(x=>{ x.nama = capFirst(x.nama); }));
 }
@@ -1039,7 +1085,7 @@ document.getElementById('btn-theme').addEventListener('click', ()=>{
 /* ---------- Sub-halaman Finance ---------- */
 let finSub = localStorage.getItem('kasPribadi.fsub') || 'rekap';
 function showFinSub(){
-  ['simpanan','rekap','keluarga','shopee'].forEach(k=>{
+  FIN_SUBS.forEach(k=>{
     document.getElementById('fsub-'+k).classList.toggle('hidden', k!==finSub);
     const b = document.querySelector(`#fin-subtabs [data-sub="${k}"]`); b.classList.toggle('on', k===finSub); b.setAttribute('aria-pressed', k===finSub);
   });
@@ -1054,9 +1100,9 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 });
 
 /* ---------- Routing ---------- */
-const APP_VERSION = '10';
+const APP_VERSION = '11';
 document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
-const FIN_SUBS = ['simpanan','rekap','keluarga','shopee'];
+const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee'];
 function hashKey(){ return location.hash.replace('#',''); }
 function currentPage(){ const h = hashKey(); return (h==='finance' || FIN_SUBS.includes(h)) ? 'finance' : h==='catatan' ? 'catatan' : 'transaksi'; }
 function showPage(){
@@ -1074,9 +1120,9 @@ function showPage(){
   ['transaksi',...FIN_SUBS,'catatan'].forEach(x=>document.getElementById('tab-'+x).removeAttribute('aria-current'));
   document.getElementById('tab-'+act).setAttribute('aria-current','page');
   renderCurrent();
-  if (p==='transaksi') scrollToSel(); else if (p==='finance'){ scrollEnd('nab-scroll'); scrollEnd('mod-scroll'); scrollEnd('kel-scroll'); scrollEnd('shp-scroll'); } else scrollEnd('tab-scroll');
+  if (p==='transaksi') scrollToSel(); else if (p==='finance'){ scrollEnd('nab-scroll'); scrollEnd('mod-scroll'); scrollEnd('kel-scroll'); scrollEnd('shp-scroll'); scrollEnd('piu-scroll'); } else scrollEnd('tab-scroll');
 }
-function renderCurrent(){ capAll(); requestAnimationFrame(alignHeads); const p = currentPage(); if (p==='transaksi') renderTrx(); else if (p==='finance'){ renderNab(); renderMod(); renderPanels(); renderKel(); renderShp(); } else { renderTab(); renderHut(); } }
+function renderCurrent(){ capAll(); requestAnimationFrame(alignHeads); const p = currentPage(); if (p==='transaksi') renderTrx(); else if (p==='finance'){ renderNab(); renderMod(); renderPanels(); renderKel(); renderShp(); renderPiu(); } else { renderTab(); renderHut(); } }
 window.addEventListener('hashchange', showPage);
 function scrollEnd(id){ const el=document.getElementById(id); if (el) requestAnimationFrame(()=>{ el.scrollTop = el.scrollHeight; }); }
 
@@ -2532,12 +2578,132 @@ document.addEventListener('focusin', e=>{
 }, true);
 
 /* =========================================================
+   PIUTANG — Tanggal, Nama, Nominal, Status (Pending / Done)
+   ========================================================= */
+const piuScroll = document.getElementById('piu-scroll');
+let piuDraft = { id:'new', tanggal: todayISO(), nama:'', nominal:null, status:'Pending' };
+function piuOut(r){ return { id:r.id, tanggal:r.tanggal, nama:r.nama, nominal:r.nominal, status:r.status||'', urut:r.urut }; }
+function getPiu(id){ return id==='new' ? piuDraft : (S.piutang||[]).find(r=>r.id===id); }
+function piuRows(){ return (S.piutang||[]).slice().sort((a,b)=> a.tanggal.localeCompare(b.tanggal) || a.urut-b.urut); }
+function piuStatusHTML(s){
+  const c = s==='Pending' ? 'p' : s==='Done' ? 'd' : 'none';
+  return `<div class="c-st"><button type="button" class="stl ${c}" data-pst="1" aria-haspopup="menu" aria-label="Status: ${s||'belum ada'}. Ketuk untuk ubah"><i></i>${s||'Status'}</button></div>`;
+}
+function piuDate(iso, pick){
+  const t = toDate(iso);
+  const inner = `<small>${HARI[t.getDay()]}</small><b>${t.getDate()} ${BULAN[t.getMonth()]}${pick?' ▾':''}</b>`;
+  return pick ? `<label class="dpick pd">${inner}<input type="date" data-ppick="1" value="${iso}" aria-label="Pilih tanggal piutang"></label>` : `<div class="pd">${inner}</div>`;
+}
+function piuRowHTML(r){
+  return `<div class="piurow pgr ${r.status==='Done'?'done':''}" data-id="${r.id}">
+${piuDate(r.tanggal)}
+<div><input class="in nm" data-f="nama" data-sug="piunama" value="${esc(r.nama)}" placeholder="—" aria-label="Nama" autocomplete="off" autocapitalize="words" enterkeyhint="next"></div>
+<div>${numIn('nominal', r.nominal, '', 'aria-label="Nominal" enterkeyhint="done"')}</div>
+${piuStatusHTML(r.status)}
+<button type="button" class="more pmore" aria-label="Lainnya">⋯</button></div>`;
+}
+function renderPiu(){
+  if (!S.piutang) S.piutang = [];
+  const rows = piuRows(); const ym = todayISO().slice(0,7);
+  document.getElementById('piu-total').textContent = fmtRp(rows.filter(r=>r.status==='Pending').reduce((a,r)=>a+(r.nominal||0),0));
+  document.getElementById('piu-done').textContent = fmtRp(rows.filter(r=>r.status==='Done' && r.tanggal.slice(0,7)===ym).reduce((a,r)=>a+(r.nominal||0),0));
+  const st = piuScroll.scrollTop; const atEnd = piuScroll.scrollHeight - piuScroll.clientHeight - st < 4;
+  const ae = document.activeElement; const keep = ae && piuScroll.contains(ae) && ae.closest('[data-id]') && ae.dataset.f ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f } : null;
+  const d = piuDraft;
+  piuScroll.innerHTML = (rows.length ? rows.map(piuRowHTML).join('') : '<div class="empty">Belum ada piutang. Isi baris di bawah untuk mulai mencatat.</div>') +
+`<div class="piurow pgr draft" data-id="new">
+${piuDate(d.tanggal, true)}
+<div><input class="in nm" data-f="nama" data-sug="piunama" value="${esc(d.nama)}" placeholder="Nama" aria-label="Nama" autocomplete="off" autocapitalize="words" enterkeyhint="next"></div>
+<div>${numIn('nominal', d.nominal, '', 'placeholder="Nominal" aria-label="Nominal" enterkeyhint="done"')}</div>
+${piuStatusHTML(d.status)}<span></span></div>`;
+  piuScroll.scrollTop = atEnd ? piuScroll.scrollHeight : st;
+  if (keep){ const id = keep.id==='new' || S.piutang.some(r=>r.id===keep.id) ? keep.id : 'new'; focusPiu(id, keep.f); }
+}
+function focusPiu(id, f){ const h = piuScroll.querySelector(`[data-id="${CSS.escape(id)}"]`); if (!h) return; const el = h.querySelector(`[data-f="${f}"]`); if (el){ el.focus({preventScroll:true}); h.scrollIntoView({block:'nearest'}); } }
+function savePiuRow(r){ persist(); Sync.push('savePiutang', { row: piuOut(r) }, 'piu:'+r.id); }
+function deletePiuRow(id){ S.piutang = S.piutang.filter(x=>x.id!==id); persist(); Sync.push('deletePiutang', { id }, 'piu:'+id); }
+function commitPiu(el){
+  const id = el.closest('[data-id]').dataset.id, f = el.dataset.f, r = getPiu(id); if (!r) return true;
+  if (f==='nama') r.nama = capFirst(el.value.trim());
+  else { const n = evalExpr(el.value); if (Number.isNaN(n)){ flagErr(el); return false; } r.nominal = n; }
+  if (id!=='new') savePiuRow(r);
+  return true;
+}
+let piuBusy = false;
+function commitPiuDraft(){
+  const d = piuDraft; if (piuBusy || d.nominal==null) return false;
+  piuBusy = true; const rec = { id: uid(), tanggal: d.tanggal, nama: d.nama, nominal: d.nominal, status: d.status, urut: nextUrut() };
+  S.piutang.push(rec); savePiuRow(rec);
+  piuDraft = { id:'new', tanggal: todayISO(), nama:'', nominal:null, status:'Pending' }; piuBusy = false; return true;
+}
+let piuSkip = null, piuPD = false;
+piuScroll.addEventListener('pointerdown', e=>{ piuPD = !!e.target.closest('.draft'); });
+document.addEventListener('pointerup', ()=>{ setTimeout(()=>{ piuPD = false; }, 400); });
+piuScroll.addEventListener('focusin', e=>{ const el = e.target; if (el.tagName!=='INPUT' || !el.dataset.f) return; if (el.classList.contains('num')) el.value = el.value.replace(/rp/gi,''); el.dataset.orig = el.value; try{ el.select(); }catch(_){} });
+piuScroll.addEventListener('focusout', e=>{
+  const el = e.target; const row = el.closest && el.closest('[data-id]'); if (!row) return;
+  const id = row.dataset.id; let changed = false;
+  if (el.tagName==='INPUT' && el.dataset.f){
+    if (piuSkip===el){ piuSkip = null; return; }
+    if (el.value!==el.dataset.orig){ if (commitPiu(el)) changed = true; else el.value = el.dataset.orig; }
+    else if (el.classList.contains('num') && el.value) el.value = fmtRp(evalExpr(el.value));
+  }
+  setTimeout(()=>{
+    const a = document.activeElement; const still = a && piuScroll.contains(a) && a.closest('[data-id]') && a.closest('[data-id]').dataset.id===id;
+    if (id==='new' && piuPD) return;   // ketukan di baris input (status/tanggal): jangan gambar ulang dulu
+    let saved = false; if (id==='new' && !still && !openMenu && !piuPD) saved = commitPiuDraft();
+    if (changed || saved){ renderPiu(); if (saved) scrollEnd('piu-scroll'); }
+  },0);
+});
+piuScroll.addEventListener('keydown', e=>{
+  const el = e.target; const row = el.closest && el.closest('[data-id]'); if (!row) return;
+  if (el.tagName!=='INPUT' || !el.dataset.f || e.key!=='Enter') return;
+  e.preventDefault();
+  const id = row.dataset.id, f = el.dataset.f; piuSkip = el;
+  if (el.value!==el.dataset.orig && !commitPiu(el)){ piuSkip = null; el.value = el.dataset.orig; return; }
+  if (f==='nama'){ renderPiu(); focusPiu(id, 'nominal'); return; }
+  let target;
+  if (id==='new'){ commitPiuDraft(); target = 'new'; }
+  else { const rows = piuRows(); const i = rows.findIndex(r=>r.id===id); target = i>=0 && i<rows.length-1 ? rows[i+1].id : 'new'; }
+  renderPiu(); if (target==='new') scrollEnd('piu-scroll'); focusPiu(target, 'nama');
+});
+piuScroll.addEventListener('change', e=>{ const el = e.target; if (!el.dataset.ppick || !el.value) return; piuDraft.tanggal = el.value; renderPiu(); scrollEnd('piu-scroll'); });
+function piuMenu(host, id, html, up){
+  const m = document.createElement('div'); m.className = 'menu'; m.setAttribute('role','menu'); m.dataset.piu = id;
+  if (up) m.classList.add('up');
+  m.innerHTML = html; host.appendChild(m); openMenu = m;
+  ['pointerdown','click'].forEach(t=>m.addEventListener(t, ev=>ev.stopPropagation()));
+  return m;
+}
+piuScroll.addEventListener('click', e=>{
+  if (e.target.closest('.menu')) return;
+  const sb = e.target.closest('button.stl[data-pst]'), mb = e.target.closest('.pmore'); if (!sb && !mb) return;
+  e.preventDefault(); const id = e.target.closest('[data-id]').dataset.id; const r = getPiu(id); if (!r) return;
+  const kind = sb ? 'st' : 'mo'; const was = openMenu && openMenu.dataset.piu===id+kind; closeMenu(); if (was) return;
+  haptic();
+  const host = sb ? sb.parentElement : mb; const up = piuScroll.getBoundingClientRect().bottom - host.getBoundingClientRect().bottom < 190;
+  if (sb){
+    const opts = [['Pending','#E8664F'],['Done','#3E8E5E'],['','#C2BFB9']];
+    const m = piuMenu(host, id, '<div class="mh">Ubah status</div>' + opts.map(([v,c])=>`<button type="button" class="mi" role="menuitemradio" aria-checked="${(r.status||'')===v}" data-v="${v}"><span class="dot" style="background:${c}"></span>${v||'Tanpa status'}${(r.status||'')===v?'<span class="ck">✓</span>':''}</button>`).join(''), up);
+    m.dataset.piu = id+kind;
+    m.addEventListener('click', ev=>{ const it = ev.target.closest('[data-v]'); if (!it) return; closeMenu(); haptic(); r.status = it.dataset.v; if (id!=='new') savePiuRow(r); renderPiu(); });
+  } else {
+    const m = piuMenu(host, id, `<label class="mi" role="menuitem">Ubah tanggal (${fmtShort(r.tanggal)})<input type="date" value="${r.tanggal}" aria-label="Tanggal baru"></label><button type="button" class="mi del" role="menuitem">Hapus baris</button>`, up);
+    m.dataset.piu = id+kind;
+    m.querySelector('input').addEventListener('change', ev=>{ const v = ev.target.value; if (v){ r.tanggal = v; savePiuRow(r); closeMenu(); renderPiu(); } });
+    m.querySelector('.del').addEventListener('click', ()=>{ closeMenu(); openModal('piu-del', 'Hapus piutang', `<p class="rnote">Hapus piutang <b>${esc(r.nama||'tanpa nama')}</b> ${fmtRp(r.nominal||0)}?</p><button type="button" class="btn" id="pdel-ok" style="width:100%;margin-top:6px">Hapus</button><button type="button" class="btn" style="width:100%;margin-top:8px;background:transparent;color:var(--mut)" onclick="closeModal()">Batal</button>`);
+      document.getElementById('pdel-ok').addEventListener('click', ()=>{ closeModal(); haptic(); deletePiuRow(id); renderPiu(); }); });
+  }
+});
+
+/* =========================================================
    SARAN KATA dari inputan sebelumnya (semua kotak teks ber-data-sug)
    ========================================================= */
 const SUG_SRC = {
   ket:     ()=>[...S.transaksi.map(r=>r.keterangan), ...(S.tabungan||[]).map(r=>r.keterangan)],
   ledket:  ()=>[...(S.nabung||[]), ...(S.modal||[])].map(r=>r.keterangan),
   shpnama: ()=>(S.shopee||[]).map(r=>r.nama),
+  piunama: ()=>(S.piutang||[]).map(r=>r.nama),
   hutnama: ()=>(S.hutang||[]).map(h=>h.nama),
   pemberi: ()=>(S.hutang||[]).map(h=>h.pemberi),
   bayket:  ()=>(S.bayar||[]).map(b=>b.keterangan),
