@@ -212,8 +212,8 @@ body.dark .rc.ok{background:#1F3326;color:#6CC08F}
 .per{display:flex;align-items:center;gap:10px}.per span{font-size:18px;font-weight:700}
 .chips{display:flex;gap:8px}
 .plc{color:#6B5CA5}
-.sg{display:grid;grid-template-columns:minmax(0,1fr) 250px 140px 140px;grid-template-areas:"n j c p";column-gap:10px;align-items:center}
-.c-j{grid-area:j}.c-c{grid-area:c}.c-p{grid-area:p}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) 236px 250px 130px 18px;grid-template-areas:"n j ci p mo";column-gap:12px;align-items:center}
+.c-j{grid-area:j}.c-c{grid-area:c}.c-p{grid-area:p}.c-ci{grid-area:ci}.sg .c-mo{grid-area:mo}
 .sg .c-n{grid-area:n}
 .shp-head{padding:8px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .shp-head > div{font-size:10px;font-weight:700;color:var(--ink)}
@@ -231,6 +231,29 @@ body.dark .rc.ok{background:#1F3326;color:#6CC08F}
 .shp-foot{display:flex;gap:18px;flex-wrap:wrap;padding:10px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
 .shp-foot b{color:var(--ink)}
 .shp .empty{padding:18px;font-size:13px}
+.shp-top .big.plc{color:#6B5CA5}
+.chips .stat .v.warn{color:var(--coral)}
+.c-ci{display:flex;align-items:center;gap:8px;min-width:0}
+.c-ci small{font-size:11px;color:var(--mut);white-space:nowrap}
+.ctag{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:#ECE8F6;color:#6B5CA5;white-space:nowrap}
+.ctag.full{background:var(--band);color:var(--mut)}
+.ctag.last{background:#E1F0E6;color:#2F7A4E}
+.cbar{flex:1;max-width:80px;height:5px;border-radius:5px;background:var(--band);overflow:hidden}
+.cbar i{display:block;height:100%;background:#6B5CA5;border-radius:5px}
+.srow{min-height:48px}
+.srow.draft{align-items:start;padding-top:8px;padding-bottom:8px}
+.dci{flex-direction:column;align-items:flex-start;gap:6px}
+.topts,.opts3{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.topt{border:none;background:transparent;border-radius:10px;padding:0 9px;min-height:28px;font-size:12px;font-weight:700;box-shadow:inset 0 0 0 1px #DAD7D1;color:var(--mut);font-family:inherit}
+.topt.on{background:#6B5CA5;color:#fff;box-shadow:none}
+input.topt.tx{width:44px;text-align:center;padding:0 4px}
+input.topt.tx.on{color:#fff}
+.ke{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);white-space:nowrap}
+.kein{width:36px;text-align:center;border-bottom:1.5px solid var(--coral)!important;border-radius:0;font-weight:700;color:var(--ink)}
+.shint{grid-column:1/-1;margin-top:6px;font-size:12px;color:#6B5CA5;background:#F4F1FB;border-radius:10px;padding:7px 10px}
+body.dark .shint{background:#2A2640;color:#B6A9F0}
+body.dark .ctag{background:#2A2640;color:#B6A9F0}body.dark .ctag.full{background:#2A2927;color:#8E8B85}body.dark .ctag.last{background:#1F3326;color:#6CC08F}
+.smore{position:relative}
 /* Piutang */
 .piu{flex:0 1 860px;display:flex;flex-direction:column;overflow:hidden;min-height:0;background:var(--white)}
 .piu > *{flex:none}
@@ -561,7 +584,10 @@ body.dark .lrow.ed{background:#2E2A1E}
   .subtabs button{padding:0 9px;font-size:11.5px;min-height:32px}
   #fsub-keluarga .kg{grid-template-columns:54px minmax(0,1fr) 96px}
   #fsub-keluarga .krow{padding:2px 10px;font-size:12px}#fsub-keluarga .krow .in{font-size:12px}
-  .sg{grid-template-columns:minmax(0,1fr) 82px 82px;grid-template-areas:"n c p" "j j j";column-gap:4px}
+  .sg{grid-template-columns:minmax(0,1fr) 88px 84px 12px;grid-template-areas:"n ci p mo";column-gap:5px}
+  .srow .c-j{display:none}.srow.draft{grid-template-columns:1fr 1fr;grid-template-areas:"n n" "j j" "ci ci" "p p"}.srow.draft .c-j{display:flex}.srow.draft .c-mo{display:none}
+  .c-ci{flex-direction:column;align-items:flex-start;gap:1px}.cbar{display:none}.ctag{font-size:10.5px;padding:2px 8px}.c-ci small{font-size:9.5px}
+  .chips{flex-wrap:wrap}
   .shp-head .c-j{display:none}
   .shp-head,.srow{padding-left:10px;padding-right:10px}.srow,.srow .in{font-size:12.5px}
   .srow .jn3{padding:0 0 4px 6px}.jb{font-size:10.5px;min-height:24px;padding:0 8px}
@@ -733,15 +759,15 @@ body.dark .trow + .trow{border-top-color:rgba(255,255,255,.06)}
       </section>
     </div>
     <div class="fsub" id="fsub-shopee">
-      <section class="card shp" id="shp-card" aria-label="Belanja Shopee">
+      <section class="card shp" id="shp-card" aria-label="Shopee Paylater">
         <div class="shp-top">
           <div>
             <div class="per"><button type="button" class="icon-btn" id="shp-prev" aria-label="Bulan sebelumnya">‹</button><span id="shp-per"></span><button type="button" class="icon-btn" id="shp-next" aria-label="Bulan berikutnya">›</button></div>
-            <div class="label" style="margin-top:8px">Total belanja Shopee</div><div class="big" id="shp-total">Rp0</div>
+            <div class="label" style="margin-top:8px">Total tagihan Paylater periode ini</div><div class="big plc" id="shp-total">Rp0</div>
           </div>
-          <div class="chips"><div class="stat"><div class="label">Cash</div><div class="v" id="shp-cash">Rp0</div></div><div class="stat"><div class="label">Paylater</div><div class="v plc" id="shp-pl">Rp0</div></div></div>
+          <div class="chips"><div class="stat"><div class="label">Full payment</div><div class="v" id="shp-full">Rp0</div></div><div class="stat"><div class="label">Cicilan</div><div class="v" id="shp-cic">Rp0</div></div><div class="stat"><div class="label">Sisa cicilan ke depan</div><div class="v warn" id="shp-sisa">Rp0</div></div></div>
         </div>
-        <div class="sg shp-head"><div class="label c-n">Nama transaksi</div><div class="label c-j">Jenis</div><div class="label r c-c">Cash</div><div class="label r c-p">Paylater</div></div>
+        <div class="sg shp-head"><div class="label c-n">Nama transaksi</div><div class="label c-j">Jenis</div><div class="label c-ci">Cicilan</div><div class="label r c-p">Tagihan</div><div class="c-mo"></div></div>
         <div class="scroll" id="shp-scroll"></div>
         <div class="shp-foot" id="shp-foot"></div>
       </section>
@@ -1127,7 +1153,7 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 });
 
 /* ---------- Routing ---------- */
-const APP_VERSION = '12.1';
+const APP_VERSION = '13';
 document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
 const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee'];
 function hashKey(){ return location.hash.replace('#',''); }
@@ -1714,62 +1740,102 @@ on(modDraftEl, act(e=>e.target.closest('.plus') ? 1 : undefined, ()=>{ if (commi
 const JENIS = ['Personal','Toko','Lain-lain'];
 const shpCard = document.getElementById('shp-card');
 const shpScroll = document.getElementById('shp-scroll');
-/* Periode Shopee: tanggal 25 sampai tanggal 24 bulan berikutnya. Kunci periode = bulan akhir (yyyy-MM). */
+/* =========================================================
+   SHOPEE PAYLATER — periode 25 s/d 24. Kunci periode = bulan akhir (yyyy-MM).
+   Satu baris = satu belanja. tenor 1 = Full payment; tenor > 1 = cicilan yang
+   muncul otomatis di setiap periode sampai lunas. periode = periode cicilan pertama.
+   ========================================================= */
 function curShpPer(){ const t = todayISO(); return +t.slice(8,10) >= 25 ? monthShift(t.slice(0,7), 1) : t.slice(0,7); }
-let shpPer = curShpPer();
-let shpDraft = { id:'new', nama:'', jenis:'', cash:null, paylater:null };
-function shpOut(r){ return { id:r.id, periode:r.periode, nama:r.nama, jenis:r.jenis, cash:r.cash, paylater:r.paylater, urut:r.urut }; }
 function monthShift(ym, n){ const [y,m] = ym.split('-').map(Number); const t = new Date(y, m-1+n, 1); return t.getFullYear() + '-' + pad(t.getMonth()+1); }
+function monthDiff(a, b){ const [y1,m1] = a.split('-').map(Number), [y2,m2] = b.split('-').map(Number); return (y2-y1)*12 + (m2-m1); }
+function perLabel(key, withYear){
+  const [y,m] = key.split('-').map(Number); const py = m===1 ? y-1 : y, pm = m===1 ? 12 : m-1;
+  return '25 ' + BULAN[pm-1] + (py!==y ? ' ' + py : '') + ' – 24 ' + BULAN[m-1] + (withYear===false ? '' : ' ' + y);
+}
+let shpPer = curShpPer();
+const TENORS = [1,2,3,6,12];
+function newShpDraft(){ return { id:'new', nama:'', jenis:'', tenor:1, ke:1, paylater:null, custom:false }; }
+let shpDraft = newShpDraft();
+function shpTenor(r){ return Math.max(1, +r.tenor || 1); }
+function shpEnd(r){ const e = monthShift(r.periode, shpTenor(r)-1); return r.lunas && r.lunas < e ? r.lunas : e; }
+function shpTagihan(r){ return r.paylater!=null || r.cash!=null ? (r.paylater||0) + (r.cash||0) : null; }
+function shpOut(r){ return { id:r.id, periode:r.periode, nama:r.nama, jenis:r.jenis, cash:null, paylater:shpTagihan(r), urut:r.urut, tenor:shpTenor(r), lunas:r.lunas||'' }; }
 function getShp(id){ return id==='new' ? shpDraft : (S.shopee||[]).find(r=>r.id===id); }
-function shpRows(){ return (S.shopee||[]).filter(r=>r.periode===shpPer).sort((a,b)=>a.urut-b.urut); }
+function shpRows(){ return (S.shopee||[]).filter(r=>r.periode<=shpPer && shpPer<=shpEnd(r)).sort((a,b)=>a.urut-b.urut); }
 function jenisHTML(j){ return `<div class="jn3 c-j" role="group" aria-label="Jenis">${JENIS.map((x,i)=>`<button type="button" class="jb j${i} ${j===x?'on':''}" data-j="${x}" aria-pressed="${j===x}">${x}</button>`).join('')}</div>`; }
+function cicilanHTML(r){
+  const t = shpTenor(r);
+  if (t===1) return '<div class="c-ci"><span class="ctag full">Full</span></div>';
+  const k = monthDiff(r.periode, shpPer) + 1, end = shpEnd(r), last = shpPer===end;
+  const lunasCepat = r.lunas && r.lunas < monthShift(r.periode, t-1);
+  const sisa = monthDiff(shpPer, end);
+  const note = last ? (lunasCepat ? 'dilunasi' : 'terakhir') : `sisa ${sisa} bulan`;
+  return `<div class="c-ci"><span class="ctag ${last?'last':''}">${k}/${t}</span><span class="cbar" aria-hidden="true"><i style="width:${Math.round(k/t*100)}%"></i></span><small>${note}</small></div>`;
+}
 function shpRowHTML(r, i){
   return `<div class="srow sg ${i%2?'':'alt'}" data-id="${r.id}">
-<div class="c-n"><input class="in nm" data-f="nama" data-sug="shpnama" value="${esc(r.nama)}" placeholder="—" aria-label="Nama transaksi" autocomplete="off" enterkeyhint="next"></div>
+<div class="c-n"><input class="in nm" data-f="nama" data-sug="shpnama" value="${esc(r.nama)}" placeholder="—" aria-label="Nama transaksi" autocomplete="off" autocapitalize="words" enterkeyhint="next"></div>
 ${jenisHTML(r.jenis)}
-<div class="c-c">${numIn('cash', r.cash, '', 'aria-label="Cash" enterkeyhint="next"')}</div>
-<div class="c-p">${numIn('paylater', r.paylater, 'plv', 'aria-label="Paylater" enterkeyhint="done"')}</div></div>`;
+${cicilanHTML(r)}
+<div class="c-p">${numIn('paylater', shpTagihan(r), 'plv', 'aria-label="Tagihan" enterkeyhint="done"')}</div>
+<button type="button" class="more smore c-mo" aria-label="Lainnya">⋯</button></div>`;
+}
+function draftShpHTML(){
+  const d = shpDraft, t = d.tenor;
+  const opts = TENORS.map(n=>`<button type="button" class="topt ${t===n && !d.custom?'on':''}" data-t="${n}">${n===1?'Full':n+'x'}</button>`).join('') +
+    `<input class="in topt tx ${d.custom?'on':''}" data-f="tenor" inputmode="numeric" value="${d.custom?t:''}" placeholder="…" aria-label="Jumlah cicilan lain" enterkeyhint="next">`;
+  const ke = t>1 ? `<div class="ke">Sekarang cicilan ke-<input class="in kein" data-f="ke" inputmode="numeric" value="${d.ke}" aria-label="Sekarang cicilan ke berapa" enterkeyhint="next"> dari ${t}</div>` : '';
+  let hint = '';
+  if (t>1){ const start = monthShift(shpPer, -(Math.min(d.ke,t)-1)), end = monthShift(start, t-1);
+    hint = `<div class="shint">${esc(d.nama||'Belanja ini')} ${t}x: cicilan 1 di periode ${perLabel(start)}, cicilan ${t} (terakhir) di periode ${perLabel(end)}. Otomatis muncul di setiap periode sampai lunas.</div>`; }
+  return `<div class="srow sg draft" data-id="new">
+<div class="c-n"><input class="in nm" data-f="nama" data-sug="shpnama" value="${esc(d.nama)}" placeholder="Nama transaksi" aria-label="Nama transaksi" autocomplete="off" autocapitalize="words" enterkeyhint="next"></div>
+${jenisHTML(d.jenis)}
+<div class="c-ci dci"><div class="topts" role="group" aria-label="Cicilan">${opts}</div>${ke}</div>
+<div class="c-p">${numIn('paylater', d.paylater, 'plv', 'placeholder="Tagihan / bulan" aria-label="Tagihan per bulan" enterkeyhint="done"')}</div><span class="c-mo"></span>
+${hint}</div>`;
 }
 function renderShp(){
   if (!S.shopee) S.shopee = [];
-  const rows = shpRows(); const [y,m] = shpPer.split('-').map(Number);
-  const py = m===1 ? y-1 : y, pm = m===1 ? 12 : m-1;
-  document.getElementById('shp-per').textContent = 'Periode 25 ' + BULAN[pm-1] + (py!==y ? ' ' + py : '') + ' – 24 ' + BULAN[m-1] + ' ' + y;
-  const sum = k=>rows.reduce((a,r)=>a+(r[k]||0),0); const cash = sum('cash'), pl = sum('paylater');
-  document.getElementById('shp-total').textContent = fmtRp(cash+pl);
-  document.getElementById('shp-cash').textContent = fmtRp(cash);
-  document.getElementById('shp-pl').textContent = fmtRp(pl);
-  document.getElementById('shp-foot').innerHTML = JENIS.map(j=>`<span>${j} <b>${fmtRp(rows.filter(r=>r.jenis===j).reduce((a,r)=>a+(r.cash||0)+(r.paylater||0),0))}</b></span>`).join('');
+  const rows = shpRows();
+  document.getElementById('shp-per').textContent = 'Periode ' + perLabel(shpPer);
+  const full = rows.filter(r=>shpTenor(r)===1).reduce((a,r)=>a+(shpTagihan(r)||0),0);
+  const cic = rows.filter(r=>shpTenor(r)>1).reduce((a,r)=>a+(shpTagihan(r)||0),0);
+  const sisa = (S.shopee||[]).filter(r=>shpTenor(r)>1).reduce((a,r)=>{ const end = shpEnd(r); const from = r.periode > shpPer ? r.periode : monthShift(shpPer, 1); const n = from<=end ? monthDiff(from, end)+1 : 0; return a + n*(shpTagihan(r)||0); }, 0);
+  document.getElementById('shp-total').textContent = fmtRp(full+cic);
+  document.getElementById('shp-full').textContent = fmtRp(full);
+  document.getElementById('shp-cic').textContent = fmtRp(cic);
+  document.getElementById('shp-sisa').textContent = fmtRp(sisa);
+  document.getElementById('shp-foot').innerHTML = JENIS.map(j=>`<span>${j} <b>${fmtRp(rows.filter(r=>r.jenis===j).reduce((a,r)=>a+(shpTagihan(r)||0),0))}</b></span>`).join('');
   const st = shpScroll.scrollTop; const atEnd = shpScroll.scrollHeight - shpScroll.clientHeight - st < 4;
-  const ae = document.activeElement; const keep = ae && shpScroll.contains(ae) && ae.closest('[data-id]') ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f, j: ae.dataset.j } : null;
-  const d = shpDraft;
-  shpScroll.innerHTML = rows.map(shpRowHTML).join('') + `<div class="srow sg draft" data-id="new">
-<div class="c-n"><input class="in nm" data-f="nama" data-sug="shpnama" value="${esc(d.nama)}" placeholder="Nama transaksi" aria-label="Nama transaksi" autocomplete="off" enterkeyhint="next"></div>
-${jenisHTML(d.jenis)}
-<div class="c-c">${numIn('cash', d.cash, '', 'placeholder="Cash" aria-label="Cash" enterkeyhint="next"')}</div>
-<div class="c-p">${numIn('paylater', d.paylater, 'plv', 'placeholder="Paylater" aria-label="Paylater" enterkeyhint="done"')}</div></div>`;
+  const ae = document.activeElement; const keep = ae && shpScroll.contains(ae) && ae.closest('[data-id]') ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f, j: ae.dataset.j, t: ae.dataset.t } : null;
+  shpScroll.innerHTML = (rows.length ? rows.map(shpRowHTML).join('') : '<div class="empty">Belum ada tagihan Paylater di periode ini.</div>') + draftShpHTML();
   shpScroll.scrollTop = atEnd ? shpScroll.scrollHeight : st;
-  if (keep){ const id = keep.id==='new' || S.shopee.some(r=>r.id===keep.id) ? keep.id : 'new'; if (keep.j) focusShpJenis(id, keep.j); else if (keep.f) focusShp(id, keep.f); }
+  if (keep){ const id = keep.id==='new' || S.shopee.some(r=>r.id===keep.id) ? keep.id : 'new';
+    if (keep.j) focusShpJenis(id, keep.j); else if (keep.t) focusShpTenor(); else if (keep.f) focusShp(id, keep.f); }
 }
 function focusShp(id, f){ const h = shpScroll.querySelector(`[data-id="${CSS.escape(id)}"]`); if (!h) return; const el = h.querySelector(`[data-f="${f}"]`); if (el){ el.focus({preventScroll:true}); h.scrollIntoView({block:'nearest'}); } }
 function focusShpJenis(id, j){ const h = shpScroll.querySelector(`[data-id="${CSS.escape(id)}"]`); if (!h) return; const r = getShp(id); const b = h.querySelector(`.jb[data-j="${j || (r && r.jenis) || 'Personal'}"]`) || h.querySelector('.jb'); if (b){ b.focus({preventScroll:true}); h.scrollIntoView({block:'nearest'}); } }
+function focusShpTenor(){ const h = shpScroll.querySelector('[data-id="new"]'); if (!h) return; const b = shpDraft.custom ? h.querySelector('[data-f="tenor"]') : h.querySelector(`.topt[data-t="${shpDraft.tenor}"]`); if (b){ b.focus({preventScroll:true}); h.scrollIntoView({block:'nearest'}); } }
 function saveShpRow(r){ persist(); Sync.push('saveShopee', { row: shpOut(r) }, 'shp:'+r.id); }
+function delShpRow(id){ S.shopee = S.shopee.filter(x=>x.id!==id); persist(); Sync.push('deleteShopee', { id }, 'shp:'+id); }
 function commitShp(el){
   const id = el.closest('[data-id]').dataset.id, f = el.dataset.f, r = getShp(id); if (!r) return true;
   if (f==='nama') r.nama = capFirst(el.value.trim());
-  else { const n = evalExpr(el.value); if (Number.isNaN(n)){ flagErr(el); return false; } r[f] = n; }
-  if (id!=='new'){
-    if (!r.nama && r.cash==null && r.paylater==null && confirm('Baris ini kosong. Hapus baris?')){ S.shopee = S.shopee.filter(x=>x.id!==id); persist(); Sync.push('deleteShopee', { id }, 'shp:'+id); }
-    else saveShpRow(r);
-  }
+  else if (f==='tenor'){ const n = Math.round(+el.value); if (!el.value.trim()){ r.custom = false; r.tenor = 1; return true; } if (!(n>=1 && n<=60)){ flagErr(el); return false; } r.tenor = n; r.custom = !TENORS.includes(n); if (r.ke > n) r.ke = n; return true; }
+  else if (f==='ke'){ const n = Math.round(+el.value); if (!(n>=1 && n<=r.tenor)){ flagErr(el); return false; } r.ke = n; return true; }
+  else { const n = evalExpr(el.value); if (Number.isNaN(n)){ flagErr(el); return false; } r.paylater = n; r.cash = null; }
+  if (id!=='new') saveShpRow(r);
   return true;
 }
 let shpBusy = false;
 function commitShpDraft(){
-  const d = shpDraft; if (shpBusy || (d.cash==null && d.paylater==null)) return false;
-  shpBusy = true; const rec = { id: uid(), periode: shpPer, nama: d.nama, jenis: d.jenis, cash: d.cash, paylater: d.paylater, urut: nextUrut() };
+  const d = shpDraft; if (shpBusy || d.paylater==null) return false;
+  shpBusy = true;
+  const start = d.tenor>1 ? monthShift(shpPer, -(Math.min(d.ke, d.tenor)-1)) : shpPer;
+  const rec = { id: uid(), periode: start, nama: d.nama, jenis: d.jenis, cash: null, paylater: d.paylater, tenor: d.tenor, lunas: '', urut: nextUrut() };
   S.shopee.push(rec); saveShpRow(rec);
-  shpDraft = { id:'new', nama:'', jenis:'', cash:null, paylater:null }; shpBusy = false; return true;
+  shpDraft = newShpDraft(); shpBusy = false; return true;
 }
 function setShpJenis(id, j, keepFocus){
   const r = getShp(id); if (!r) return;
@@ -1777,7 +1843,11 @@ function setShpJenis(id, j, keepFocus){
   if (id!=='new') saveShpRow(r);
   renderShp(); if (keepFocus) focusShpJenis(id, r.jenis);
 }
-let shpSkip = null;
+function setShpTenor(n, keepFocus){ shpDraft.tenor = n; shpDraft.custom = false; if (shpDraft.ke > n) shpDraft.ke = 1; renderShp(); if (keepFocus) focusShpTenor(); }
+function afterTenor(){ if (shpDraft.tenor>1) focusShp('new','ke'); else focusShp('new','paylater'); }
+let shpSkip = null, shpPD = false;
+shpScroll.addEventListener('pointerdown', e=>{ shpPD = !!e.target.closest('.draft'); });
+document.addEventListener('pointerup', ()=>{ setTimeout(()=>{ shpPD = false; }, 400); });
 shpScroll.addEventListener('focusin', e=>{ const el = e.target; if (el.tagName!=='INPUT' || !el.dataset.f) return; if (el.classList.contains('num')) el.value = el.value.replace(/rp/gi,''); el.dataset.orig = el.value; try{ el.select(); }catch(_){} });
 shpScroll.addEventListener('focusout', e=>{
   const el = e.target; const row = el.closest && el.closest('[data-id]'); if (!row) return;
@@ -1789,19 +1859,24 @@ shpScroll.addEventListener('focusout', e=>{
   }
   setTimeout(()=>{
     const a = document.activeElement; const still = a && shpScroll.contains(a) && a.closest('[data-id]') && a.closest('[data-id]').dataset.id===id;
-    let saved = false; if (id==='new' && !still) saved = commitShpDraft();
+    if (id==='new' && shpPD){ if (changed && (el.dataset.f==='tenor' || el.dataset.f==='ke' || el.dataset.f==='nama')) setTimeout(()=>{ const f = document.activeElement && document.activeElement.dataset ? document.activeElement : null; renderShp(); if (f && f.dataset.f) focusShp('new', f.dataset.f); }, 450); return; }
+    let saved = false; if (id==='new' && !still && !openMenu) saved = commitShpDraft();
     if (changed || saved){ renderShp(); if (saved) scrollEnd('shp-scroll'); }
   },0);
 });
 shpScroll.addEventListener('keydown', e=>{
   const el = e.target; const row = el.closest && el.closest('[data-id]'); if (!row) return;
   const id = row.dataset.id;
-  // tombol Jenis: angka 1/2/3 atau panah, Enter lanjut ke Cash
   if (el.classList.contains('jb')){
     const i = ['1','2','3'].indexOf(e.key);
     if (i>=0){ e.preventDefault(); setShpJenis(id, JENIS[i], true); return; }
     if (e.key==='ArrowRight' || e.key==='ArrowLeft'){ e.preventDefault(); const bs = [...row.querySelectorAll('.jb')]; const k = (bs.indexOf(el) + (e.key==='ArrowRight'?1:2)) % 3; bs[k].focus(); return; }
-    if (e.key==='Enter'){ e.preventDefault(); focusShp(id, 'cash'); }
+    if (e.key==='Enter'){ e.preventDefault(); if (id==='new') focusShpTenor(); else focusShp(id, 'paylater'); }
+    return;
+  }
+  if (el.tagName==='BUTTON' && el.dataset.t){
+    if (e.key==='ArrowRight' || e.key==='ArrowLeft'){ e.preventDefault(); const bs = [...row.querySelectorAll('.topt')]; const k = (bs.indexOf(el) + (e.key==='ArrowRight'?1:bs.length-1)) % bs.length; bs[k].focus(); return; }
+    if (e.key==='Enter'){ e.preventDefault(); setShpTenor(+el.dataset.t, false); afterTenor(); }
     return;
   }
   if (el.tagName!=='INPUT' || !el.dataset.f || e.key!=='Enter') return;
@@ -1809,13 +1884,64 @@ shpScroll.addEventListener('keydown', e=>{
   const f = el.dataset.f; shpSkip = el;
   if (el.value!==el.dataset.orig && !commitShp(el)){ shpSkip = null; el.value = el.dataset.orig; return; }
   if (f==='nama'){ renderShp(); focusShpJenis(id); return; }
-  if (f==='cash'){ renderShp(); focusShp(id, 'paylater'); return; }
+  if (f==='tenor'){ renderShp(); afterTenor(); return; }
+  if (f==='ke'){ renderShp(); focusShp('new', 'paylater'); return; }
   let target;
   if (id==='new'){ commitShpDraft(); target = 'new'; }
   else { const rows = shpRows(); const i = rows.findIndex(r=>r.id===id); target = i>=0 && i<rows.length-1 ? rows[i+1].id : 'new'; }
   renderShp(); if (target==='new') scrollEnd('shp-scroll'); focusShp(target, 'nama');
 });
 on(shpScroll, act(e=>{ const b = e.target.closest('.jb'); if (!b || e.detail===0 && e.type==='click') return undefined; return { id: b.closest('[data-id]').dataset.id, j: b.dataset.j }; }, ({id,j})=>setShpJenis(id, j)));
+shpScroll.addEventListener('click', e=>{
+  const tb = e.target.closest('button.topt'); if (tb){ e.preventDefault(); haptic(); setShpTenor(+tb.dataset.t, true); return; }
+  if (e.target.closest('.menu')) return;
+  const mb = e.target.closest('.smore'); if (!mb) return;
+  e.preventDefault(); const id = mb.closest('[data-id]').dataset.id; const r = getShp(id); if (!r) return;
+  const was = openMenu && openMenu.dataset.shp===id; closeMenu(); if (was) return;
+  haptic();
+  const t = shpTenor(r), end = shpEnd(r);
+  const m = document.createElement('div'); m.className = 'menu'; m.setAttribute('role','menu'); m.dataset.shp = id;
+  if (shpScroll.getBoundingClientRect().bottom - mb.getBoundingClientRect().bottom < 200) m.classList.add('up');
+  m.innerHTML = `<button type="button" class="mi" data-a="edit" role="menuitem">Ubah jenis dan cicilan</button>` +
+    (t>1 && shpPer < end ? `<button type="button" class="mi" data-a="lunas" role="menuitem">Lunasi di periode ini</button>` : '') +
+    (r.lunas ? `<button type="button" class="mi" data-a="batal" role="menuitem">Batalkan pelunasan</button>` : '') +
+    `<button type="button" class="mi del" data-a="del" role="menuitem">Hapus</button>`;
+  mb.appendChild(m); openMenu = m;
+  ['pointerdown','click'].forEach(tp=>m.addEventListener(tp, ev=>ev.stopPropagation()));
+  m.addEventListener('click', ev=>{
+    const a = ev.target.closest('[data-a]'); if (!a) return; closeMenu(); haptic();
+    const act = a.dataset.a;
+    if (act==='lunas'){ r.lunas = shpPer; saveShpRow(r); renderShp(); }
+    else if (act==='batal'){ r.lunas = ''; saveShpRow(r); renderShp(); }
+    else if (act==='del') confirmDelShp(r);
+    else openShpEdit(r);
+  });
+});
+function confirmDelShp(r){
+  const t = shpTenor(r);
+  openModal('shp-del', 'Hapus belanja', `<p class="rnote">Hapus <b>${esc(r.nama||'tanpa nama')}</b>${t>1?` (cicilan ${t}x) dari semua periode`:''}?</p><button type="button" class="btn" id="sdel-ok" style="width:100%;margin-top:6px">Hapus</button><button type="button" class="btn" style="width:100%;margin-top:8px;background:transparent;color:var(--mut)" onclick="closeModal()">Batal</button>`);
+  document.getElementById('sdel-ok').addEventListener('click', ()=>{ closeModal(); haptic(); delShpRow(r.id); renderShp(); });
+}
+function openShpEdit(r){
+  const t = shpTenor(r); const k = Math.max(1, monthDiff(r.periode, shpPer) + 1);
+  openModal('shp-edit', 'Ubah ' + (r.nama||'belanja'), `
+<div class="label" style="margin-bottom:6px">Jenis</div><div class="opts3" id="se-j">${JENIS.map(j=>`<button type="button" class="topt ${r.jenis===j?'on':''}" data-v="${j}">${j}</button>`).join('')}</div>
+<div class="label" style="margin:14px 0 6px">Cicilan</div><div class="opts3" id="se-t">${TENORS.map(n=>`<button type="button" class="topt ${t===n?'on':''}" data-v="${n}">${n===1?'Full':n+'x'}</button>`).join('')}<input class="in topt tx" id="se-tx" inputmode="numeric" placeholder="…" value="${TENORS.includes(t)?'':t}" aria-label="Jumlah cicilan lain"></div>
+<div class="ke" id="se-kew" style="margin-top:12px">Di periode ini cicilan ke-<input class="in kein" id="se-ke" inputmode="numeric" value="${Math.min(k,t)}" aria-label="Cicilan ke"> dari <span id="se-tn">${t}</span></div>
+<button type="button" class="btn" id="se-ok" style="width:100%;margin-top:16px">Simpan</button>`);
+  let jen = r.jenis, ten = t;
+  const sync = ()=>{ document.querySelectorAll('#se-j .topt').forEach(b=>b.classList.toggle('on', b.dataset.v===jen)); document.querySelectorAll('#se-t button.topt').forEach(b=>b.classList.toggle('on', +b.dataset.v===ten && !document.getElementById('se-tx').value)); document.getElementById('se-tn').textContent = ten; document.getElementById('se-kew').style.display = ten>1 ? '' : 'none'; };
+  sync();
+  document.getElementById('se-j').addEventListener('click', e=>{ const b = e.target.closest('[data-v]'); if (b){ jen = jen===b.dataset.v ? '' : b.dataset.v; sync(); } });
+  document.getElementById('se-t').addEventListener('click', e=>{ const b = e.target.closest('button[data-v]'); if (b){ ten = +b.dataset.v; document.getElementById('se-tx').value = ''; sync(); } });
+  document.getElementById('se-tx').addEventListener('input', e=>{ const n = Math.round(+e.target.value); if (n>=1 && n<=60){ ten = n; sync(); } });
+  document.getElementById('se-ok').addEventListener('click', ()=>{
+    let ke = Math.round(+document.getElementById('se-ke').value) || 1; ke = Math.max(1, Math.min(ke, ten));
+    r.jenis = jen; r.tenor = ten; r.periode = ten>1 ? monthShift(shpPer, -(ke-1)) : (r.periode<=shpPer && shpPer<=shpEnd(r) ? shpPer : r.periode);
+    if (r.lunas && (r.lunas < r.periode || r.lunas >= monthShift(r.periode, ten-1))) r.lunas = '';
+    closeModal(); haptic(); saveShpRow(r); renderShp();
+  });
+}
 document.getElementById('shp-prev').addEventListener('click', ()=>{ blurActive(); shpPer = monthShift(shpPer, -1); renderShp(); scrollEnd('shp-scroll'); });
 document.getElementById('shp-next').addEventListener('click', ()=>{ blurActive(); shpPer = monthShift(shpPer, 1); renderShp(); scrollEnd('shp-scroll'); });
 
