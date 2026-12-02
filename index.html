@@ -263,7 +263,7 @@ body.dark .rc.ok{background:#1F3326;color:#6CC08F}
 .nab{flex:none;min-width:0;overflow:hidden}
 #mod-scroll{max-height:calc(5 * 40px + 2px);border-top:1px solid var(--line)}
 .kel{flex:none;display:flex;flex-direction:column;overflow:hidden}
-#kel-scroll{max-height:calc(6 * 40px)}
+#kel-scroll{max-height:calc(6 * 40px);position:relative}
 .kel-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:14px 16px 10px}
 .kel-top .big{font-size:24px;font-weight:700;letter-spacing:-.04em;margin-top:4px;line-height:1;color:var(--coral);white-space:nowrap}
 .kel-top .cap{font-size:12px;color:var(--mut);white-space:nowrap}
@@ -470,7 +470,7 @@ body.dark .lrow.ed{background:#2E2A1E}
   #fsub-rekap .fin-pair{flex:none;align-items:flex-start;gap:12px}
   #fsub-rekap .fcol{max-width:none}
   #fsub-keluarga .kel{flex:none}
-  #fsub-keluarga #kel-scroll{overflow:visible}
+  #fsub-keluarga #kel-scroll{overflow:auto;height:calc(100dvh - 300px);max-height:none;flex:none}
   .shp{flex:none}
   #shp-scroll{overflow:visible}
   .sg{grid-template-columns:minmax(0,1fr) 226px 104px 104px;column-gap:6px}
@@ -1079,7 +1079,8 @@ function alignHeads(){
 window.addEventListener('resize', ()=>requestAnimationFrame(alignHeads));
 
 /* ---------- Huruf kapital di awal ---------- */
-function capFirst(v){ const s = String(v==null?'':v); const i = s.search(/\S/); return i<0 ? s : s.slice(0,i) + s.charAt(i).toLocaleUpperCase('id-ID') + s.slice(i+1); }
+/* Setiap kata diawali huruf kapital (huruf besar yang sudah ada tidak diubah) */
+function capFirst(v){ return String(v==null?'':v).replace(/(^|\s)(\S)/g, (m,a,c)=>a + c.toLocaleUpperCase('id-ID')); }
 function capAll(){
   S.transaksi.forEach(r=>{ r.nama = capFirst(r.nama); r.keterangan = capFirst(r.keterangan); });
   S.namaList = [...new Set(S.namaList.map(capFirst))];
@@ -1126,7 +1127,7 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 });
 
 /* ---------- Routing ---------- */
-const APP_VERSION = '12';
+const APP_VERSION = '12.1';
 document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
 const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee'];
 function hashKey(){ return location.hash.replace('#',''); }
@@ -1150,7 +1151,7 @@ function showPage(){
 }
 function renderCurrent(){ capAll(); requestAnimationFrame(alignHeads); const p = currentPage(); if (p==='transaksi') renderTrx(); else if (p==='finance'){ renderNab(); renderMod(); renderPanels(); renderKel(); renderShp(); renderPiu(); } else { renderTab(); renderHut(); } }
 window.addEventListener('hashchange', showPage);
-function scrollEnd(id){ const el=document.getElementById(id); if (el) requestAnimationFrame(()=>{ el.scrollTop = el.scrollHeight; }); }
+function scrollEnd(id){ const el=document.getElementById(id); if (el) requestAnimationFrame(()=>{ if (id==='kel-scroll' && typeof fitKel==='function') fitKel(); el.scrollTop = el.scrollHeight; }); }
 
 /* =========================================================
    TRANSAKSI
@@ -1713,7 +1714,9 @@ on(modDraftEl, act(e=>e.target.closest('.plus') ? 1 : undefined, ()=>{ if (commi
 const JENIS = ['Personal','Toko','Lain-lain'];
 const shpCard = document.getElementById('shp-card');
 const shpScroll = document.getElementById('shp-scroll');
-let shpPer = todayISO().slice(0,7);
+/* Periode Shopee: tanggal 25 sampai tanggal 24 bulan berikutnya. Kunci periode = bulan akhir (yyyy-MM). */
+function curShpPer(){ const t = todayISO(); return +t.slice(8,10) >= 25 ? monthShift(t.slice(0,7), 1) : t.slice(0,7); }
+let shpPer = curShpPer();
 let shpDraft = { id:'new', nama:'', jenis:'', cash:null, paylater:null };
 function shpOut(r){ return { id:r.id, periode:r.periode, nama:r.nama, jenis:r.jenis, cash:r.cash, paylater:r.paylater, urut:r.urut }; }
 function monthShift(ym, n){ const [y,m] = ym.split('-').map(Number); const t = new Date(y, m-1+n, 1); return t.getFullYear() + '-' + pad(t.getMonth()+1); }
@@ -1730,7 +1733,8 @@ ${jenisHTML(r.jenis)}
 function renderShp(){
   if (!S.shopee) S.shopee = [];
   const rows = shpRows(); const [y,m] = shpPer.split('-').map(Number);
-  document.getElementById('shp-per').textContent = 'Periode ' + BULAN[m-1] + ' ' + y;
+  const py = m===1 ? y-1 : y, pm = m===1 ? 12 : m-1;
+  document.getElementById('shp-per').textContent = 'Periode 25 ' + BULAN[pm-1] + (py!==y ? ' ' + py : '') + ' – 24 ' + BULAN[m-1] + ' ' + y;
   const sum = k=>rows.reduce((a,r)=>a+(r[k]||0),0); const cash = sum('cash'), pl = sum('paylater');
   document.getElementById('shp-total').textContent = fmtRp(cash+pl);
   document.getElementById('shp-cash').textContent = fmtRp(cash);
@@ -1841,18 +1845,31 @@ function renderKel(){
   const dates = [...new Set(rows.map(r=>r.tanggal))].sort(); const colorOf = {}; dates.forEach((d,i)=>colorOf[d] = dayColor(i));
   let html = '', prev = null;
   rows.forEach(r=>{ const first = r.tanggal!==prev; prev = r.tanggal;
-    html += `<div class="krow kg ${first?'first':''}" data-id="${r.id}" style="background:${colorOf[r.tanggal]}">
+    html += `<div class="krow kg ${first?'first':''}" data-id="${r.id}" data-m="${r.tanggal.slice(0,7)}" style="background:${colorOf[r.tanggal]}">
 <div class="dcell">${first?`<small>${dayName(r.tanggal)}</small><b>${fmtShort(r.tanggal)}</b>`:''}</div>
-<div><input class="in jn" data-f="jenis" value="${esc(r.jenis)}" placeholder="—" aria-label="Jenis pengeluaran" autocomplete="off" autocapitalize="sentences" enterkeyhint="next"></div>
+<div><input class="in jn" data-f="jenis" value="${esc(r.jenis)}" placeholder="—" aria-label="Jenis pengeluaran" autocomplete="off" autocapitalize="words" enterkeyhint="next"></div>
 <div>${numIn('nominal', r.nominal, '', 'aria-label="Nominal" enterkeyhint="done"')}</div></div>`; });
   html += `<div class="krow kg draft" data-id="new">
 <div class="dcell"><label class="dpick"><small>${dayName(kelDate)}</small><b>${fmtShort(kelDate)}</b><input type="date" data-pick="1" value="${kelDate}" aria-label="Pilih tanggal pengeluaran"></label></div>
-<div><input class="in jn" data-f="jenis" value="${esc(kelDraft.jenis)}" placeholder="Jenis pengeluaran" aria-label="Jenis pengeluaran" autocomplete="off" autocapitalize="sentences" enterkeyhint="next"></div>
+<div><input class="in jn" data-f="jenis" value="${esc(kelDraft.jenis)}" placeholder="Jenis pengeluaran" aria-label="Jenis pengeluaran" autocomplete="off" autocapitalize="words" enterkeyhint="next"></div>
 <div>${numIn('nominal', kelDraft.nominal, '', 'placeholder="Nominal" aria-label="Nominal" enterkeyhint="done"')}</div></div>`;
-  kelScroll.innerHTML = html;
+  kelScroll.innerHTML = html.replace('<div class="krow kg draft"', '<div class="kel-spacer" aria-hidden="true"></div><div class="krow kg draft"');
+  fitKel();
   kelScroll.scrollTop = atEnd ? kelScroll.scrollHeight : st;
   if (keep) focusKel(keep.id==='new' || S.keluarga.some(r=>r.id===keep.id) ? keep.id : 'new', keep.f);
 }
+/* Bulan-bulan sebelumnya tetap ada di atas: ruang kosong diatur supaya saat di paling bawah, bulan berjalan mulai dari atas */
+function fitKel(){
+  const sp = kelScroll.querySelector('.kel-spacer'); if (!sp) return;
+  sp.style.height = '0px';
+  const mk = todayISO().slice(0,7);
+  const a = [...kelScroll.querySelectorAll('.krow[data-id]')].find(e=>e.dataset.id==='new' || (e.dataset.m||'')>=mk);
+  if (!a) return;
+  const top = a.offsetTop;
+  const last = kelScroll.lastElementChild; const bottom = last.offsetTop + last.offsetHeight;
+  sp.style.height = Math.max(0, kelScroll.clientHeight - (bottom - top)) + 'px';
+}
+window.addEventListener('resize', ()=>{ if (currentPage()==='finance' && finSub==='keluarga'){ fitKel(); kelScroll.scrollTop = kelScroll.scrollHeight; } });
 function focusKel(id, f){ const h = kelScroll.querySelector(`[data-id="${CSS.escape(id)}"]`); if (!h) return; const el = h.querySelector(`[data-f="${f}"]`); if (el){ el.focus({preventScroll:true}); h.scrollIntoView({block:'nearest'}); } }
 function getKel(id){ return id==='new' ? kelDraft : S.keluarga.find(r=>r.id===id); }
 function commitKel(el){
@@ -2588,15 +2605,14 @@ document.addEventListener('change', e=>{
   else if (kelCard.contains(el)){ kelDate = v; renderKel(); }
 });
 
-/* Huruf pertama otomatis kapital di semua kotak teks */
+/* Setiap kata otomatis diawali huruf kapital di semua kotak teks */
 document.addEventListener('input', e=>{
   const el = e.target;
   if (el.tagName!=='INPUT' || el.type!=='text' && el.type!=='' && el.type!=='search') return;
   if (el.classList.contains('num') || el.dataset.f==='tanggal' || el.getAttribute('inputmode')) return;
   const v = el.value; if (!v) return;
-  const i = v.search(/\S/); if (i<0) return;
-  const c = v.charAt(i); const C = c.toLocaleUpperCase('id-ID');
-  if (c!==C){ const ss = el.selectionStart, se = el.selectionEnd; el.value = v.slice(0,i) + C + v.slice(i+1); try{ el.setSelectionRange(ss, se); }catch(_){} }
+  const C = capFirst(v);
+  if (C!==v){ const ss = el.selectionStart, se = el.selectionEnd; el.value = C; try{ el.setSelectionRange(ss, se); }catch(_){} }
 }, true);
 document.addEventListener('focusin', e=>{
   const el = e.target; if (el.tagName!=='INPUT' || el.type!=='text' || el.classList.contains('num') || el.getAttribute('inputmode')) return;
