@@ -351,6 +351,8 @@ body.dark .ctag{background:#2A2640;color:#B6A9F0}body.dark .ctag.full{background
 .lrow .nmw .nm{overflow:hidden;text-overflow:ellipsis}
 #fsub-rekap .lrow .in.num{width:140px;flex:none}
 .lrow .in.num.auto{font-style:italic}
+.lrow.tab.talang .nm,.lrow.tab.talang .in{color:#2F7A4E}
+body.dark .lrow.tab.talang .nm,body.dark .lrow.tab.talang .in{color:#6CC08F}
 .lrow .in.num.auto{cursor:default;pointer-events:none}
 .ib{flex:none;width:26px;height:26px;border:none;background:none;border-radius:8px;color:var(--faint);display:inline-flex;align-items:center;justify-content:center;padding:0}
 .ib svg{width:13px;height:13px}
@@ -1153,7 +1155,7 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 });
 
 /* ---------- Routing ---------- */
-const APP_VERSION = '13';
+const APP_VERSION = '13.1';
 document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
 const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee'];
 function hashKey(){ return location.hash.replace('#',''); }
@@ -2151,10 +2153,12 @@ function renderPanel(side){
   const row = (l, x, i)=>{
     const fix = l==='m' && isFix(x.nama); const k = l+':'+i;
     const val = l==='m' ? minusVal(x, date) : x.nominal;
-    const name = ed(l,i)
+    // Modal minus = uang pribadi yang dipakai untuk modal: tampil sebagai tambahan (hijau)
+    const talang = fix && x.nama==='Modal' && val < 0;
+    const name = talang ? '<span class="nm">Modal ditalangi pribadi</span>' : ed(l,i)
       ? `<input class="in xn" data-ren="${k}" data-sug="finx" value="${esc(x.nama)}" aria-label="Nama item" autocomplete="off" autocapitalize="words" enterkeyhint="done">`
       : `<span class="nm">${esc(x.nama)}</span>${fix ? '' : `<button type="button" class="ib" data-act="ren" data-l="${l}" data-i="${i}" aria-label="Ganti nama ${esc(x.nama)}">${PENF}</button>`}`;
-    return `<div class="lrow ${l==='m'?'tab':''} ${ed(l,i)?'ed':''}"><div class="nmw">${name}</div>${fix ? `<input class="in num auto" readonly tabindex="-1" value="${finFmt(k,val)}" aria-label="${esc(x.nama)}, otomatis dari halaman Simpanan">` : `<input class="in num" data-k="${k}" inputmode="decimal" autocomplete="off" value="${finFmt(k,val)}" aria-label="Nominal ${esc(x.nama)}" enterkeyhint="next">`}${fix ? '<span class="ib sp"></span>' : `<button type="button" class="ib x" data-act="del" data-l="${l}" data-i="${i}" aria-label="Hapus ${esc(x.nama)}">${XIC}</button>`}</div>`;
+    return `<div class="lrow ${l==='m'?'tab':''} ${talang?'talang':''} ${ed(l,i)?'ed':''}"><div class="nmw">${name}</div>${fix ? `<input class="in num auto" readonly tabindex="-1" value="${talang ? '+ '+fmtRp(-val) : finFmt(k,val)}" aria-label="${esc(x.nama)}, otomatis dari halaman Simpanan">` : `<input class="in num" data-k="${k}" inputmode="decimal" autocomplete="off" value="${finFmt(k,val)}" aria-label="Nominal ${esc(x.nama)}" enterkeyhint="next">`}${fix ? '<span class="ib sp"></span>' : `<button type="button" class="ib x" data-act="del" data-l="${l}" data-i="${i}" aria-label="Hapus ${esc(x.nama)}">${XIC}</button>`}</div>`;
   };
   const add = (l, label)=> ed(l,-1)
     ? `<div class="lrow ${l==='m'?'tab':''} ed"><div class="nmw"><input class="in xn" data-ren="${l}:-1" data-sug="finx" value="" placeholder="${label}" aria-label="${label}" autocomplete="off" autocapitalize="words" enterkeyhint="done"></div></div>`
