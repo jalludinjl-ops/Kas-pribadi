@@ -351,6 +351,8 @@ body.dark .ctag{background:#2A2640;color:#B6A9F0}body.dark .ctag.full{background
 .lrow .nmw .nm{overflow:hidden;text-overflow:ellipsis}
 #fsub-rekap .lrow .in.num{width:140px;flex:none}
 .lrow .in.num.auto{font-style:italic}
+/* kotak angka yang punya rumus */
+input.in.num.hasf{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14'%3E%3Ctext x='0' y='11' font-family='Georgia,serif' font-style='italic' font-size='12' fill='%23B9B5AE'%3Ef%3C/text%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 2px center;background-size:10px 14px}
 .lrow.tab.talang .nm,.lrow.tab.talang .in{color:#2F7A4E}
 body.dark .lrow.tab.talang .nm,body.dark .lrow.tab.talang .in{color:#6CC08F}
 .lrow .in.num.auto{cursor:default;pointer-events:none}
@@ -853,6 +855,7 @@ const Store = {
     d.modal = Array.isArray(d.modal) ? d.modal : [];
     d.shopee = Array.isArray(d.shopee) ? d.shopee : [];
     d.piutang = Array.isArray(d.piutang) ? d.piutang : [];
+    d.rumus = d.rumus && typeof d.rumus==='object' && !Array.isArray(d.rumus) ? d.rumus : {};
     d.namaList = Array.isArray(d.namaList) && d.namaList.length ? d.namaList : NAMA_AWAL.slice();
     d.view = d.view || {};
     if (!d.view.left)  d.view.left  = addDays(todayISO(), -1);
@@ -915,6 +918,7 @@ const Sync = {
     if (Array.isArray(d.modal)) S.modal = d.modal;
     if (Array.isArray(d.shopee)) S.shopee = d.shopee;
     if (Array.isArray(d.piutang)) S.piutang = d.piutang;
+    if (d.rumus && typeof d.rumus==='object' && !Array.isArray(d.rumus)) S.rumus = Object.assign(d.rumus, pendingRumus());
     if (d.finItems && Array.isArray(d.finItems.plus)) S.finItems = d.finItems;
     if (d.namaList && d.namaList.length) S.namaList = d.namaList;
     persist(); refreshView();
@@ -1155,7 +1159,7 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 });
 
 /* ---------- Routing ---------- */
-const APP_VERSION = '13.1';
+const APP_VERSION = '14';
 document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
 const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee'];
 function hashKey(){ return location.hash.replace('#',''); }
@@ -2945,6 +2949,74 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')){
 }
 
 /* ---------- Mulai ---------- */
+/* =========================================================
+   RUMUS — kotak angka mengingat hitungannya (misal 40.000+46.000).
+   Saat diketuk, yang muncul rumus aslinya; tanda ƒ menandai kotak yang punya rumus.
+   Kunci: <halaman>:<id baris>:<kolom>  |  Rekap Saldo: fin:<tanggal>:<p|m>:<nama item>
+   ========================================================= */
+if (!S.rumus || typeof S.rumus!=='object') S.rumus = {};
+const RUMUS_BOX = { 'trx-scroll':'trx', 'nab-scroll':'nab', 'nab-draft':'nab', 'mod-scroll':'mod', 'mod-draft':'mod', 'kel-scroll':'kel', 'shp-scroll':'shp', 'piu-scroll':'piu', 'tab-scroll':'tab', 'tab-draft':'tab', 'hut-scroll':'hut' };
+const rumusPending = {};
+function pendingRumus(){ const o = {}; (Sync.outbox||[]).forEach(x=>{ if (x.action==='saveRumus') o[x.payload.key] = x.payload.rumus; }); return o; }
+function rumusKey(el){
+  if (!el || el.tagName!=='INPUT' || !el.classList.contains('num') || el.readOnly) return null;
+  if (el.dataset.k){
+    const col = el.closest('.fcol'); if (!col) return null;
+    const side = col.id.replace('panel-',''), date = viewDate(side); const [l, i] = el.dataset.k.split(':');
+    const f = getFin(date); const x = (l==='p' ? f.plus : f.minus)[+i]; return x ? `fin:${date}:${l}:${x.nama}` : null;
+  }
+  if (!el.dataset.f) return null;
+  const row = el.closest('[data-id]'); if (!row) return null;
+  let box = row; while (box && !(box.id && RUMUS_BOX[box.id])) box = box.parentElement;
+  if (!box) return null;
+  return `${RUMUS_BOX[box.id]}:${row.dataset.id}:${el.dataset.f}`;
+}
+function isRumus(t){ return /[+*/×÷:%()]|\d\s*[-x]\s*\d|rb|jt|ribu|juta|\dk/i.test(String(t).replace(/^\s*[-+]/,'')); }
+function rumusFor(el){ const k = rumusKey(el); const t = k && S.rumus[k]; if (!t) return null; const v = evalExpr(el.value); return (v===null || Number.isNaN(v) || evalExpr(t)!==v) ? null : t; }
+function setRumus(key, text){
+  text = text || '';
+  if ((S.rumus[key]||'')===text) return;
+  if (text) S.rumus[key] = text; else delete S.rumus[key];
+  persist(); Sync.push('saveRumus', { key, rumus: text }, 'rumus:'+key);
+}
+function noteRumus(el){
+  const key = rumusKey(el); if (!key) return;
+  const text = el.value.trim();
+  if (el.dataset.orig!==undefined && text===el.dataset.orig) return;
+  const v = evalExpr(text); if (Number.isNaN(v)) return;
+  // sudah dicatat (Enter), lalu kotaknya hanya diformat ulang: jangan hapus rumusnya
+  if (el.dataset.noted!==undefined && evalExpr(el.dataset.noted)===v) return;
+  el.dataset.noted = text;
+  const keep = v!==null && isRumus(text) ? text : '';
+  const [pre, id, f] = key.split(':');
+  if (id==='new' && pre!=='fin'){ (rumusPending[pre] = rumusPending[pre] || {})[f] = keep; return; }
+  setRumus(key, keep);
+}
+// diketuk: tampilkan rumus (jalan sebelum handler halaman, yang lalu mencatat nilai awal)
+document.addEventListener('focusin', e=>{ if (e.target.dataset) delete e.target.dataset.noted; const t = rumusFor(e.target); if (t){ e.target.value = t; e.target.classList.remove('hasf'); } }, true);
+document.addEventListener('keydown', e=>{ if (e.key==='Enter' && e.target.classList && e.target.classList.contains('num')) noteRumus(e.target); }, true);
+document.addEventListener('focusout', e=>{ if (e.target.classList && e.target.classList.contains('num')) noteRumus(e.target); }, true);
+// baris baru: rumus disambungkan ke id baris saat baris disimpan
+(function(){
+  const push = Sync.push.bind(Sync);
+  Sync.push = function(action, payload, k){
+    const r = push(action, payload, k);
+    if (/^save/.test(action) && payload && payload.row && payload.row.id && k){
+      const pre = String(k).split(':')[0], pend = rumusPending[pre];
+      if (pend){
+        let hit = false;
+        Object.keys(pend).forEach(f=>{ const t = pend[f], v = payload.row[f==='saldo' ? 'saldoManual' : f]; if (t && v!=null && evalExpr(t)===v){ setRumus(`${pre}:${payload.row.id}:${f}`, t); hit = true; } });
+        if (hit || Object.values(pend).every(t=>!t)) delete rumusPending[pre];
+      }
+    }
+    return r;
+  };
+})();
+// tanda ƒ pada kotak yang punya rumus
+let rumusRaf = 0;
+function markRumus(){ rumusRaf = 0; document.querySelectorAll('input.in.num').forEach(el=>{ if (el===document.activeElement) return; el.classList.toggle('hasf', !!rumusFor(el)); }); }
+new MutationObserver(()=>{ if (!rumusRaf) rumusRaf = requestAnimationFrame(markRumus); }).observe(document.body, { childList:true, subtree:true });
+
 if (!location.hash){ const lp = localStorage.getItem('kasPribadi.page'); if (lp && lp!=='#transaksi') history.replaceState(null, '', lp); }
 showPage();
 updateSyncBadge();
