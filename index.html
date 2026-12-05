@@ -661,6 +661,40 @@ body.dark .stl.l{background:#3A3216;color:#E9C45A}
 body.dark .stl.lk{background:#2A2927;color:#8E8B85}
 body.dark .pltag.u{background:#3A3216;color:#E9C45A}
 body.dark .trow + .trow{border-top-color:rgba(255,255,255,.06)}
+
+/* ===== Versi 15: garis pembatas kolom (iPad), baris input dibedakan, sorotan saran kata ===== */
+.suggest li.on{box-shadow:inset 3px 0 0 var(--coral)}
+body.dark .suggest li.on{background:#3F3E3B}
+@media (min-width:701px){
+  .tgrid,.ngrid,.kg,.sg,.pgr,.tabg{align-items:stretch}
+  .tgrid > div:not(:first-child),.ngrid > div:not(:first-child),.kg > div:not(:first-child),.sg > div:not(:first-child),.pgr > div:not(:first-child),.tabg > div:not(:first-child){display:flex;align-items:center;min-width:0;min-height:44px}
+  .tgrid > :first-child,.ngrid > :first-child,.kg > :first-child,.sg > :first-child,.pgr > :first-child,.tabg > :first-child{align-self:center}
+  .tgrid.thead > :first-child,.nab-head > :first-child,.shp-head > :first-child,.piu-head > :first-child,.tabg.thd > :first-child{display:flex;align-items:center;min-height:38px;align-self:stretch}
+  .tgrid > .more,.tgrid > .c-mo,.sg > .more,.sg > .c-mo,.pgr > .more,.pgr > .c-mo{align-self:center}
+  .tgrid > :not(:first-child):not(.c-mo):not(.more):not(.shint):not(span):not(button),
+  .ngrid > :not(:first-child):not(button):not(span),
+  .kg > :not(:first-child),
+  .sg > :not(:first-child):not(.c-mo):not(.more):not(.shint):not(span):not(button),
+  .pgr > :not(:first-child):not(.more):not(span):not(button),
+  .tabg > :not(:first-child):not(button):not(span){border-left:1px solid var(--line);padding-left:8px;margin-left:-6px}
+  .tgrid > .r,.ngrid > .r,.kg > .r,.sg > .r,.pgr > .r,.tabg > .r{justify-content:flex-end}
+  .tgrid.thead > div,.tabg.thd > div,.nab-head > div,.shp-head > div,.piu-head > div{transform:none!important}
+  .tgrid.thead,.nab-head,.shp-head,.piu-head,.tabg.thd{padding-top:0!important;padding-bottom:0!important}
+  .tgrid.thead > div,.nab-head > div,.shp-head > div,.piu-head > div,.tabg.thd > div{min-height:38px}
+  .trow,.krow,.srow,.piurow{padding-top:0;padding-bottom:0}
+  .nrow{height:auto;min-height:40px}
+  .srow.draft > .shint{grid-column:1/-1;margin:0 0 8px}
+}
+/* baris input: latar lembut, kotak berbingkai, ikon pensil */
+.trow.draft,.dsep.new,.nab-draft,.krow.draft,.srow.draft,.piurow.draft,.tab-draft{background:#FFF6E2!important}
+.dsep.new{color:#9A7B3A}
+.trow.draft .in:not([readonly]),.nab-draft .in,.krow.draft .in,.srow.draft .in:not(.topt):not(.kein),.piurow.draft .in,.tab-draft .in{box-shadow:inset 0 0 0 1px #E2D3AE;background:rgba(255,255,255,.65);padding-left:8px;padding-right:8px}
+.trow.draft,.krow.draft,.srow.draft,.piurow.draft{position:relative}
+.trow.draft::before,.krow.draft::before,.srow.draft::before,.piurow.draft::before{content:'✎';position:absolute;left:3px;top:22px;transform:translateY(-50%);font-size:11px;color:#B8964A;pointer-events:none}
+body.dark .trow.draft,body.dark .dsep.new,body.dark .nab-draft,body.dark .krow.draft,body.dark .srow.draft,body.dark .piurow.draft,body.dark .tab-draft{background:#262A33!important}
+body.dark .dsep.new{color:#A9B4C8}
+body.dark .trow.draft .in:not([readonly]),body.dark .nab-draft .in,body.dark .krow.draft .in,body.dark .srow.draft .in:not(.topt):not(.kein),body.dark .piurow.draft .in,body.dark .tab-draft .in{box-shadow:inset 0 0 0 1px #3D4555;background:rgba(255,255,255,.03)}
+body.dark .trow.draft::before,body.dark .krow.draft::before,body.dark .srow.draft::before,body.dark .piurow.draft::before{color:#7F8AA0}
 </style>
 </head>
 <body>
@@ -1159,7 +1193,7 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 });
 
 /* ---------- Routing ---------- */
-const APP_VERSION = '14';
+const APP_VERSION = '14.1';
 document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
 const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee'];
 function hashKey(){ return location.hash.replace('#',''); }
