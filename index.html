@@ -141,7 +141,7 @@ body.dark .rc.ok{background:#1F3326;color:#6CC08F}
 .r{text-align:right}
 .hint{flex:none;text-align:center;font-size:11.5px;color:var(--mut);padding:5px 0;border-bottom:1px solid var(--line);background:var(--card)}
 .scroll{overflow:auto;-webkit-overflow-scrolling:touch;position:relative;overscroll-behavior:contain}
-#trx-scroll{flex:1 1 auto;min-height:0}
+#trx-scroll{flex:1 1 auto;min-height:0;position:relative}
 .trow{padding:5px 14px;font-size:var(--rowfs)}
 .trow .in{font-size:var(--rowfs)}
 .trow + .trow{border-top:1px solid rgba(20,20,20,.06)}
@@ -1193,7 +1193,7 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 });
 
 /* ---------- Routing ---------- */
-const APP_VERSION = '14.1';
+const APP_VERSION = '14.2';
 document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
 const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee'];
 function hashKey(){ return location.hash.replace('#',''); }
@@ -1286,11 +1286,10 @@ function renderTrx(){
   const ae = document.activeElement; const keep = ae && trxScroll.contains(ae) && ae.dataset.f ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f } : null;
   let html = '', prev = null;
   let eff = '';
-  const from = addDays(selDate, -1);
-  rows.filter(r=> r.tanggal===selDate || r.tanggal===from).forEach(r=>{ const first = r.tanggal!==prev; prev = r.tanggal; if (first) eff = '';
+  rows.forEach(r=>{ const first = r.tanggal!==prev; prev = r.tanggal; if (first) eff = '';
     const n = (r.nama||'').trim().toLowerCase(); const cont = !first && (!n || n===eff); if (n) eff = n;
     html += trxRowHTML(r, first).replace('class="trow tgrid ', cont ? 'class="trow tgrid cont ' : 'class="trow tgrid '); });
-  html += draftHTML(last) + '<div class="spacer" id="trx-spacer"></div>';
+  html += '<div class="spacer" id="trx-spacer" aria-hidden="true"></div>' + draftHTML(last);
   trxScroll.innerHTML = html;
   fitSpacer();
   trxScroll.scrollTop = st;
@@ -1344,11 +1343,24 @@ function anchorEl(){
 }
 /* ruang kosong di bawah supaya tanggal anchor bisa berada di paling atas */
 /* Tabel hanya menampilkan tanggal terpilih + sehari sebelumnya, jadi tidak perlu ruang kosong. */
-function fitSpacer(){ const sp = document.getElementById('trx-spacer'); if (sp) sp.style.height = '0px'; }
-function scrollToSel(){ requestAnimationFrame(()=>{ trxScroll.scrollTop = trxScroll.scrollHeight; }); }
+/* Semua transaksi dimuat. Saat di paling bawah, kemarin (dari tanggal terpilih) dimulai dari atas layar;
+   tanggal sebelumnya tinggal digeser ke atas. Kalau kemarin kosong, mulai dari tanggal data terakhir. */
+function fitSpacer(){
+  const sp = document.getElementById('trx-spacer'); if (!sp) return;
+  sp.style.height = '0px';
+  const from = addDays(selDate, -1);
+  const seps = [...trxScroll.querySelectorAll('.dsep[data-g]')]; if (!seps.length) return;
+  const a = seps.find(e=>e.dataset.g >= from) || seps[seps.length-1];
+  const lastEl = trxScroll.lastElementChild; const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+  sp.style.height = Math.max(0, trxScroll.clientHeight - (bottom - a.offsetTop)) + 'px';
+}
+function scrollToSel(){ requestAnimationFrame(()=>{ fitSpacer(); trxScroll.scrollTop = trxScroll.scrollHeight; }); }
+/* Aplikasi dibiarkan terbuka sampai ganti hari: tanggal terpilih kembali ke hari ini */
+let trxDay = todayISO();
+document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState!=='visible') return; const t = todayISO(); if (t!==trxDay){ trxDay = t; setSel(t); if (currentPage()==='transaksi'){ renderTrx(); scrollToSel(); } } });
 function updateHint(){ trxHint.classList.add('hidden'); }
 trxScroll.addEventListener('scroll', updateHint, { passive:true });
-window.addEventListener('resize', ()=>{ if (currentPage()==='transaksi'){ fitSpacer(); } });
+window.addEventListener('resize', ()=>{ if (currentPage()==='transaksi'){ fitSpacer(); trxScroll.scrollTop = trxScroll.scrollHeight; } });
 
 function getTrx(id){ return id==='new' ? trxDraft : S.transaksi.find(r=>r.id===id); }
 function trxIsEmpty(r){ return !r.nama && r.debit==null && r.kredit==null && r.saldoManual==null && !r.keterangan && !r.status; }
