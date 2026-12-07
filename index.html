@@ -695,6 +695,12 @@ body.dark .trow.draft,body.dark .dsep.new,body.dark .nab-draft,body.dark .krow.d
 body.dark .dsep.new{color:#A9B4C8}
 body.dark .trow.draft .in:not([readonly]),body.dark .nab-draft .in,body.dark .krow.draft .in,body.dark .srow.draft .in:not(.topt):not(.kein),body.dark .piurow.draft .in,body.dark .tab-draft .in{box-shadow:inset 0 0 0 1px #3D4555;background:rgba(255,255,255,.03)}
 body.dark .trow.draft::before,body.dark .krow.draft::before,body.dark .srow.draft::before,body.dark .piurow.draft::before{color:#7F8AA0}
+
+/* pemisah tanggal di Transaksi: di tengah, warna mengikuti tema */
+.dsep:not(.new){justify-content:center;background:#FBE8E2;color:#B5432F;border-top-color:#F3D3C9;border-bottom-color:#F3D3C9;letter-spacing:.01em}
+.dsep:not(.new) .td{color:#E8664F}
+body.dark .dsep:not(.new){background:#33231F;color:#F29A86;border-top-color:#47302A;border-bottom-color:#47302A}
+body.dark .dsep:not(.new) .td{color:#F6B5A6}
 </style>
 </head>
 <body>
@@ -1193,7 +1199,7 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 });
 
 /* ---------- Routing ---------- */
-const APP_VERSION = '14.2';
+const APP_VERSION = '14.3';
 document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
 const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee'];
 function hashKey(){ return location.hash.replace('#',''); }
@@ -1349,10 +1355,10 @@ function fitSpacer(){
   const sp = document.getElementById('trx-spacer'); if (!sp) return;
   sp.style.height = '0px';
   const from = addDays(selDate, -1);
-  const seps = [...trxScroll.querySelectorAll('.dsep[data-g]')]; if (!seps.length) return;
+  const seps = [...trxScroll.querySelectorAll('.dsep[data-g]')];
   const a = seps.find(e=>e.dataset.g >= from) || seps[seps.length-1];
   const lastEl = trxScroll.lastElementChild; const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-  sp.style.height = Math.max(0, trxScroll.clientHeight - (bottom - a.offsetTop)) + 'px';
+  sp.style.height = Math.max(0, trxScroll.clientHeight - (bottom - (a ? a.offsetTop : 0))) + 'px';
 }
 function scrollToSel(){ requestAnimationFrame(()=>{ fitSpacer(); trxScroll.scrollTop = trxScroll.scrollHeight; }); }
 /* Aplikasi dibiarkan terbuka sampai ganti hari: tanggal terpilih kembali ke hari ini */
