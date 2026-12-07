@@ -701,6 +701,48 @@ body.dark .trow.draft::before,body.dark .krow.draft::before,body.dark .srow.draf
 .dsep:not(.new) .td{color:#E8664F}
 body.dark .dsep:not(.new){background:#33231F;color:#F29A86;border-top-color:#47302A;border-bottom-color:#47302A}
 body.dark .dsep:not(.new) .td{color:#F6B5A6}
+
+/* Smartfren */
+.sfc{flex:0 1 780px;display:flex;flex-direction:column;overflow:hidden;min-height:0;background:var(--white)}
+.sfc > *{flex:none}
+.sf-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:16px 20px 14px;background:var(--card);flex-wrap:wrap}
+.sf-top .big{font-size:30px;font-weight:700;letter-spacing:-.04em;margin-top:4px;line-height:1}
+.sf-top .chips{display:flex;gap:8px}
+.sf-top .stat{background:var(--white);border-radius:12px;padding:6px 10px;box-shadow:inset 0 0 0 1px var(--line);text-align:right}
+.sf-top .stat .label{font-size:9px}
+.sf-top .stat .v{font-weight:700;font-size:13px;margin-top:2px}
+.sf-top .stat .v.ok{color:#2F7A4E}.sf-top .stat .v.warn,.sf-top .stat .v.neg{color:var(--coral)}
+body.dark .sf-top .stat .v.ok{color:#6CC08F}
+.sfg{display:grid;grid-template-columns:minmax(0,1.2fr) 104px 104px 116px minmax(0,1fr) 18px;column-gap:0;align-items:stretch;padding:0 14px 0 20px}
+.sfg > div{display:flex;align-items:center;min-width:0;min-height:40px;padding:0 6px}
+.sfg > div:not(:first-child):not(:last-child){border-left:1px solid var(--line)}
+.sfg > .sfmore,.sfg > span{align-self:center}
+.sf-head{background:var(--card);border-bottom:2px solid var(--ink)}
+.sf-head > div{justify-content:center;font-size:10px;font-weight:700;color:var(--ink);min-height:38px}
+#sf-scroll{flex:1 1 auto;min-height:0;position:relative;display:flex;flex-direction:column}
+.sfrow{border-bottom:1px solid var(--line);font-size:13.5px}
+.sfrow .in{font-size:13.5px}.sfrow .nm{font-weight:600}
+.sfrow .in.num{text-align:right}.sfrow .in.num.kr{color:var(--coral)}
+.sfsa{justify-content:flex-end;font-weight:700;padding-right:8px!important}.sfsa.neg{color:var(--coral)}
+.sfrow.draft{border-bottom:none}
+.sfrow.draft .in{box-shadow:inset 0 0 0 1px #E2D3AE;background:rgba(255,255,255,.65);padding-left:8px;padding-right:8px}
+body.dark .sfrow.draft .in{box-shadow:inset 0 0 0 1px #3D4555;background:rgba(255,255,255,.03)}
+.sfrow.draft{background:#FFF6E2}body.dark .sfrow.draft{background:#262A33}
+.sfrow.draft{position:relative}.sfrow.draft::before{content:'✎';position:absolute;left:5px;top:50%;transform:translateY(-50%);font-size:11px;color:#B8964A}
+#sf-scroll .dsep.new .dpick{position:relative;display:inline-flex;gap:4px;align-items:center;color:var(--ink);font-weight:700;cursor:pointer}
+#sf-scroll .dsep.new .dpick input{position:absolute;inset:0;opacity:0}
+.sf-foot{display:flex;gap:16px;flex-wrap:wrap;padding:10px 20px;border-top:1px solid var(--line);background:var(--card);font-size:13px;color:var(--mut)}
+.sf-foot b{color:var(--ink)}
+@media (max-width:1000px){ .sfc{flex:none;height:calc(100dvh - 170px);max-height:none} #sf-scroll{flex:1 1 auto} }
+@media (max-width:700px){
+  .sfc{height:calc(100dvh - 130px)}
+  .sfg{grid-template-columns:minmax(0,1fr) 70px 70px 78px 12px;grid-template-areas:"n d k s m" "t t t t m";padding:0 6px 0 10px}
+  .sfg > div:nth-child(1){grid-area:n}.sfg > div:nth-child(2){grid-area:d}.sfg > div:nth-child(3){grid-area:k}.sfg > div:nth-child(4){grid-area:s}.sfg > div:nth-child(5){grid-area:t;border-left:none!important;min-height:22px}.sfg > :nth-child(6){grid-area:m}
+  .sf-head > div:nth-child(5){display:none}
+  .sfg > div{min-height:32px;padding:0 3px}
+  .sfrow,.sfrow .in{font-size:11.5px}
+  .sf-top{padding:12px}.sf-top .big{font-size:22px}.sf-top .chips{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -720,6 +762,7 @@ body.dark .dsep:not(.new) .td{color:#F6B5A6}
         <a href="#keluarga" id="tab-keluarga">Belanja Keluarga</a>
         <a href="#shopee" id="tab-shopee">Shopee</a>
         <a href="#catatan" id="tab-catatan">Catatan</a>
+        <a href="#smartfren" id="tab-smartfren">Smartfren</a>
       </nav>
     </div>
   </header>
@@ -754,7 +797,7 @@ body.dark .dsep:not(.new) .td{color:#F6B5A6}
 
   <main id="page-finance" class="hidden">
     <nav class="subtabs hidden" id="fin-subtabs" aria-hidden="true">
-      <button type="button" data-sub="simpanan">Simpanan</button><button type="button" data-sub="piutang">Piutang</button><button type="button" data-sub="rekap">Rekap Saldo</button><button type="button" data-sub="keluarga">Belanja Keluarga</button><button type="button" data-sub="shopee">Shopee</button>
+      <button type="button" data-sub="simpanan">Simpanan</button><button type="button" data-sub="piutang">Piutang</button><button type="button" data-sub="rekap">Rekap Saldo</button><button type="button" data-sub="keluarga">Belanja Keluarga</button><button type="button" data-sub="shopee">Shopee</button><button type="button" data-sub="smartfren">Smartfren</button>
     </nav>
     <div class="fsub" id="fsub-simpanan">
     <section class="card nab" id="nab-card" aria-label="Nabung">
@@ -791,6 +834,17 @@ body.dark .dsep:not(.new) .td{color:#F6B5A6}
       <div class="kg kel-head"><div class="label">Tanggal</div><div class="label">Jenis pengeluaran</div><div class="label r">Nominal</div></div>
       <div class="scroll" id="kel-scroll"></div>
     </section>
+    </div>
+    <div class="fsub" id="fsub-smartfren">
+      <section class="card sfc" aria-label="Smartfren">
+        <div class="sf-top">
+          <div><div class="label">Saldo Smartfren</div><div class="big" id="sf-total">Rp0</div></div>
+          <div class="chips"><div class="stat"><div class="label">Masuk bulan ini</div><div class="v ok" id="sf-in">Rp0</div></div><div class="stat"><div class="label">Keluar bulan ini</div><div class="v warn" id="sf-out">Rp0</div></div><div class="stat"><div class="label">Untung bulan ini</div><div class="v" id="sf-net">Rp0</div></div></div>
+        </div>
+        <div class="sfg sf-head"><div class="label">Nama</div><div class="label">Debit</div><div class="label">Kredit</div><div class="label">Saldo</div><div class="label">Keterangan</div><div></div></div>
+        <div class="scroll" id="sf-scroll"></div>
+        <div class="sf-foot" id="sf-foot"></div>
+      </section>
     </div>
     <div class="fsub" id="fsub-piutang">
       <section class="card piu" id="piu-card" aria-label="Piutang">
@@ -895,6 +949,7 @@ const Store = {
     d.modal = Array.isArray(d.modal) ? d.modal : [];
     d.shopee = Array.isArray(d.shopee) ? d.shopee : [];
     d.piutang = Array.isArray(d.piutang) ? d.piutang : [];
+    d.smartfren = Array.isArray(d.smartfren) ? d.smartfren : [];
     d.rumus = d.rumus && typeof d.rumus==='object' && !Array.isArray(d.rumus) ? d.rumus : {};
     d.namaList = Array.isArray(d.namaList) && d.namaList.length ? d.namaList : NAMA_AWAL.slice();
     d.view = d.view || {};
@@ -958,6 +1013,7 @@ const Sync = {
     if (Array.isArray(d.modal)) S.modal = d.modal;
     if (Array.isArray(d.shopee)) S.shopee = d.shopee;
     if (Array.isArray(d.piutang)) S.piutang = d.piutang;
+    if (Array.isArray(d.smartfren)) S.smartfren = d.smartfren;
     if (d.rumus && typeof d.rumus==='object' && !Array.isArray(d.rumus)) S.rumus = Object.assign(d.rumus, pendingRumus());
     if (d.finItems && Array.isArray(d.finItems.plus)) S.finItems = d.finItems;
     if (d.namaList && d.namaList.length) S.namaList = d.namaList;
@@ -1162,6 +1218,7 @@ function capAll(){
   (S.bayar||[]).forEach(b=>{ b.keterangan = capFirst(b.keterangan); });
   (S.shopee||[]).forEach(r=>{ r.nama = capFirst(r.nama); });
   (S.piutang||[]).forEach(r=>{ r.nama = capFirst(r.nama); });
+  (S.smartfren||[]).forEach(r=>{ r.nama = capFirst(r.nama); r.keterangan = capFirst(r.keterangan); });
   [...(S.nabung||[]), ...(S.modal||[])].forEach(r=>{ r.keterangan = capFirst(r.keterangan); });
   normAllFin(); Object.values(S.finance||{}).forEach(f=>[...f.plus, ...f.minus].forEach(x=>{ x.nama = capFirst(x.nama); }));
 }
@@ -1199,9 +1256,9 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 });
 
 /* ---------- Routing ---------- */
-const APP_VERSION = '14.3';
+const APP_VERSION = '15';
 document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
-const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee'];
+const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee','smartfren'];
 function hashKey(){ return location.hash.replace('#',''); }
 function currentPage(){ const h = hashKey(); return (h==='finance' || FIN_SUBS.includes(h)) ? 'finance' : h==='catatan' ? 'catatan' : 'transaksi'; }
 function showPage(){
@@ -1219,11 +1276,11 @@ function showPage(){
   ['transaksi',...FIN_SUBS,'catatan'].forEach(x=>document.getElementById('tab-'+x).removeAttribute('aria-current'));
   document.getElementById('tab-'+act).setAttribute('aria-current','page');
   renderCurrent();
-  if (p==='transaksi') scrollToSel(); else if (p==='finance'){ scrollEnd('nab-scroll'); scrollEnd('mod-scroll'); scrollEnd('kel-scroll'); scrollEnd('shp-scroll'); scrollEnd('piu-scroll'); } else scrollEnd('tab-scroll');
+  if (p==='transaksi') scrollToSel(); else if (p==='finance'){ scrollEnd('nab-scroll'); scrollEnd('mod-scroll'); scrollEnd('kel-scroll'); scrollEnd('shp-scroll'); scrollEnd('piu-scroll'); scrollEnd('sf-scroll'); } else scrollEnd('tab-scroll');
 }
-function renderCurrent(){ capAll(); requestAnimationFrame(alignHeads); const p = currentPage(); if (p==='transaksi') renderTrx(); else if (p==='finance'){ renderNab(); renderMod(); renderPanels(); renderKel(); renderShp(); renderPiu(); } else { renderTab(); renderHut(); } }
+function renderCurrent(){ capAll(); requestAnimationFrame(alignHeads); const p = currentPage(); if (p==='transaksi') renderTrx(); else if (p==='finance'){ renderNab(); renderMod(); renderPanels(); renderKel(); renderShp(); renderPiu(); renderSf(); } else { renderTab(); renderHut(); } }
 window.addEventListener('hashchange', showPage);
-function scrollEnd(id){ const el=document.getElementById(id); if (el) requestAnimationFrame(()=>{ if (id==='kel-scroll' && typeof fitKel==='function') fitKel(); el.scrollTop = el.scrollHeight; }); }
+function scrollEnd(id){ const el=document.getElementById(id); if (el) requestAnimationFrame(()=>{ if (id==='kel-scroll' && typeof fitKel==='function') fitKel(); if (id==='sf-scroll' && typeof fitSf==='function') fitSf(); el.scrollTop = el.scrollHeight; }); }
 
 /* =========================================================
    TRANSAKSI
@@ -1288,7 +1345,7 @@ function renderTrx(){
   document.getElementById('cal-input').value = selDate;
   document.getElementById('days').innerHTML = week.map((d,i)=>`<button type="button" class="day ${has.has(d)?'has':''} ${d===selDate?'sel':''} ${d===today?'today':''}" data-d="${d}" aria-label="${longDate(d)}" aria-pressed="${d===selDate}"><small>${HARI[toDate(d).getDay()]}</small><span>${toDate(d).getDate()}</span></button>`).join('');
   // tabel
-  const st = trxScroll.scrollTop;
+  const st = trxScroll.scrollTop; const trxAtEnd = trxScroll.scrollHeight - trxScroll.clientHeight - st < 4;
   const ae = document.activeElement; const keep = ae && trxScroll.contains(ae) && ae.dataset.f ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f } : null;
   let html = '', prev = null;
   let eff = '';
@@ -1298,7 +1355,7 @@ function renderTrx(){
   html += '<div class="spacer" id="trx-spacer" aria-hidden="true"></div>' + draftHTML(last);
   trxScroll.innerHTML = html;
   fitSpacer();
-  trxScroll.scrollTop = st;
+  trxScroll.scrollTop = trxAtEnd ? trxScroll.scrollHeight : st;
   if (keep) focusTrx(keep.id==='new' || S.transaksi.some(r=>r.id===keep.id) ? keep.id : 'new', keep.f, true);
   updateHint();
   const np = S.transaksi.filter(r=>r.status==='Pending').length;
@@ -2925,6 +2982,132 @@ piuScroll.addEventListener('click', e=>{
 });
 
 /* =========================================================
+   SMARTFREN — buku kas usaha Smartfren. Debit = uang masuk, Kredit = uang keluar.
+   ========================================================= */
+const sfScroll = document.getElementById('sf-scroll');
+let sfDate = todayISO();
+let sfDraft = { id:'new', nama:'', debit:null, kredit:null, keterangan:'' };
+function sfOut(r){ return { id:r.id, tanggal:r.tanggal, nama:r.nama, debit:r.debit, kredit:r.kredit, keterangan:r.keterangan, urut:r.urut }; }
+function getSf(id){ return id==='new' ? sfDraft : (S.smartfren||[]).find(r=>r.id===id); }
+function sfRows(){
+  let s = 0;
+  return (S.smartfren||[]).slice().sort((a,b)=> a.tanggal.localeCompare(b.tanggal) || a.urut-b.urut).map(r=>{ s += (r.debit||0) - (r.kredit||0); return Object.assign({}, r, { saldo: s }); });
+}
+function sfRowHTML(r){
+  return `<div class="sfrow sfg" data-id="${r.id}">
+<div><input class="in nm" data-f="nama" data-sug="sfnama" value="${esc(r.nama)}" placeholder="—" aria-label="Nama" autocomplete="off" autocapitalize="words" enterkeyhint="next"></div>
+<div>${numIn('debit', r.debit, '', 'aria-label="Debit" enterkeyhint="next"')}</div>
+<div>${numIn('kredit', r.kredit, 'kr', 'aria-label="Kredit" enterkeyhint="next"')}</div>
+<div class="sfsa ${r.saldo<0?'neg':''}">${fmtRp(r.saldo)}</div>
+<div><input class="in" data-f="keterangan" value="${esc(r.keterangan)}" aria-label="Keterangan" autocomplete="off" autocapitalize="words" enterkeyhint="done"></div>
+<button type="button" class="more sfmore" aria-label="Lainnya">⋯</button></div>`;
+}
+function renderSf(){
+  if (!S.smartfren) S.smartfren = [];
+  const rows = sfRows(); const last = rows.length ? rows[rows.length-1].saldo : 0; const mk = todayISO().slice(0,7);
+  const mon = rows.filter(r=>r.tanggal.slice(0,7)===mk);
+  const masuk = mon.reduce((a,r)=>a+(r.debit||0),0), keluar = mon.reduce((a,r)=>a+(r.kredit||0),0);
+  document.getElementById('sf-total').textContent = fmtRp(last);
+  document.getElementById('sf-in').textContent = (masuk?'+':'') + fmtRp(masuk);
+  document.getElementById('sf-out').textContent = (keluar?'−':'') + fmtRp(keluar);
+  const un = document.getElementById('sf-net'); un.textContent = (masuk-keluar<0?'−':'') + fmtRp(Math.abs(masuk-keluar)); un.classList.toggle('neg', masuk-keluar<0);
+  const per = {}; mon.forEach(r=>{ const k = r.nama || 'Tanpa nama'; per[k] = (per[k]||0) + (r.debit||0) + (r.kredit||0); });
+  document.getElementById('sf-foot').innerHTML = Object.keys(per).length ? Object.entries(per).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>`<span>${esc(k)} <b>${fmtRp(v)}</b></span>`).join('') : '<span>Belum ada catatan bulan ini.</span>';
+  const st = sfScroll.scrollTop; const atEnd = sfScroll.scrollHeight - sfScroll.clientHeight - st < 4;
+  const ae = document.activeElement; const keep = ae && sfScroll.contains(ae) && ae.dataset.f && ae.closest('[data-id]') ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f } : null;
+  let html = '', prev = null;
+  rows.forEach(r=>{ if (r.tanggal!==prev){ prev = r.tanggal; html += `<div class="dsep" data-g="${r.tanggal}">${dayTitle(r.tanggal)}${r.tanggal===todayISO()?' <span class="td">· hari ini</span>':''}</div>`; } html += sfRowHTML(r); });
+  const d = sfDraft;
+  html += `<div class="spacer" id="sf-spacer" aria-hidden="true"></div><div class="dsep new">Transaksi baru ·<label class="dpick"><b>${dayTitle(sfDate)}</b> ▾<input type="date" data-sfpick="1" value="${sfDate}" aria-label="Pilih tanggal"></label></div>
+<div class="sfrow sfg draft" data-id="new">
+<div><input class="in nm" data-f="nama" data-sug="sfnama" value="${esc(d.nama)}" placeholder="Nama" aria-label="Nama" autocomplete="off" autocapitalize="words" enterkeyhint="next"></div>
+<div>${numIn('debit', d.debit, '', 'placeholder="Debit" aria-label="Debit" enterkeyhint="next"')}</div>
+<div>${numIn('kredit', d.kredit, 'kr', 'placeholder="Kredit" aria-label="Kredit" enterkeyhint="next"')}</div>
+<div class="sfsa ${last<0?'neg':''}" style="opacity:.45">${fmtRp(last + (d.debit||0) - (d.kredit||0))}</div>
+<div><input class="in" data-f="keterangan" value="${esc(d.keterangan)}" placeholder="Keterangan" aria-label="Keterangan" autocomplete="off" autocapitalize="words" enterkeyhint="done"></div><span></span></div>`;
+  sfScroll.innerHTML = html;
+  fitSf();
+  sfScroll.scrollTop = atEnd ? sfScroll.scrollHeight : st;
+  if (keep) focusSf(keep.id==='new' || S.smartfren.some(r=>r.id===keep.id) ? keep.id : 'new', keep.f);
+}
+/* Saat di paling bawah: kemarin dan hari ini dimulai dari atas layar, tanggal lama tinggal digeser */
+function fitSf(){
+  const sp = document.getElementById('sf-spacer'); if (!sp) return;
+  sp.style.height = '0px';
+  const from = addDays(todayISO(), -1);
+  const seps = [...sfScroll.querySelectorAll('.dsep[data-g]')];
+  const a = seps.find(e=>e.dataset.g >= from) || seps[seps.length-1];
+  const lastEl = sfScroll.lastElementChild; const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+  sp.style.height = Math.max(0, sfScroll.clientHeight - (bottom - (a ? a.offsetTop : 0))) + 'px';
+}
+function focusSf(id, f){ const h = sfScroll.querySelector(`[data-id="${CSS.escape(id)}"]`); if (!h) return; const el = h.querySelector(`[data-f="${f}"]`); if (el){ el.focus({preventScroll:true}); h.scrollIntoView({block:'nearest'}); } }
+function saveSfRow(r){ persist(); Sync.push('saveSmartfren', { row: sfOut(r) }, 'sf:'+r.id); }
+function delSfRow(id){ S.smartfren = S.smartfren.filter(x=>x.id!==id); persist(); Sync.push('deleteSmartfren', { id }, 'sf:'+id); }
+function commitSf(el){
+  const id = el.closest('[data-id]').dataset.id, f = el.dataset.f, r = getSf(id); if (!r) return true;
+  if (f==='nama' || f==='keterangan') r[f] = capFirst(el.value.trim());
+  else { const n = evalExpr(el.value); if (Number.isNaN(n)){ flagErr(el); return false; } r[f] = n; }
+  if (id!=='new'){ const real = S.smartfren.find(x=>x.id===id); if (real){ real[f] = r[f]; saveSfRow(real); } }
+  return true;
+}
+let sfBusy = false;
+function commitSfDraft(){
+  const d = sfDraft; if (sfBusy || (d.debit==null && d.kredit==null)) return false;
+  sfBusy = true; const rec = { id: uid(), tanggal: sfDate, nama: d.nama, debit: d.debit, kredit: d.kredit, keterangan: d.keterangan, urut: nextUrut() };
+  S.smartfren.push(rec); saveSfRow(rec);
+  sfDraft = { id:'new', nama:'', debit:null, kredit:null, keterangan:'' }; sfBusy = false; return true;
+}
+const SF_ORDER = ['nama','debit','kredit','keterangan'];
+let sfSkip = null, sfPD = false;
+sfScroll.addEventListener('pointerdown', e=>{ sfPD = !!e.target.closest('.draft,.dsep.new'); });
+document.addEventListener('pointerup', ()=>{ setTimeout(()=>{ sfPD = false; }, 400); });
+sfScroll.addEventListener('focusin', e=>{ const el = e.target; if (el.tagName!=='INPUT' || !el.dataset.f) return; if (el.classList.contains('num')) el.value = el.value.replace(/rp/gi,''); el.dataset.orig = el.value; try{ el.select(); }catch(_){} });
+sfScroll.addEventListener('focusout', e=>{
+  const el = e.target; const row = el.closest && el.closest('[data-id]'); if (!row) return;
+  const id = row.dataset.id; let changed = false;
+  if (el.tagName==='INPUT' && el.dataset.f){
+    if (sfSkip===el){ sfSkip = null; return; }
+    if (el.value!==el.dataset.orig){ if (commitSf(el)) changed = true; else el.value = el.dataset.orig; }
+    else if (el.classList.contains('num') && el.value) el.value = fmtRp(evalExpr(el.value));
+  }
+  setTimeout(()=>{
+    const a = document.activeElement; const still = a && sfScroll.contains(a) && a.closest('[data-id]') && a.closest('[data-id]').dataset.id===id;
+    if (id==='new' && sfPD) return;
+    let saved = false; if (id==='new' && !still && !openMenu) saved = commitSfDraft();
+    if (changed || saved){ renderSf(); if (saved) scrollEnd('sf-scroll'); }
+  },0);
+});
+sfScroll.addEventListener('keydown', e=>{
+  const el = e.target; const row = el.closest && el.closest('[data-id]'); if (!row) return;
+  if (el.tagName!=='INPUT' || !el.dataset.f || e.key!=='Enter') return;
+  e.preventDefault();
+  const id = row.dataset.id, f = el.dataset.f; sfSkip = el;
+  if (el.value!==el.dataset.orig && !commitSf(el)){ sfSkip = null; el.value = el.dataset.orig; return; }
+  const i = SF_ORDER.indexOf(f);
+  if (i < SF_ORDER.length-1){ renderSf(); focusSf(id, SF_ORDER[i+1]); return; }
+  let target;
+  if (id==='new'){ commitSfDraft(); target = 'new'; }
+  else { const rows = sfRows(); const k = rows.findIndex(r=>r.id===id); target = k>=0 && k<rows.length-1 ? rows[k+1].id : 'new'; }
+  renderSf(); if (target==='new') scrollEnd('sf-scroll'); focusSf(target, 'nama');
+});
+sfScroll.addEventListener('change', e=>{ const el = e.target; if (!el.dataset.sfpick || !el.value) return; sfDate = el.value; renderSf(); scrollEnd('sf-scroll'); });
+sfScroll.addEventListener('click', e=>{
+  if (e.target.closest('.menu')) return;
+  const mb = e.target.closest('.sfmore'); if (!mb) return;
+  e.preventDefault(); const id = mb.closest('[data-id]').dataset.id; const r = S.smartfren.find(x=>x.id===id); if (!r) return;
+  const was = openMenu && openMenu.dataset.sf===id; closeMenu(); if (was) return;
+  haptic();
+  const m = document.createElement('div'); m.className = 'menu'; m.setAttribute('role','menu'); m.dataset.sf = id;
+  if (sfScroll.getBoundingClientRect().bottom - mb.getBoundingClientRect().bottom < 160) m.classList.add('up');
+  m.innerHTML = `<label class="mi" role="menuitem">Ubah tanggal (${fmtShort(r.tanggal)})<input type="date" value="${r.tanggal}" aria-label="Tanggal baru"></label><button type="button" class="mi del" role="menuitem">Hapus baris</button>`;
+  mb.appendChild(m); openMenu = m;
+  ['pointerdown','click'].forEach(t=>m.addEventListener(t, ev=>ev.stopPropagation()));
+  m.querySelector('input').addEventListener('change', ev=>{ const v = ev.target.value; if (v){ r.tanggal = v; saveSfRow(r); closeMenu(); renderSf(); } });
+  m.querySelector('.del').addEventListener('click', ()=>{ closeMenu(); openModal('sf-del', 'Hapus baris', `<p class="rnote">Hapus <b>${esc(r.nama||'baris ini')}</b>${r.debit?' '+fmtRp(r.debit):''}${r.kredit?' '+fmtRp(r.kredit):''}?</p><button type="button" class="btn" id="sfdel-ok" style="width:100%;margin-top:6px">Hapus</button><button type="button" class="btn" style="width:100%;margin-top:8px;background:transparent;color:var(--mut)" onclick="closeModal()">Batal</button>`);
+    document.getElementById('sfdel-ok').addEventListener('click', ()=>{ closeModal(); haptic(); delSfRow(id); renderSf(); }); });
+});
+
+/* =========================================================
    SARAN KATA dari inputan sebelumnya (semua kotak teks ber-data-sug)
    ========================================================= */
 const SUG_SRC = {
@@ -2932,6 +3115,7 @@ const SUG_SRC = {
   ledket:  ()=>[...(S.nabung||[]), ...(S.modal||[])].map(r=>r.keterangan),
   shpnama: ()=>(S.shopee||[]).map(r=>r.nama),
   piunama: ()=>(S.piutang||[]).map(r=>r.nama),
+  sfnama:  ()=>(S.smartfren||[]).map(r=>r.nama),
   hutnama: ()=>(S.hutang||[]).map(h=>h.nama),
   pemberi: ()=>(S.hutang||[]).map(h=>h.pemberi),
   bayket:  ()=>(S.bayar||[]).map(b=>b.keterangan),
@@ -3007,7 +3191,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')){
    Kunci: <halaman>:<id baris>:<kolom>  |  Rekap Saldo: fin:<tanggal>:<p|m>:<nama item>
    ========================================================= */
 if (!S.rumus || typeof S.rumus!=='object') S.rumus = {};
-const RUMUS_BOX = { 'trx-scroll':'trx', 'nab-scroll':'nab', 'nab-draft':'nab', 'mod-scroll':'mod', 'mod-draft':'mod', 'kel-scroll':'kel', 'shp-scroll':'shp', 'piu-scroll':'piu', 'tab-scroll':'tab', 'tab-draft':'tab', 'hut-scroll':'hut' };
+const RUMUS_BOX = { 'trx-scroll':'trx', 'nab-scroll':'nab', 'nab-draft':'nab', 'mod-scroll':'mod', 'mod-draft':'mod', 'kel-scroll':'kel', 'shp-scroll':'shp', 'piu-scroll':'piu', 'tab-scroll':'tab', 'tab-draft':'tab', 'hut-scroll':'hut', 'sf-scroll':'sf' };
 const rumusPending = {};
 function pendingRumus(){ const o = {}; (Sync.outbox||[]).forEach(x=>{ if (x.action==='saveRumus') o[x.payload.key] = x.payload.rumus; }); return o; }
 function rumusKey(el){
