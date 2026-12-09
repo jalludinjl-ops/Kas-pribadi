@@ -1315,7 +1315,7 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 });
 
 /* ---------- Routing ---------- */
-const APP_VERSION = '16.3';
+const APP_VERSION = '16.4';
 document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
 const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee','smartfren'];
 function hashKey(){ return location.hash.replace('#',''); }
@@ -1348,7 +1348,6 @@ const GHOST = {
   'mod-scroll':'<div class="nrow ngrid ghost"><div></div><div></div><div></div><div></div><div></div></div>',
   'kel-scroll':'<div class="krow kg ghost"><div></div><div></div><div></div></div>',
   'shp-scroll':'<div class="srow sg ghost"><div class="c-n"></div><div class="c-j"></div><div class="c-ci"></div><div class="c-p"></div><span class="c-mo"></span></div>',
-  'tab-scroll':'<div class="trw tabg ghost"><div class="c-d"></div><div class="c-se"></div><div class="c-am"></div><div class="c-sa"></div><div class="c-k"></div><span class="c-pl"></span></div>',
   'piu-scroll':'<div class="piurow pgr ghost"><div></div><div></div><div></div><div></div><span></span></div>',
   'sf-scroll':'<div class="sfrow sfg ghost"><div></div><div></div><div></div><div></div><div></div><span></span></div>'
 };
@@ -1513,7 +1512,7 @@ let trxDay = todayISO();
 document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState!=='visible') return; const t = todayISO(); if (t!==trxDay){ trxDay = t; setSel(t); if (currentPage()==='transaksi'){ renderTrx(); scrollToSel(); } } });
 function updateHint(){ trxHint.classList.add('hidden'); }
 trxScroll.addEventListener('scroll', updateHint, { passive:true });
-window.addEventListener('resize', ()=>{ ['trx-scroll','nab-scroll','mod-scroll','kel-scroll','shp-scroll','tab-scroll','piu-scroll','sf-scroll'].forEach(id=>{ const sc = document.getElementById(id); if (sc && sc.offsetParent){ addGhosts(sc); sc.scrollTop = endPosOf(sc); } }); });
+window.addEventListener('resize', ()=>{ ['trx-scroll','nab-scroll','mod-scroll','kel-scroll','shp-scroll','piu-scroll','sf-scroll'].forEach(id=>{ const sc = document.getElementById(id); if (sc && sc.offsetParent){ addGhosts(sc); sc.scrollTop = endPosOf(sc); } }); });
 
 function getTrx(id){ return id==='new' ? trxDraft : S.transaksi.find(r=>r.id===id); }
 function trxIsEmpty(r){ return !r.nama && r.debit==null && r.kredit==null && r.saldoManual==null && !r.keterangan && !r.status; }
@@ -2564,11 +2563,12 @@ function renderTab(){
   const now = nets[mk] || 0;
   document.getElementById('tab-month').innerHTML = `<span class="${now<0?'k':'g'}">${signRp(now)}</span>`;
   document.getElementById('tab-count').textContent = rows.filter(r=>monthKey(r.tanggal)===mk && r.setor).length + ' kali';
-  const st = tabScroll.scrollTop; const atEnd = atEndOf(tabScroll);
+  const st = tabScroll.scrollTop; const atEnd = tabScroll.scrollHeight - tabScroll.clientHeight - st < 4;
   const ae = document.activeElement; const keep = ae && tabCard.contains(ae) && ae.dataset.f ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f } : null;
   let html = '', pm = null;
   rows.forEach(r=>{ const k = monthKey(r.tanggal); if (k!==pm){ pm = k; html += `<div class="month"><span>${monthName(k)}</span><span class="${nets[k]<0?'k':'g'}">${signRp(nets[k])}</span></div>`; } html += tabRowHTML(r); });
   tabScroll.innerHTML = html || '<div class="empty">Belum ada tabungan. Isi baris di bawah untuk mulai menabung.</div>';
+  tabScroll.scrollTop = atEnd ? tabScroll.scrollHeight : st;
   const d = tabDraft; const prev = last + (d.setor||0) - (d.ambil||0);
   tabDraftEl.innerHTML = `<div class="tabg" data-id="new">
 <div class="c-d dcell"><label class="dpick"><small>${dayName(d.tanggal)}</small><b>${fmtShort(d.tanggal)}</b><input type="date" data-pick="1" value="${d.tanggal}" aria-label="Pilih tanggal tabungan"></label></div>
@@ -2577,7 +2577,6 @@ function renderTab(){
 <div class="c-sa"><div class="sal-v" id="tab-prev">${fmtRp(prev)}</div></div>
 <div class="c-k"><input class="in kt" data-f="keterangan" data-sug="ket" value="${esc(d.keterangan)}" placeholder="Keterangan" aria-label="Keterangan" autocomplete="off" enterkeyhint="done"></div>
 <button type="button" class="plus c-pl" aria-label="Simpan tabungan">+</button></div>`;
-  tabScroll.appendChild(tabDraftEl); finishList(tabScroll, atEnd, st);
   if (keep) focusTab(keep.id==='new' || S.tabungan.some(r=>r.id===keep.id) ? keep.id : 'new', keep.f);
 }
 function getTab(id){ return id==='new' ? tabDraft : S.tabungan.find(r=>r.id===id); }
