@@ -223,7 +223,7 @@ body.dark .rc.ok{background:#1F3326;color:#6CC08F}
 .srow + .srow{border-top:1px dashed rgba(20,20,20,.08)}
 .srow .in{font-size:14.5px}.srow .nm{font-weight:600}
 .srow .in.plv{color:#6B5CA5}
-.srow.draft{background:var(--white);border-top:2px solid var(--ink)!important}
+.srow.draft{background:var(--white)}
 .jn3{display:flex;gap:4px}
 .jb{border:none;background:transparent;color:var(--faint);font-size:12px;font-weight:600;border-radius:999px;padding:0 10px;min-height:28px;box-shadow:inset 0 0 0 1px #DAD7D1;white-space:nowrap}
 .jb.on.j0{background:var(--coral);color:#fff;box-shadow:none}.jb.on.j1{background:var(--green);color:#fff;box-shadow:none}.jb.on.j2{background:#8C8A86;color:#fff;box-shadow:none}
@@ -272,7 +272,7 @@ body.dark .ctag{background:#2A2640;color:#B6A9F0}body.dark .ctag.full{background
 .piurow .in{font-size:14px}.piurow .nm{font-weight:600}
 .piurow .in.num{font-weight:700;text-align:right}
 .piurow.done .in,.piurow.done .pd b{color:var(--faint);font-weight:500}
-.piurow.draft{border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.piurow.draft{border-bottom:1px solid var(--line)}
 .piurow.draft .pd b{font-weight:700}
 .piurow .dpick{position:relative;display:block;cursor:pointer}
 .piurow .dpick input{position:absolute;inset:0;opacity:0}
@@ -300,7 +300,7 @@ body.dark .ctag{background:#2A2640;color:#B6A9F0}body.dark .ctag.full{background
 .krow.first:first-child{border-top:none!important}
 .krow .jn{font-weight:600}
 .krow .in.num{color:var(--coral)}
-.krow.draft{background:var(--white);border-top:2px solid var(--ink)!important}
+.krow.draft{background:var(--white)}
 .krow.draft .dcell .in{font-weight:700;font-size:13.5px;padding:2px;width:56px}
 .kel .empty{padding:14px;font-size:13px}
 .kel .rel .suggest{width:240px}
@@ -794,6 +794,13 @@ header.top nav.tabs.dock a[aria-current="page"] .dot{right:auto;left:38px}
 .ghostwrap > .nrow.ghost{height:40px;min-height:40px}
 .nab-draft,.tab-draft{flex:none}
 @media (max-width:700px){ .ghostwrap > .ghost,.ghostwrap > .ghost > *{min-height:40px;height:40px} }
+
+/* V16.3: baris input ditandai kotak tebal, tanpa label & garis putih */
+#sf-scroll .dsep.new{border-top:none}
+.trow.draft .in:not([readonly]),.nab-draft .in,.krow.draft .in,.srow.draft .in:not(.topt):not(.kein),.piurow.draft .in,.tab-draft .in,.sfrow.draft .in{box-shadow:inset 0 0 0 2px #C9AE6E!important;font-weight:700}
+.trow.draft .in::placeholder,.nab-draft .in::placeholder,.krow.draft .in::placeholder,.srow.draft .in::placeholder,.piurow.draft .in::placeholder,.tab-draft .in::placeholder,.sfrow.draft .in::placeholder{font-weight:600}
+body.dark .trow.draft .in:not([readonly]),body.dark .nab-draft .in,body.dark .krow.draft .in,body.dark .srow.draft .in:not(.topt):not(.kein),body.dark .piurow.draft .in,body.dark .tab-draft .in,body.dark .sfrow.draft .in{box-shadow:inset 0 0 0 2px #66738C!important}
+.trow.draft .in[readonly]{font-weight:700}
 </style>
 </head>
 <body>
@@ -1308,7 +1315,7 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 });
 
 /* ---------- Routing ---------- */
-const APP_VERSION = '16.2';
+const APP_VERSION = '16.3';
 document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
 const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee','smartfren'];
 function hashKey(){ return location.hash.replace('#',''); }
@@ -1410,7 +1417,9 @@ ${statusHTML(r.status)}
 function draftHTML(last){
   const d = trxDraft; const manual = d.saldoManual!=null;
   const sal = manual ? d.saldoManual : last + (d.debit||0) - (d.kredit||0);
-  return `<div class="dsep new">Transaksi baru ·<label class="dpick"><b>${dayTitle(selDate)}</b> ▾<input type="date" data-pick="1" value="${selDate}" aria-label="Pilih tanggal transaksi"></label></div><div class="trow tgrid draft" data-id="new">
+  const lastD = (S.transaksi.length ? computeTrx().slice(-1)[0].tanggal : null);
+  const sep = selDate!==lastD ? `<div class="dsep">${dayTitle(selDate)}${selDate===todayISO()?' <span class="td">· hari ini</span>':''}</div>` : '';
+  return `${sep}<div class="trow tgrid draft" data-id="new">
 <div class="c-n"><input class="in nm" data-f="nama" value="${esc(d.nama)}" placeholder="Nama" aria-label="Nama" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="next"></div>
 <div class="c-de">${numIn('debit', d.debit, '', 'placeholder="Debit" aria-label="Debit" enterkeyhint="next"')}</div>
 <div class="c-kr">${numIn('kredit', d.kredit, 'kre', 'placeholder="Kredit" aria-label="Kredit" enterkeyhint="next"')}</div>
