@@ -272,7 +272,7 @@ body.dark .ctag{background:#2A2640;color:#B6A9F0}body.dark .ctag.full{background
 .piurow .in{font-size:14px}.piurow .nm{font-weight:600}
 .piurow .in.num{font-weight:700;text-align:right}
 .piurow.done .in,.piurow.done .pd b{color:var(--faint);font-weight:500}
-.piurow.draft{margin-top:auto;border-top:2px solid var(--ink);border-bottom:none}
+.piurow.draft{border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
 .piurow.draft .pd b{font-weight:700}
 .piurow .dpick{position:relative;display:block;cursor:pointer}
 .piurow .dpick input{position:absolute;inset:0;opacity:0}
@@ -780,6 +780,20 @@ header.top nav.tabs.dock a[aria-current="page"] .dot{right:auto;left:38px}
   .dock-tip{bottom:calc(76px + env(safe-area-inset-bottom))}
   .app{padding-bottom:calc(80px + env(safe-area-inset-bottom))!important}
 }
+
+/* baris kosong bergaris di bawah baris input Transaksi */
+.trow.ghost{min-height:46px;pointer-events:none;background:transparent!important;border-top:none!important;border-bottom:1px solid var(--line)}
+.trow.ghost > div{min-height:46px}
+@media (max-width:700px){ .trow.ghost,.trow.ghost > div{min-height:40px} }
+
+/* baris kosong bergaris di bawah baris input (semua halaman) */
+#trx-scroll,#nab-scroll,#mod-scroll,#kel-scroll,#shp-scroll,#tab-scroll,#piu-scroll,#sf-scroll{position:relative}
+.ghostwrap{pointer-events:none;user-select:none}
+.ghostwrap > .ghost{min-height:44px;height:44px;background:transparent!important;border-top:none!important;border-bottom:1px solid var(--line)!important;padding-top:0;padding-bottom:0}
+.ghostwrap > .ghost > *{min-height:44px}
+.ghostwrap > .nrow.ghost{height:40px;min-height:40px}
+.nab-draft,.tab-draft{flex:none}
+@media (max-width:700px){ .ghostwrap > .ghost,.ghostwrap > .ghost > *{min-height:40px;height:40px} }
 </style>
 </head>
 <body>
@@ -1294,7 +1308,7 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 });
 
 /* ---------- Routing ---------- */
-const APP_VERSION = '16';
+const APP_VERSION = '16.2';
 document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
 const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee','smartfren'];
 function hashKey(){ return location.hash.replace('#',''); }
@@ -1318,7 +1332,42 @@ function showPage(){
 }
 function renderCurrent(){ capAll(); requestAnimationFrame(alignHeads); const p = currentPage(); if (p==='transaksi') renderTrx(); else if (p==='finance'){ renderNab(); renderMod(); renderPanels(); renderKel(); renderShp(); renderPiu(); renderSf(); } else { renderTab(); renderHut(); } }
 window.addEventListener('hashchange', showPage);
-function scrollEnd(id){ const el=document.getElementById(id); if (el) requestAnimationFrame(()=>{ if (id==='kel-scroll' && typeof fitKel==='function') fitKel(); if (id==='sf-scroll' && typeof fitSf==='function') fitSf(); el.scrollTop = el.scrollHeight; }); }
+function scrollEnd(id){ const el=document.getElementById(id); if (el) requestAnimationFrame(()=>{ el.scrollTop = endPosOf(el); }); }
+/* Baris input ada tepat setelah baris terakhir; di bawahnya baris kosong bergaris.
+   "Posisi akhir": kemarin/hari ini (atau bulan ini) di atas layar, dan baris input tetap terlihat. */
+const GHOST = {
+  'trx-scroll':'<div class="trow tgrid ghost"><div class="c-n"></div><div class="c-de"></div><div class="c-kr"></div><div class="c-sa"></div><div class="c-k"></div><div class="c-st"></div><div class="c-mo"></div></div>',
+  'nab-scroll':'<div class="nrow ngrid ghost"><div></div><div></div><div></div><div></div><div></div></div>',
+  'mod-scroll':'<div class="nrow ngrid ghost"><div></div><div></div><div></div><div></div><div></div></div>',
+  'kel-scroll':'<div class="krow kg ghost"><div></div><div></div><div></div></div>',
+  'shp-scroll':'<div class="srow sg ghost"><div class="c-n"></div><div class="c-j"></div><div class="c-ci"></div><div class="c-p"></div><span class="c-mo"></span></div>',
+  'tab-scroll':'<div class="trw tabg ghost"><div class="c-d"></div><div class="c-se"></div><div class="c-am"></div><div class="c-sa"></div><div class="c-k"></div><span class="c-pl"></span></div>',
+  'piu-scroll':'<div class="piurow pgr ghost"><div></div><div></div><div></div><div></div><span></span></div>',
+  'sf-scroll':'<div class="sfrow sfg ghost"><div></div><div></div><div></div><div></div><div></div><span></span></div>'
+};
+const ANCHOR = {
+  'trx-scroll': sc=>{ const f = addDays(selDate, -1), a = [...sc.querySelectorAll('.dsep[data-g]')]; return a.find(e=>e.dataset.g >= f) || a[a.length-1]; },
+  'sf-scroll':  sc=>{ const f = addDays(todayISO(), -1), a = [...sc.querySelectorAll('.dsep[data-g]')]; return a.find(e=>e.dataset.g >= f) || a[a.length-1]; },
+  'kel-scroll': sc=>{ const mk = todayISO().slice(0,7); return [...sc.querySelectorAll('.krow[data-id]')].find(e=>e.dataset.id==='new' || (e.dataset.m||'')>=mk); }
+};
+function draftOf(sc){ const d = sc.querySelector('[data-id="new"]'); return d ? (d.closest('.nab-draft,.tab-draft') || d) : null; }
+function addGhosts(sc){
+  const old = sc.querySelector(':scope > .ghostwrap'); if (old) old.remove();
+  const h = GHOST[sc.id]; if (!h) return;
+  const w = document.createElement('div'); w.className = 'ghostwrap'; w.setAttribute('aria-hidden','true');
+  w.innerHTML = h.repeat(Math.max(8, Math.ceil((sc.clientHeight || 600) / 40) + 2));
+  sc.appendChild(w);
+}
+function endPosOf(sc){
+  const d = draftOf(sc); const max = Math.max(0, sc.scrollHeight - sc.clientHeight);
+  if (!d) return max;
+  let p = d.offsetTop + d.offsetHeight + 6 - sc.clientHeight;
+  const an = ANCHOR[sc.id] && ANCHOR[sc.id](sc);
+  if (an) p = Math.max(p, Math.min(an.offsetTop, d.offsetTop));
+  return Math.max(0, Math.min(p, max));
+}
+function atEndOf(sc){ if (!sc.firstElementChild) return true; return Math.abs(sc.scrollTop - endPosOf(sc)) < 6; }
+function finishList(sc, atEnd, st){ addGhosts(sc); sc.scrollTop = atEnd ? endPosOf(sc) : st; }
 
 /* =========================================================
    TRANSAKSI
@@ -1383,7 +1432,7 @@ function renderTrx(){
   document.getElementById('cal-input').value = selDate;
   document.getElementById('days').innerHTML = week.map((d,i)=>`<button type="button" class="day ${has.has(d)?'has':''} ${d===selDate?'sel':''} ${d===today?'today':''}" data-d="${d}" aria-label="${longDate(d)}" aria-pressed="${d===selDate}"><small>${HARI[toDate(d).getDay()]}</small><span>${toDate(d).getDate()}</span></button>`).join('');
   // tabel
-  const st = trxScroll.scrollTop; const trxAtEnd = trxScroll.scrollHeight - trxScroll.clientHeight - st < 4;
+  const st = trxScroll.scrollTop; const trxAtEnd = atEndOf(trxScroll);
   const ae = document.activeElement; const keep = ae && trxScroll.contains(ae) && ae.dataset.f ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f } : null;
   let html = '', prev = null;
   let eff = '';
@@ -1393,7 +1442,7 @@ function renderTrx(){
   html += '<div class="spacer" id="trx-spacer" aria-hidden="true"></div>' + draftHTML(last);
   trxScroll.innerHTML = html;
   fitSpacer();
-  trxScroll.scrollTop = trxAtEnd ? trxScroll.scrollHeight : st;
+  finishList(trxScroll, trxAtEnd, st);
   if (keep) focusTrx(keep.id==='new' || S.transaksi.some(r=>r.id===keep.id) ? keep.id : 'new', keep.f, true);
   updateHint();
   const np = S.transaksi.filter(r=>r.status==='Pending').length;
@@ -1446,22 +1495,16 @@ function anchorEl(){
 /* Tabel hanya menampilkan tanggal terpilih + sehari sebelumnya, jadi tidak perlu ruang kosong. */
 /* Semua transaksi dimuat. Saat di paling bawah, kemarin (dari tanggal terpilih) dimulai dari atas layar;
    tanggal sebelumnya tinggal digeser ke atas. Kalau kemarin kosong, mulai dari tanggal data terakhir. */
-function fitSpacer(){
-  const sp = document.getElementById('trx-spacer'); if (!sp) return;
-  sp.style.height = '0px';
-  const from = addDays(selDate, -1);
-  const seps = [...trxScroll.querySelectorAll('.dsep[data-g]')];
-  const a = seps.find(e=>e.dataset.g >= from) || seps[seps.length-1];
-  const lastEl = trxScroll.lastElementChild; const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-  sp.style.height = Math.max(0, trxScroll.clientHeight - (bottom - (a ? a.offsetTop : 0))) + 'px';
-}
-function scrollToSel(){ requestAnimationFrame(()=>{ fitSpacer(); trxScroll.scrollTop = trxScroll.scrollHeight; }); }
+function fitSpacer(){ const sp = document.getElementById('trx-spacer'); if (sp) sp.style.height = '0px'; }
+/* Posisi "paling bawah": baris input tepat di bawah layar. Di bawahnya ada baris kosong bergaris yang terlihat saat ditarik ke atas. */
+function trxEndPos(){ return endPosOf(trxScroll); }
+function scrollToSel(){ requestAnimationFrame(()=>{ fitSpacer(); trxScroll.scrollTop = trxEndPos(); }); }
 /* Aplikasi dibiarkan terbuka sampai ganti hari: tanggal terpilih kembali ke hari ini */
 let trxDay = todayISO();
 document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState!=='visible') return; const t = todayISO(); if (t!==trxDay){ trxDay = t; setSel(t); if (currentPage()==='transaksi'){ renderTrx(); scrollToSel(); } } });
 function updateHint(){ trxHint.classList.add('hidden'); }
 trxScroll.addEventListener('scroll', updateHint, { passive:true });
-window.addEventListener('resize', ()=>{ if (currentPage()==='transaksi'){ fitSpacer(); trxScroll.scrollTop = trxScroll.scrollHeight; } });
+window.addEventListener('resize', ()=>{ ['trx-scroll','nab-scroll','mod-scroll','kel-scroll','shp-scroll','tab-scroll','piu-scroll','sf-scroll'].forEach(id=>{ const sc = document.getElementById(id); if (sc && sc.offsetParent){ addGhosts(sc); sc.scrollTop = endPosOf(sc); } }); });
 
 function getTrx(id){ return id==='new' ? trxDraft : S.transaksi.find(r=>r.id===id); }
 function trxIsEmpty(r){ return !r.nama && r.debit==null && r.kredit==null && r.saldoManual==null && !r.keterangan && !r.status; }
@@ -1695,10 +1738,9 @@ function renderNab(){
   const ws = weekStart(todayISO()); const before = rows.filter(r=>r.tanggal<ws); const b0 = before.length ? before[before.length-1].saldo : 0;
   const ch = last - b0;
   document.getElementById('nab-cap').innerHTML = `Minggu ini <b style="color:${ch<0?'var(--coral)':'var(--ink)'}">${ch<0?'−':'+'}${fmtRp(Math.abs(ch))}</b>`;
-  const st = nabScroll.scrollTop; const atEnd = nabScroll.scrollHeight - nabScroll.clientHeight - st < 4;
+  const st = nabScroll.scrollTop; const atEnd = atEndOf(nabScroll);
   const ae = document.activeElement; const keep = ae && nabCard.contains(ae) && ae.dataset.f ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f } : null;
   nabScroll.innerHTML = rows.map(nabRowHTML).join('');
-  nabScroll.scrollTop = atEnd ? nabScroll.scrollHeight : st;
   const d = nabDraft; const manual = d.saldoManual!=null; const sal = manual ? d.saldoManual : last + (d.debit||0) - (d.kredit||0);
   nabDraftEl.innerHTML = `<div class="ngrid" data-id="new">
 <div class="ndate"><label class="dpick"><small>${day3(d.tanggal)}</small><b>${fmtShort(d.tanggal)}</b><input type="date" data-pick="1" value="${d.tanggal}" aria-label="Pilih tanggal nabung"></label></div>
@@ -1707,6 +1749,7 @@ function renderNab(){
 <div class="saldo-cell">${numIn('saldo', sal, 'sal '+(manual?'':'preview ')+(sal<0?'neg':''), 'aria-label="Saldo" enterkeyhint="next"')}</div>
 <div class="c-nk"><input class="in kt" data-f="keterangan" data-sug="ledket" value="${esc(d.keterangan||'')}" placeholder="Keterangan" aria-label="Keterangan" autocomplete="off" enterkeyhint="done"></div>
 <button type="button" class="plus" aria-label="Simpan nabung">+</button></div>`;
+  nabScroll.appendChild(nabDraftEl); finishList(nabScroll, atEnd, st);
   if (keep) focusNab(keep.id==='new' || S.nabung.some(r=>r.id===keep.id) ? keep.id : 'new', keep.f);
 }
 function getNab(id){ return id==='new' ? nabDraft : S.nabung.find(r=>r.id===id); }
@@ -1802,10 +1845,9 @@ function renderMod(){
   const ws = weekStart(todayISO()); const before = rows.filter(r=>r.tanggal<ws); const b0 = before.length ? before[before.length-1].saldo : 0;
   const ch = last - b0;
   document.getElementById('mod-cap').innerHTML = `Minggu ini <b style="color:${ch<0?'var(--coral)':'var(--ink)'}">${ch<0?'−':'+'}${fmtRp(Math.abs(ch))}</b>`;
-  const st = modScroll.scrollTop; const atEnd = modScroll.scrollHeight - modScroll.clientHeight - st < 4;
+  const st = modScroll.scrollTop; const atEnd = atEndOf(modScroll);
   const ae = document.activeElement; const keep = ae && modCard.contains(ae) && ae.dataset.f ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f } : null;
   modScroll.innerHTML = rows.map(modRowHTML).join('');
-  modScroll.scrollTop = atEnd ? modScroll.scrollHeight : st;
   const d = modDraft; const manual = d.saldoManual!=null; const sal = manual ? d.saldoManual : last + (d.debit||0) - (d.kredit||0);
   modDraftEl.innerHTML = `<div class="ngrid" data-id="new">
 <div class="ndate"><label class="dpick"><small>${day3(d.tanggal)}</small><b>${fmtShort(d.tanggal)}</b><input type="date" data-pick="1" value="${d.tanggal}" aria-label="Pilih tanggal modal"></label></div>
@@ -1814,6 +1856,7 @@ function renderMod(){
 <div class="saldo-cell">${numIn('saldo', sal, 'sal '+(manual?'':'preview ')+(sal<0?'neg':''), 'aria-label="Saldo" enterkeyhint="next"')}</div>
 <div class="c-nk"><input class="in kt" data-f="keterangan" data-sug="ledket" value="${esc(d.keterangan||'')}" placeholder="Keterangan" aria-label="Keterangan" autocomplete="off" enterkeyhint="done"></div>
 <button type="button" class="plus" aria-label="Simpan modal">+</button></div>`;
+  modScroll.appendChild(modDraftEl); finishList(modScroll, atEnd, st);
   if (keep) focusMod(keep.id==='new' || S.modal.some(r=>r.id===keep.id) ? keep.id : 'new', keep.f);
 }
 function getMod(id){ return id==='new' ? modDraft : S.modal.find(r=>r.id===id); }
@@ -1960,10 +2003,10 @@ function renderShp(){
   document.getElementById('shp-cic').textContent = fmtRp(cic);
   document.getElementById('shp-sisa').textContent = fmtRp(sisa);
   document.getElementById('shp-foot').innerHTML = JENIS.map(j=>`<span>${j} <b>${fmtRp(rows.filter(r=>r.jenis===j).reduce((a,r)=>a+(shpTagihan(r)||0),0))}</b></span>`).join('');
-  const st = shpScroll.scrollTop; const atEnd = shpScroll.scrollHeight - shpScroll.clientHeight - st < 4;
+  const st = shpScroll.scrollTop; const atEnd = atEndOf(shpScroll);
   const ae = document.activeElement; const keep = ae && shpScroll.contains(ae) && ae.closest('[data-id]') ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f, j: ae.dataset.j, t: ae.dataset.t } : null;
   shpScroll.innerHTML = (rows.length ? rows.map(shpRowHTML).join('') : '<div class="empty">Belum ada tagihan Paylater di periode ini.</div>') + draftShpHTML();
-  shpScroll.scrollTop = atEnd ? shpScroll.scrollHeight : st;
+  finishList(shpScroll, atEnd, st);
   if (keep){ const id = keep.id==='new' || S.shopee.some(r=>r.id===keep.id) ? keep.id : 'new';
     if (keep.j) focusShpJenis(id, keep.j); else if (keep.t) focusShpTenor(); else if (keep.f) focusShp(id, keep.f); }
 }
@@ -2119,7 +2162,7 @@ function renderKel(){
   const rows = sortedKel(); const mk = todayISO().slice(0,7);
   document.getElementById('kel-total').textContent = fmtRp(rows.filter(r=>r.tanggal.slice(0,7)===mk).reduce((a,r)=>a+(r.nominal||0),0));
   const t = toDate(todayISO()); document.getElementById('kel-cap').textContent = BULAN[t.getMonth()] + ' ' + t.getFullYear();
-  const st = kelScroll.scrollTop; const atEnd = kelScroll.scrollHeight - kelScroll.clientHeight - st < 4;
+  const st = kelScroll.scrollTop; const atEnd = atEndOf(kelScroll);
   const ae = document.activeElement; const keep = ae && kelCard.contains(ae) && ae.dataset.f ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f } : null;
   const dates = [...new Set(rows.map(r=>r.tanggal))].sort(); const colorOf = {}; dates.forEach((d,i)=>colorOf[d] = dayColor(i));
   let html = '', prev = null;
@@ -2134,20 +2177,11 @@ function renderKel(){
 <div>${numIn('nominal', kelDraft.nominal, '', 'placeholder="Nominal" aria-label="Nominal" enterkeyhint="done"')}</div></div>`;
   kelScroll.innerHTML = html.replace('<div class="krow kg draft"', '<div class="kel-spacer" aria-hidden="true"></div><div class="krow kg draft"');
   fitKel();
-  kelScroll.scrollTop = atEnd ? kelScroll.scrollHeight : st;
+  finishList(kelScroll, atEnd, st);
   if (keep) focusKel(keep.id==='new' || S.keluarga.some(r=>r.id===keep.id) ? keep.id : 'new', keep.f);
 }
 /* Bulan-bulan sebelumnya tetap ada di atas: ruang kosong diatur supaya saat di paling bawah, bulan berjalan mulai dari atas */
-function fitKel(){
-  const sp = kelScroll.querySelector('.kel-spacer'); if (!sp) return;
-  sp.style.height = '0px';
-  const mk = todayISO().slice(0,7);
-  const a = [...kelScroll.querySelectorAll('.krow[data-id]')].find(e=>e.dataset.id==='new' || (e.dataset.m||'')>=mk);
-  if (!a) return;
-  const top = a.offsetTop;
-  const last = kelScroll.lastElementChild; const bottom = last.offsetTop + last.offsetHeight;
-  sp.style.height = Math.max(0, kelScroll.clientHeight - (bottom - top)) + 'px';
-}
+function fitKel(){ const sp = kelScroll.querySelector('.kel-spacer'); if (sp) sp.style.height = '0px'; }
 window.addEventListener('resize', ()=>{ if (currentPage()==='finance' && finSub==='keluarga'){ fitKel(); kelScroll.scrollTop = kelScroll.scrollHeight; } });
 function focusKel(id, f){ const h = kelScroll.querySelector(`[data-id="${CSS.escape(id)}"]`); if (!h) return; const el = h.querySelector(`[data-f="${f}"]`); if (el){ el.focus({preventScroll:true}); h.scrollIntoView({block:'nearest'}); } }
 function getKel(id){ return id==='new' ? kelDraft : S.keluarga.find(r=>r.id===id); }
@@ -2521,12 +2555,11 @@ function renderTab(){
   const now = nets[mk] || 0;
   document.getElementById('tab-month').innerHTML = `<span class="${now<0?'k':'g'}">${signRp(now)}</span>`;
   document.getElementById('tab-count').textContent = rows.filter(r=>monthKey(r.tanggal)===mk && r.setor).length + ' kali';
-  const st = tabScroll.scrollTop; const atEnd = tabScroll.scrollHeight - tabScroll.clientHeight - st < 4;
+  const st = tabScroll.scrollTop; const atEnd = atEndOf(tabScroll);
   const ae = document.activeElement; const keep = ae && tabCard.contains(ae) && ae.dataset.f ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f } : null;
   let html = '', pm = null;
   rows.forEach(r=>{ const k = monthKey(r.tanggal); if (k!==pm){ pm = k; html += `<div class="month"><span>${monthName(k)}</span><span class="${nets[k]<0?'k':'g'}">${signRp(nets[k])}</span></div>`; } html += tabRowHTML(r); });
   tabScroll.innerHTML = html || '<div class="empty">Belum ada tabungan. Isi baris di bawah untuk mulai menabung.</div>';
-  tabScroll.scrollTop = atEnd ? tabScroll.scrollHeight : st;
   const d = tabDraft; const prev = last + (d.setor||0) - (d.ambil||0);
   tabDraftEl.innerHTML = `<div class="tabg" data-id="new">
 <div class="c-d dcell"><label class="dpick"><small>${dayName(d.tanggal)}</small><b>${fmtShort(d.tanggal)}</b><input type="date" data-pick="1" value="${d.tanggal}" aria-label="Pilih tanggal tabungan"></label></div>
@@ -2535,6 +2568,7 @@ function renderTab(){
 <div class="c-sa"><div class="sal-v" id="tab-prev">${fmtRp(prev)}</div></div>
 <div class="c-k"><input class="in kt" data-f="keterangan" data-sug="ket" value="${esc(d.keterangan)}" placeholder="Keterangan" aria-label="Keterangan" autocomplete="off" enterkeyhint="done"></div>
 <button type="button" class="plus c-pl" aria-label="Simpan tabungan">+</button></div>`;
+  tabScroll.appendChild(tabDraftEl); finishList(tabScroll, atEnd, st);
   if (keep) focusTab(keep.id==='new' || S.tabungan.some(r=>r.id===keep.id) ? keep.id : 'new', keep.f);
 }
 function getTab(id){ return id==='new' ? tabDraft : S.tabungan.find(r=>r.id===id); }
@@ -2930,7 +2964,7 @@ function renderPiu(){
   const rows = piuRows(); const ym = todayISO().slice(0,7);
   document.getElementById('piu-total').textContent = fmtRp(rows.filter(r=>r.status==='Pending').reduce((a,r)=>a+(r.nominal||0),0));
   document.getElementById('piu-done').textContent = fmtRp(rows.filter(r=>r.status==='Done' && r.tanggal.slice(0,7)===ym).reduce((a,r)=>a+(r.nominal||0),0));
-  const st = piuScroll.scrollTop; const atEnd = piuScroll.scrollHeight - piuScroll.clientHeight - st < 4;
+  const st = piuScroll.scrollTop; const atEnd = atEndOf(piuScroll);
   const ae = document.activeElement; const keep = ae && piuScroll.contains(ae) && ae.closest('[data-id]') && ae.dataset.f ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f } : null;
   const d = piuDraft;
   piuScroll.innerHTML = (rows.length ? rows.map(piuRowHTML).join('') : '<div class="empty">Belum ada piutang. Isi baris di bawah untuk mulai mencatat.</div>') +
@@ -2939,7 +2973,7 @@ ${piuDate(d.tanggal, true)}
 <div><input class="in nm" data-f="nama" data-sug="piunama" value="${esc(d.nama)}" placeholder="Nama" aria-label="Nama" autocomplete="off" autocapitalize="words" enterkeyhint="next"></div>
 <div>${numIn('nominal', d.nominal, '', 'placeholder="Nominal" aria-label="Nominal" enterkeyhint="done"')}</div>
 ${piuStatusHTML(d.status)}<span></span></div>`;
-  piuScroll.scrollTop = atEnd ? piuScroll.scrollHeight : st;
+  finishList(piuScroll, atEnd, st);
   if (keep){ const id = keep.id==='new' || S.piutang.some(r=>r.id===keep.id) ? keep.id : 'new'; focusPiu(id, keep.f); }
 }
 function focusPiu(id, f){ const h = piuScroll.querySelector(`[data-id="${CSS.escape(id)}"]`); if (!h) return; const el = h.querySelector(`[data-f="${f}"]`); if (el){ el.focus({preventScroll:true}); h.scrollIntoView({block:'nearest'}); } }
@@ -3051,7 +3085,7 @@ function renderSf(){
   const un = document.getElementById('sf-net'); un.textContent = (masuk-keluar<0?'−':'') + fmtRp(Math.abs(masuk-keluar)); un.classList.toggle('neg', masuk-keluar<0);
   const per = {}; mon.forEach(r=>{ const k = r.nama || 'Tanpa nama'; per[k] = (per[k]||0) + (r.debit||0) + (r.kredit||0); });
   document.getElementById('sf-foot').innerHTML = Object.keys(per).length ? Object.entries(per).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>`<span>${esc(k)} <b>${fmtRp(v)}</b></span>`).join('') : '<span>Belum ada catatan bulan ini.</span>';
-  const st = sfScroll.scrollTop; const atEnd = sfScroll.scrollHeight - sfScroll.clientHeight - st < 4;
+  const st = sfScroll.scrollTop; const atEnd = atEndOf(sfScroll);
   const ae = document.activeElement; const keep = ae && sfScroll.contains(ae) && ae.dataset.f && ae.closest('[data-id]') ? { id: ae.closest('[data-id]').dataset.id, f: ae.dataset.f } : null;
   let html = '', prev = null;
   rows.forEach(r=>{ if (r.tanggal!==prev){ prev = r.tanggal; html += `<div class="dsep" data-g="${r.tanggal}">${dayTitle(r.tanggal)}${r.tanggal===todayISO()?' <span class="td">· hari ini</span>':''}</div>`; } html += sfRowHTML(r); });
@@ -3065,19 +3099,11 @@ function renderSf(){
 <div><input class="in" data-f="keterangan" value="${esc(d.keterangan)}" placeholder="Keterangan" aria-label="Keterangan" autocomplete="off" autocapitalize="words" enterkeyhint="done"></div><span></span></div>`;
   sfScroll.innerHTML = html;
   fitSf();
-  sfScroll.scrollTop = atEnd ? sfScroll.scrollHeight : st;
+  finishList(sfScroll, atEnd, st);
   if (keep) focusSf(keep.id==='new' || S.smartfren.some(r=>r.id===keep.id) ? keep.id : 'new', keep.f);
 }
 /* Saat di paling bawah: kemarin dan hari ini dimulai dari atas layar, tanggal lama tinggal digeser */
-function fitSf(){
-  const sp = document.getElementById('sf-spacer'); if (!sp) return;
-  sp.style.height = '0px';
-  const from = addDays(todayISO(), -1);
-  const seps = [...sfScroll.querySelectorAll('.dsep[data-g]')];
-  const a = seps.find(e=>e.dataset.g >= from) || seps[seps.length-1];
-  const lastEl = sfScroll.lastElementChild; const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-  sp.style.height = Math.max(0, sfScroll.clientHeight - (bottom - (a ? a.offsetTop : 0))) + 'px';
-}
+function fitSf(){ const sp = document.getElementById('sf-spacer'); if (sp) sp.style.height = '0px'; }
 function focusSf(id, f){ const h = sfScroll.querySelector(`[data-id="${CSS.escape(id)}"]`); if (!h) return; const el = h.querySelector(`[data-f="${f}"]`); if (el){ el.focus({preventScroll:true}); h.scrollIntoView({block:'nearest'}); } }
 function saveSfRow(r){ persist(); Sync.push('saveSmartfren', { row: sfOut(r) }, 'sf:'+r.id); }
 function delSfRow(id){ S.smartfren = S.smartfren.filter(x=>x.id!==id); persist(); Sync.push('deleteSmartfren', { id }, 'sf:'+id); }
