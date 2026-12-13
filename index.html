@@ -1315,7 +1315,7 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 });
 
 /* ---------- Routing ---------- */
-const APP_VERSION = '16.4';
+const APP_VERSION = '16.5';
 document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
 const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee','smartfren'];
 function hashKey(){ return location.hash.replace('#',''); }
@@ -2714,7 +2714,8 @@ function renderHut(){
   const nl = all.length - list.length;
   document.getElementById('btn-lunas').textContent = 'Riwayat lunas' + (nl ? ' · ' + nl : '');
   const st = hutScroll.scrollTop;
-  hutScroll.innerHTML = list.length ? list.map(({h,s})=>{
+  const byTempo = list.slice().sort((x,y)=>(x.h.tempo||'9999')<(y.h.tempo||'9999')?-1:(x.h.tempo||'9999')>(y.h.tempo||'9999')?1:0);
+  hutScroll.innerHTML = byTempo.length ? byTempo.map(({h,s})=>{
     const cic = h.jenis!=='bebas'; const dd = h.tempo ? daysTo(h.tempo) : null; const near = dd!=null && dd <= 3 && s.sisa > 0;
     const when = !near ? '' : dd<0 ? `terlambat ${-dd} hari` : dd===0 ? 'hari ini' : `${dd} hari lagi`;
     const hampir = cic && s.sisaKali>0 && s.sisaKali<=2 ? `<span class="g b">${s.sisaKali} kali lagi lunas</span>` : '';
