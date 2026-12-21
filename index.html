@@ -1018,6 +1018,27 @@ body.dark header.top nav.tabs.dock{background:rgba(35,35,38,.96)!important;borde
 body.dark header.top nav.tabs.dock a .dot{box-shadow:0 0 0 2px #232326!important}
 
 </style>
+
+<style id="compact-rounded-rows">
+/* Revisi visual: baris lebih rapat, tanpa mengubah logika aplikasi */
+.trow:not(.ghost),.nrow,.srow,.piurow,.krow:not(.ghost),.trw,.sfrow,.hrow{
+  margin-top:1px!important;margin-bottom:1px!important;
+  padding-top:2px!important;padding-bottom:2px!important;
+  min-height:0!important;border-radius:10px!important;
+}
+.trow{padding-left:10px!important;padding-right:10px!important}
+.nrow,.srow,.piurow,.krow,.trw,.sfrow{padding-left:9px!important;padding-right:9px!important}
+.hrow{padding-left:10px!important;padding-right:10px!important}
+.lrow{min-height:26px!important;padding-top:0!important;padding-bottom:0!important}
+.mband,.dsep:not(.new),.month{margin-top:3px!important;margin-bottom:2px!important;padding-top:4px!important;padding-bottom:4px!important}
+.thead,.nab-head,.kel-head,.shp-head,.piu-head,.thd{padding-top:7px!important;padding-bottom:6px!important}
+#fsub-keluarga .krow{padding-top:2px!important;padding-bottom:2px!important}
+.pbar{height:5px!important}
+@media(max-width:700px){
+ .trow:not(.ghost),.nrow,.srow,.piurow,.krow:not(.ghost),.trw,.sfrow,.hrow{margin-left:4px!important;margin-right:4px!important}
+ .trow{padding-left:7px!important;padding-right:7px!important}
+}
+</style>
 </head>
 <body>
 <div class="app">
