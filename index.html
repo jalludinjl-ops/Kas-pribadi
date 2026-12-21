@@ -904,6 +904,119 @@ body.dark .kmpop{box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 0 0 1px var(--li
 .mband .mt b{font-size:16px;color:var(--coral);margin-left:6px;font-weight:800}
 #kel-scroll .krow:not(.draft):not(.ghost){border-left:4px solid color-mix(in srgb, var(--ma) 45%, transparent)}
 @media (max-width:700px){ .kmbtn{height:30px;padding:0 10px;font-size:12px} .kmpop{width:270px} .mband{padding:6px 10px} .mband .mn{font-size:11px} .mband .mt b{font-size:14px} }
+
+
+/* ==========================================================
+   PREVIEW TEMA GOOGLE — visual-only overrides
+   Tidak mengubah HTML, JavaScript, rumus, maupun alur data.
+   ========================================================== */
+:root{
+  --bg:#F1F3F4; --card:#FFFFFF; --white:#FFFFFF; --ink:#202124;
+  --mut:#5F6368; --faint:#9AA0A6; --line:#E8EAED; --band:#F8F9FA;
+  --coral:#D93025; --green:#188038; --acc:#1A73E8; --accsoft:#E8F0FE;
+  --acctx:#1967D2; --accbr:#D2E3FC; --drbg:#E8F0FE; --drbr:#AECBFA;
+  --inkbg:#1A73E8; --onink:#FFFFFF;
+}
+html,body{background:var(--bg)}
+.app{background:var(--bg)}
+.title{color:var(--ink)}
+.label,.thead > div,.thd > div,.nab-head > div,.kel-head > div,.shp-head > div,.piu-head > div{color:var(--mut)!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;font-size:12px!important}
+/* Panel utama: putih, lembut, dengan aksen empat warna Google */
+.card,.nab,.kel,.shp,.piu,.fcol,.cat,.lcard,.sheet{
+  background-color:var(--card);
+  border-color:var(--line);
+  box-shadow:0 1px 3px rgba(60,64,67,.08),0 2px 8px rgba(60,64,67,.04);
+}
+.card{
+  background-image:linear-gradient(90deg,#4285F4 0 25%,#EA4335 25% 50%,#FBBC04 50% 75%,#34A853 75% 100%),linear-gradient(#fff,#fff);
+  background-size:100% 3px,100% 100%;background-repeat:no-repeat;
+}
+/* Header dan kontrol */
+.tabs{background:#fff;border:1px solid var(--line)}
+.pill-btn,.thm,.icon-btn{background:#fff;color:var(--mut);border:1px solid var(--line)}
+.in:focus{background:#fff;box-shadow:inset 0 0 0 1.5px #1A73E8}
+.in::placeholder{color:#9AA0A6}
+/* Baris data menjadi kartu putih terpisah */
+.trow:not(.ghost),.nrow,.srow,.piurow,.krow:not(.ghost),.trw,.sfrow,.hrow{
+  background:#fff!important;border:0!important;border-radius:12px;
+  margin:3px 8px;box-shadow:0 1px 2px rgba(60,64,67,.07);
+}
+.trow + .trow,.srow + .srow,.krow + .krow{border-top:0}
+.trow.first,.krow.first{border-top:0!important}
+.trow.draft,.nrow.draft,.srow.draft,.piurow.draft,.krow.draft,.tab-draft,.sfrow.draft{
+  background:#E8F0FE!important;box-shadow:inset 0 0 0 1px #AECBFA;
+}
+.trow.draft .in:not([readonly]),.nrow.draft .in,.srow.draft .in:not(.topt):not(.kein),.piurow.draft .in,.krow.draft .in,.tab-draft .in,.sfrow.draft .in{
+  background:#fff!important;border-radius:999px;box-shadow:inset 0 0 0 1px #AECBFA!important;padding-left:10px;padding-right:10px;
+}
+.thead,.nab-head,.kel-head,.shp-head,.piu-head,.thd{background:transparent!important;border:0!important}
+.dsep:not(.new),.month{background:#FEF7E0!important;color:#A66B00!important;border:0!important;border-radius:999px;margin:5px 8px;padding:6px 12px}
+.dsep:not(.new) .td{color:#A66B00!important}
+/* Warna angka dan status */
+.trow .c-de .in,.g,.lrow.tab.talang .nm,.lrow.tab.talang .in{color:#188038!important}
+.trow .c-kr .in,.k,.kel .krow .in.num,.sal-v.neg{color:#D93025!important}
+.trow .c-sa .in,.saldo-pill,.tot b{color:#1967D2}
+.st.p.on,.pend-btn{background:#FCE8E6;color:#C5221F;box-shadow:none}
+.st.d.on,.dn,.bayar{background:#188038;color:#fff;box-shadow:none}
+.st.l.on{background:#E8F0FE;color:#1967D2}
+/* Piutang: Done dibuat lebih pudar */
+.piurow.done{opacity:.48;background:#fff!important}
+.piurow .st.p.on{background:#FCE8E6;color:#C5221F}
+/* Belanja keluarga: tetap dikelompokkan per tanggal, garis warna di kiri */
+#kel-scroll .krow:not(.draft):not(.ghost){border-left:4px solid var(--ma)!important;border-radius:10px}
+.mband{border-radius:10px 10px 0 0;margin:5px 8px 0;border-bottom:0}
+/* Catatan / cicilan */
+.hrow{padding-top:9px;padding-bottom:9px}
+.pbar{height:7px;background:#E8EAED}
+.pbar i{background:#34A853}
+.tempo{background:#F1F3F4;color:#5F6368}
+.saran{background:#E8F0FE;box-shadow:none}
+.saran .sh,.saran .free b{color:#1967D2}
+/* Input, search, dropdown */
+.tfoot,.shp-foot,.foot{background:transparent;border-color:var(--line)}
+.tfoot .srch{background:#F1F3F4;box-shadow:none}
+.tfoot .srch:focus-within,.tfoot .srch.open{box-shadow:inset 0 0 0 1.5px #1A73E8}
+.fin,.rtx,.atext{background:#fff;box-shadow:inset 0 0 0 1px #DADCE0}
+.kmbtn,.topt,.jb,.st,.tempo{border-color:#DADCE0}
+/* Dock putih dengan ikon empat warna Google */
+header.top nav.tabs.dock{
+  background:rgba(255,255,255,.96)!important;backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid #DADCE0;box-shadow:0 4px 18px rgba(60,64,67,.16);
+}
+header.top nav.tabs.dock a{color:#5F6368!important;background:transparent!important}
+header.top nav.tabs.dock a:nth-of-type(1) svg{color:#4285F4}
+header.top nav.tabs.dock a:nth-of-type(2) svg{color:#EA4335}
+header.top nav.tabs.dock a:nth-of-type(3) svg{color:#FBBC04}
+header.top nav.tabs.dock a:nth-of-type(4) svg{color:#34A853}
+header.top nav.tabs.dock a:nth-of-type(5) svg{color:#4285F4}
+header.top nav.tabs.dock a:nth-of-type(6) svg{color:#EA4335}
+header.top nav.tabs.dock a:nth-of-type(7) svg{color:#FBBC04}
+header.top nav.tabs.dock a:nth-of-type(8) svg{color:#34A853}
+header.top nav.tabs.dock a[aria-current="page"]{color:#1967D2!important}
+.dock .bub{background:#E8F0FE!important;box-shadow:inset 0 0 0 1px #D2E3FC!important}
+header.top nav.tabs.dock a .dot{box-shadow:0 0 0 2px #fff!important}
+.dock-tip{background:#202124;color:#fff}
+/* Responsif */
+@media(min-width:701px){
+  header.top nav.tabs.dock{padding:5px;gap:2px}
+  header.top nav.tabs.dock a{height:58px;min-width:70px;padding:4px 12px;flex-direction:column;gap:2px;font-size:10.5px}
+  header.top nav.tabs.dock a svg{width:23px;height:23px}
+  header.top nav.tabs.dock a .t{display:block!important;white-space:nowrap}
+  .dock .bub{top:5px;height:58px}
+}
+@media(max-width:700px){
+  header.top nav.tabs.dock{background:rgba(255,255,255,.97)!important}
+  header.top nav.tabs.dock a{color:#5F6368!important}
+  header.top nav.tabs.dock a[aria-current="page"]{color:#1967D2!important}
+  .dock .bub{height:54px}
+  .card{border-radius:18px}
+  .trow:not(.ghost),.nrow,.srow,.piurow,.krow:not(.ghost),.trw,.sfrow,.hrow{margin-left:5px;margin-right:5px}
+}
+body.dark .card{background-image:linear-gradient(90deg,#4285F4 0 25%,#EA4335 25% 50%,#FBBC04 50% 75%,#34A853 75% 100%),linear-gradient(#1B1A19,#1B1A19)}
+body.dark header.top nav.tabs.dock{background:rgba(35,35,38,.96)!important;border-color:#3C4043}
+body.dark header.top nav.tabs.dock a .dot{box-shadow:0 0 0 2px #232326!important}
+
 </style>
 </head>
 <body>
