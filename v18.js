@@ -5,7 +5,7 @@
 'use strict';
 
 var verEl = document.getElementById('app-ver');
-if (verEl) verEl.textContent = 'Versi 18';
+if (verEl) verEl.textContent = 'Versi 18.1';
 
 /* =========================================================
    1. KALKULATOR BERURUTAN: dihitung dari kiri ke kanan.
@@ -183,6 +183,87 @@ bubTo = function(el, animate){
   origBub(el, animate);
   try { if (el) bub.style.background = 'var(--tint' + (dockLinks.indexOf(el) % 4) + ')'; } catch (e){}
 };
+
+/* =========================================================
+   6. IKON AWAN SINKRON di header (kanan atas). Ketuk = sinkron sekarang.
+   Hijau centang = tersinkron | biru berputar = sedang menyimpan
+   kuning panah naik = ada yang belum terkirim | abu dicoret = offline / gagal terhubung
+   ========================================================= */
+var CLOUD = '<path d="M7.5 18h10a3.5 3.5 0 0 0 .5-6.96A5.5 5.5 0 0 0 7.4 9.3 4.4 4.4 0 0 0 7.5 18z"/>';
+var CL = {
+  ok:   { cls: 's-ok',   txt: 'Tersinkron',        svg: CLOUD + '<path d="M9.5 13.3l2 2 3.6-4"/>' },
+  sync: { cls: 's-sync', txt: 'Sedang menyimpan',  svg: CLOUD + '<g class="spin"><circle cx="12" cy="14" r="2.8" stroke-dasharray="13 4.6"/></g>' },
+  wait: { cls: 's-wait', txt: 'Belum terkirim',    svg: CLOUD + '<path d="M12 16.2v-4.6"/><path d="M9.9 13.4l2.1-2.1 2.1 2.1"/>' },
+  off:  { cls: 's-off',  txt: 'Offline',           svg: CLOUD + '<path d="M4 4l16 16"/>' }
+};
+var cloudBtn = null, pulling = 0, manual = false, lastOk = null, toastTm = 0;
+
+function cloudState(){
+  var n = Sync.outbox.length;
+  var offline = navigator.onLine === false;
+  var active = Sync.busy || pulling > 0 || manual;
+  if (!offline && active) return { k: 'sync', n: n };
+  if (offline || lastOk === false) return { k: 'off', n: n };
+  if (n > 0) return { k: 'wait', n: n };
+  return { k: 'ok', n: 0 };
+}
+window.kasCloudState = cloudState;
+
+function paintCloud(){
+  if (!cloudBtn) return;
+  var s = cloudState(), c = CL[s.k];
+  cloudBtn.className = 'thm ' + c.cls;
+  cloudBtn.querySelector('svg').innerHTML = c.svg;
+  var bd = cloudBtn.querySelector('.sbd');
+  bd.textContent = s.n > 99 ? '99+' : String(s.n);
+  bd.style.display = s.n > 0 ? 'flex' : 'none';
+  var lab = 'Status sinkron: ' + c.txt.toLowerCase() + (s.n > 0 ? ', ' + s.n + ' perubahan menunggu' : '') + '. Ketuk untuk sinkron sekarang.';
+  cloudBtn.setAttribute('aria-label', lab);
+  cloudBtn.setAttribute('title', c.txt);
+}
+function cloudToast(t){
+  var el = document.getElementById('sync-toast');
+  if (!el){ el = document.createElement('div'); el.id = 'sync-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = t; el.classList.add('on');
+  clearTimeout(toastTm); toastTm = setTimeout(function(){ el.classList.remove('on'); }, 2200);
+}
+async function manualSync(){
+  if (manual) return;
+  haptic();
+  if (navigator.onLine === false){ lastOk = null; paintCloud(); cloudToast('Offline. Data tetap tersimpan di perangkat ini dan terkirim sendiri nanti.'); return; }
+  manual = true; lastOk = null; paintCloud();
+  try { clearTimeout(Sync.timer); await Sync.flush(); await Sync.pull(); } catch (e){ lastOk = false; }
+  manual = false; paintCloud();
+  var s = cloudState();
+  cloudToast(s.k === 'ok' ? 'Tersinkron ✓' : s.k === 'wait' ? s.n + ' perubahan belum terkirim' : 'Belum bisa terhubung ke Google Sheets');
+}
+if (API_URL){
+  var th = document.getElementById('btn-theme');
+  th.insertAdjacentHTML('afterend', '<button type="button" class="thm" id="btn-sync"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span class="sbd" aria-hidden="true"></span></button>');
+  cloudBtn = document.getElementById('btn-sync');
+  cloudBtn.addEventListener('click', manualSync);
+
+  var origCall = Sync.call.bind(Sync);
+  Sync.call = async function(a, p){
+    try { var j = await origCall(a, p); lastOk = true; return j; }
+    catch (e){ lastOk = false; paintCloud(); throw e; }
+  };
+  var origFlush = Sync.flush.bind(Sync);
+  Sync.flush = async function(){
+    var p = origFlush(); paintCloud();
+    try { return await p; } finally { paintCloud(); }
+  };
+  var origPull = Sync.pull.bind(Sync);
+  Sync.pull = async function(){
+    pulling++; paintCloud();
+    try { return await origPull(); } finally { pulling--; paintCloud(); }
+  };
+  var origBadge = updateSyncBadge;
+  updateSyncBadge = function(){ origBadge(); paintCloud(); };
+  window.addEventListener('online', function(){ lastOk = null; paintCloud(); });
+  window.addEventListener('offline', paintCloud);
+  paintCloud();
+}
 
 /* gambar ulang dengan fungsi baru */
 try { syncDock(false); renderCurrent(); } catch (e){ if (window.console) console.warn(e); }
