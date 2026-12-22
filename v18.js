@@ -5,7 +5,7 @@
 'use strict';
 
 var verEl = document.getElementById('app-ver');
-if (verEl) verEl.textContent = 'Versi 18.1';
+if (verEl) verEl.textContent = 'Versi 18.2';
 
 /* =========================================================
    1. KALKULATOR BERURUTAN: dihitung dari kiri ke kanan.
@@ -264,6 +264,78 @@ if (API_URL){
   window.addEventListener('offline', paintCloud);
   paintCloud();
 }
+
+/* =========================================================
+   7. PIUTANG: yang sudah Done dipisah ke "Riwayat Done".
+   Daftar utama hanya berisi yang masih Pending. Total di atas tetap menghitung semuanya.
+   ========================================================= */
+var inPiu = false, doneIds = {}, piuBtn = null;
+var origPiuRows = piuRows;
+piuRows = function(){
+  var a = origPiuRows();
+  return inPiu ? a : a.filter(function(r){ return r.status !== 'Done'; });
+};
+var origPiuRowHTML = piuRowHTML;
+piuRowHTML = function(r){ return r.status === 'Done' ? '' : origPiuRowHTML(r); };
+
+var piuTop = document.querySelector('#piu-card .piu-top');
+var piuStat = piuTop && piuTop.querySelector('.stat');
+if (piuTop && piuStat){
+  var piuWrap = document.createElement('div');
+  piuWrap.className = 'piu-right';
+  piuTop.appendChild(piuWrap);
+  piuWrap.appendChild(piuStat);
+  piuWrap.insertAdjacentHTML('afterbegin', '<button type="button" class="btn light" id="btn-piu-done">Riwayat Done</button>');
+  piuBtn = document.getElementById('btn-piu-done');
+  piuBtn.addEventListener('click', function(){ blurActive(); openPiuDone(); });
+}
+function piuDoneList(){
+  return (S.piutang || []).filter(function(r){ return r.status === 'Done'; })
+    .sort(function(a, b){ return b.tanggal.localeCompare(a.tanggal) || (b.urut || 0) - (a.urut || 0); });
+}
+function syncPiuBtn(){
+  var L = piuDoneList(); doneIds = {};
+  L.forEach(function(r){ doneIds[r.id] = 1; });
+  if (piuBtn) piuBtn.textContent = 'Riwayat Done' + (L.length ? ' · ' + L.length : '');
+}
+function openPiuDone(){
+  var L = piuDoneList(), tot = 0, html = '', pm = null;
+  L.forEach(function(r){ tot += r.nominal || 0; });
+  if (!L.length) html = '<div class="empty">Belum ada piutang yang Done.</div>';
+  else {
+    html = '<p class="rnote">Total ' + fmtRp(tot) + ' dari ' + L.length + ' piutang yang sudah kembali.</p><ul class="pdl">';
+    L.forEach(function(r){
+      var m = r.tanggal.slice(0, 7);
+      if (m !== pm){ pm = m; html += '<li class="mh">' + esc(monthName(m)) + '</li>'; }
+      html += '<li class="it"><div class="d">' + esc(dayName(r.tanggal)) + '<br>' + esc(fmtShort(r.tanggal)) + '</div>' +
+        '<div class="n">' + esc(r.nama || '—') + '</div><div class="a">' + fmtRp(r.nominal || 0) + '</div>' +
+        '<button type="button" class="u" data-undo="' + r.id + '">Kembalikan</button></li>';
+    });
+    html += '</ul>';
+  }
+  openModal('piu-done', 'Riwayat Done' + (L.length ? ' · ' + L.length : ''), html);
+}
+document.getElementById('modal-body').addEventListener('click', function(e){
+  if (modalKind !== 'piu-done') return;
+  var b = e.target.closest('[data-undo]'); if (!b) return;
+  var id = b.getAttribute('data-undo');
+  var r = (S.piutang || []).find(function(x){ return x.id === id; }); if (!r) return;
+  haptic(); r.status = 'Pending'; savePiuRow(r); renderPiu();
+});
+var origRenderPiu = renderPiu;
+renderPiu = function(){
+  inPiu = true;
+  try { origRenderPiu(); } finally { inPiu = false; }
+  syncPiuBtn();
+  if (modalKind === 'piu-done') openPiuDone();
+};
+var origSavePiu = savePiuRow;
+savePiuRow = function(r){
+  var was = !!doneIds[r.id];
+  origSavePiu(r);
+  if (r.status === 'Done' && !was && modalKind !== 'piu-done') cloudToast('Dipindah ke Riwayat Done');
+};
+syncPiuBtn();
 
 /* gambar ulang dengan fungsi baru */
 try { syncDock(false); renderCurrent(); } catch (e){ if (window.console) console.warn(e); }
