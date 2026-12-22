@@ -923,7 +923,6 @@ body.dark .kmpop{box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 0 0 1px var(--li
         <a href="#keluarga" id="tab-keluarga" draggable="false" aria-label="Belanja Keluarga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10 12 4.5 19.5 10"/><path d="M6 9v9.5a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9"/><path d="M10 19.5v-4.5a2 2 0 0 1 4 0v4.5"/></svg><span class="t">Belanja Keluarga</span></a>
         <a href="#shopee" id="tab-shopee" draggable="false" aria-label="Shopee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 10.2a1.5 1.5 0 0 1-1.5 1.3H8a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></svg><span class="t">Shopee</span></a>
         <a href="#catatan" id="tab-catatan" draggable="false" aria-label="Catatan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h8.5L19 7v12a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1-1.5z"/><path d="M15 3.5V7h4"/><path d="M9 12h6M9 15.5h4"/></svg><span class="t">Catatan</span></a>
-        <a href="#smartfren" id="tab-smartfren" draggable="false" aria-label="Smartfren"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6.5L19 7v12a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V7.5z"/><rect x="8.5" y="11" width="7" height="6" rx="1.2"/><path d="M12 11v6"/></svg><span class="t">Smartfren</span></a>
       </nav>
       <div class="dock-tip" id="dock-tip" aria-hidden="true"></div>
     </div>
@@ -961,7 +960,7 @@ body.dark .kmpop{box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 0 0 1px var(--li
 
   <main id="page-finance" class="hidden">
     <nav class="subtabs hidden" id="fin-subtabs" aria-hidden="true">
-      <button type="button" data-sub="simpanan">Simpanan</button><button type="button" data-sub="piutang">Piutang</button><button type="button" data-sub="rekap">Rekap Saldo</button><button type="button" data-sub="keluarga">Belanja Keluarga</button><button type="button" data-sub="shopee">Shopee</button><button type="button" data-sub="smartfren">Smartfren</button>
+      <button type="button" data-sub="simpanan">Simpanan</button><button type="button" data-sub="piutang">Piutang</button><button type="button" data-sub="rekap">Rekap Saldo</button><button type="button" data-sub="keluarga">Belanja Keluarga</button><button type="button" data-sub="shopee">Shopee</button>
     </nav>
     <div class="fsub" id="fsub-simpanan">
     <section class="card nab" id="nab-card" aria-label="Nabung">
@@ -999,7 +998,7 @@ body.dark .kmpop{box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 0 0 1px var(--li
       <div class="scroll" id="kel-scroll"></div>
     </section>
     </div>
-    <div class="fsub" id="fsub-smartfren">
+    <div class="fsub hidden" id="fsub-smartfren" aria-hidden="true">
       <section class="card sfc" aria-label="Smartfren">
         <div class="sf-top">
           <div><div class="label">Saldo Smartfren</div><div class="big" id="sf-total">Rp0</div></div>
@@ -1422,11 +1421,14 @@ document.getElementById('fin-subtabs').addEventListener('click', e=>{
 /* ---------- Routing ---------- */
 const APP_VERSION = '17';
 document.getElementById('app-ver').textContent = 'Versi ' + APP_VERSION;
-const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee','smartfren'];
+const FIN_SUBS = ['simpanan','piutang','rekap','keluarga','shopee'];
+// Smartfren disembunyikan sementara; data, markup, dan fungsi lama tetap disimpan untuk pemulihan.
+if (!FIN_SUBS.includes(finSub)) { finSub = 'rekap'; localStorage.setItem('kasPribadi.fsub', finSub); }
 function hashKey(){ return location.hash.replace('#',''); }
 function currentPage(){ const h = hashKey(); return (h==='finance' || FIN_SUBS.includes(h)) ? 'finance' : h==='catatan' ? 'catatan' : 'transaksi'; }
 function showPage(){
-  const h = hashKey();
+  let h = hashKey();
+  if (h==='smartfren') { h = 'rekap'; history.replaceState(null, '', '#rekap'); finSub = 'rekap'; localStorage.setItem('kasPribadi.fsub', finSub); }
   if (h==='finance'){ history.replaceState(null, '', '#'+finSub); }
   else if (FIN_SUBS.includes(h) && finSub!==h){ finSub = h; localStorage.setItem('kasPribadi.fsub', finSub); }
   const p = currentPage();
@@ -1437,7 +1439,7 @@ function showPage(){
   document.getElementById('page-catatan').classList.toggle('hidden', p!=='catatan');
   showFinSub();
   const act = p==='finance' ? finSub : p;
-  ['transaksi',...FIN_SUBS,'catatan'].forEach(x=>document.getElementById('tab-'+x).removeAttribute('aria-current'));
+  ['transaksi',...FIN_SUBS,'catatan'].forEach(x=>{ const el = document.getElementById('tab-'+x); if (el) el.removeAttribute('aria-current'); });
   document.getElementById('tab-'+act).setAttribute('aria-current','page');
   renderCurrent();
   if (p==='transaksi') scrollToSel(); else if (p==='finance'){ scrollEnd('nab-scroll'); scrollEnd('mod-scroll'); scrollEnd('kel-scroll'); scrollEnd('shp-scroll'); scrollEnd('piu-scroll'); scrollEnd('sf-scroll'); } else scrollEnd('tab-scroll');
